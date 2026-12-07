@@ -4,11 +4,6 @@ import React, { useSyncExternalStore } from "react";
 import { CheckCircle2, AlertCircle, Info, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/**
- * Leichtgewichtiges Toast-System (ersetzt Browser-alert()).
- * Aufruf überall möglich: toast.success("Gespeichert"), toast.error("…"), toast.info("…")
- */
-
 type ToastVariant = "success" | "error" | "info";
 
 interface ToastItem {
@@ -53,9 +48,9 @@ function subscribe(listener: () => void) {
 }
 
 const VARIANT_STYLES: Record<ToastVariant, { icon: typeof Info; iconClass: string; bar: string }> = {
-  success: { icon: CheckCircle2, iconClass: "text-emerald-400", bar: "bg-emerald-400" },
-  error: { icon: AlertCircle, iconClass: "text-rose-400", bar: "bg-rose-400" },
-  info: { icon: Info, iconClass: "text-ink-muted", bar: "bg-white/40" },
+  success: { icon: CheckCircle2, iconClass: "text-seek", bar: "bg-seek" },
+  error: { icon: AlertCircle, iconClass: "text-error", bar: "bg-error" },
+  info: { icon: Info, iconClass: "text-bone", bar: "bg-bone" },
 };
 
 export function Toaster() {
@@ -64,7 +59,7 @@ export function Toaster() {
   return (
     <div
       aria-live="polite"
-      className="fixed z-[120] inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+88px)] md:inset-x-auto md:right-6 md:bottom-6 flex flex-col items-stretch md:items-end gap-2 pointer-events-none"
+      className="fixed z-[120] inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+72px)] md:inset-x-auto md:right-6 md:bottom-6 flex flex-col items-stretch md:items-end gap-2 pointer-events-none"
     >
       {list.map((t) => {
         const style = VARIANT_STYLES[t.variant];
@@ -73,21 +68,21 @@ export function Toaster() {
           <div
             key={t.id}
             role="status"
-            className="toast-enter pointer-events-auto relative w-full md:w-[360px] overflow-hidden rounded-2xl bg-surface-2/95 backdrop-blur-xl border border-hairline-strong shadow-[0_18px_50px_rgba(0,0,0,0.7)] pl-4 pr-2 py-3 flex items-start gap-3"
+            className="toast-enter pointer-events-auto relative w-full md:w-[360px] rounded-none bg-anvil border border-seam-strong pl-4 pr-2 py-3 flex items-start gap-3"
           >
-            <span className={cn("absolute left-0 top-0 bottom-0 w-[3px]", style.bar)} />
-            <Icon className={cn("w-4.5 h-4.5 mt-0.5 flex-shrink-0", style.iconClass)} />
+            <span aria-hidden="true" className={cn("absolute left-0 top-0 bottom-0 w-[3px]", style.bar)} />
+            <Icon className={cn("w-4 h-4 mt-0.5 shrink-0", style.iconClass)} />
             <div className="min-w-0 flex-1">
-              <p className="text-[13px] font-semibold text-ink leading-snug">{t.title}</p>
+              <p className="text-[13px] font-bold text-bone leading-snug">{t.title}</p>
               {t.description && (
-                <p className="text-xs text-ink-muted leading-relaxed mt-0.5">{t.description}</p>
+                <p className="text-xs text-muted leading-relaxed mt-0.5">{t.description}</p>
               )}
             </div>
             <button
               type="button"
               onClick={() => dismiss(t.id)}
               aria-label="Hinweis schließen"
-              className="min-h-[32px] min-w-[32px] rounded-lg flex items-center justify-center text-ink-subtle hover:text-ink hover:bg-white/5 transition-colors cursor-pointer"
+              className="min-h-[36px] min-w-[36px] rounded-none flex items-center justify-center text-subtle hover:text-bone hover:bg-night transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>

@@ -1,135 +1,152 @@
-import {
-  ShoppingBag,
-  Tag,
-  ArrowLeftRight,
-  Target,
-  type LucideIcon,
-} from "lucide-react";
+import type { ComponentType } from "react";
 import type { CardCondition, ListingType } from "@/types";
+import {
+  SellPillarIcon,
+  BuyPillarIcon,
+  TradePillarIcon,
+  SeekPillarIcon,
+  type BrandIconProps,
+} from "@/components/brand/manaforge-brand";
 
 /**
  * ==============================================================================
- * MANAFORGE MODE-SYSTEM (siehe DESIGN.md › Semantic Color Tokens)
+ * MANAFORGE BRAND KIT v1.0 — DESIGN SYSTEM & PILLAR TOKENS
  * ==============================================================================
- * Jeder Marktplatz-Bereich besitzt exakt EINE Akzentfarbe, die sich durch
- * Navigation, Slab-Preis, Buttons, Modals und Formulare zieht:
- *
- *   Verkaufen  (eigene Vitrine & Erstellen)  → Smaragd   (emerald)
- *   Kaufen     (Sofortkauf-Inserate)         → Gold      (amber)
- *   Tauschen   (1:1 Tausch-Inserate)         → Violett   (violet)
- *   Gesucht    (Gesuche / Kopfgeld)          → Orange    (orange)
- *
- * Neutrale Zustände (eigene Karte, sekundäre Aktionen) laufen bewusst über
- * Hairline + Ink-Töne, damit sie mit jeder Akzentfarbe harmonieren.
- * Status-Farben (Erfolg = emerald, Warnung = amber, Fehler = rose) sind davon getrennt.
+ * Core Rules:
+ *   - Ember (#E9703E) is for primary Calls to Action ONLY (text: Night #0F0E15).
+ *   - Pillar facet colors ONLY tag Sell / Buy / Trade / Seek:
+ *       01 // VERKAUFEN  (sell)  → #E8B15C (oklch(0.78 0.12 80))
+ *       02 // KAUFEN     (buy)   → #5CC2E4 (oklch(0.78 0.12 230))
+ *       03 // TAUSCHEN   (trade) → #B6A2F2 (oklch(0.78 0.12 300))
+ *       04 // GESUCHT    (want)  → #74D39A (oklch(0.78 0.12 155))
+ *   - Sharp corners (radius 0), 1px hairline seam borders (#33303D), no shadows, no glow.
  */
 
 export type ModeKey = "sell" | "buy" | "trade" | "want";
 
 export interface ModeTheme {
   key: ModeKey;
+  /** Nummerierung laut Brand Kit (01–04) */
+  num: string;
   /** Bereichs-Name in der Navigation */
   label: string;
   /** Kurzes Typ-Label auf Karten & Badges */
   badge: string;
-  icon: LucideIcon;
-  /** Akzent-Text (Preise, Kennzahlen) */
+  /** Exakter Hex-Wert der Facette */
+  hex: string;
+  /** Discord-Embed Dezimalfarbe (tokens/discord-embed-colors.json) */
+  discordColor: number;
+  /** Maßgeschneidertes 24px Brand-Kit Pillar-Icon */
+  icon: ComponentType<BrandIconProps>;
+  /** Facetten-Text (Preise, Kennzahlen, Pillar-Tags) */
   text: string;
-  /** Dezenter Akzent-Text für Labels/Eyebrows */
+  /** Dezenter Facetten-Text für Eyebrows */
   textSoft: string;
-  /** Kleiner Status-Punkt */
+  /** Quadratischer Facetten-Indikator */
   dot: string;
-  /** Primärer, gefüllter CTA */
+  /** Aktiv-Tab / gefüllter Facetten-Tag (Text in Night für hohen Kontrast) */
   solid: string;
-  /** Sekundärer, getönter CTA bzw. Badge */
+  /** Facetten-Tag mit 1px Rahmen (auf Anvil/Night) */
   soft: string;
-  /** Akzent-Rahmen für Modals & aktive Elemente */
+  /** Facetten-Rahmen */
   border: string;
   /** Fokus-Rahmen für Eingabefelder */
   focus: string;
-  /** Fortschrittsbalken / Akzentflächen */
+  /** Fortschrittsbalken / Facetten-Streifen */
   fill: string;
   /** Native Checkbox/Radio-Akzent */
   accent: string;
-  /** Zarter Schatten für primäre CTAs */
+  /** Keine Schatten laut Brand Kit */
   shadow: string;
 }
 
 export const MODE_THEME: Record<ModeKey, ModeTheme> = {
   sell: {
     key: "sell",
+    num: "01",
     label: "Verkaufen",
     badge: "Verkauf",
-    icon: Tag,
-    text: "text-emerald-300",
-    textSoft: "text-emerald-300/80",
-    dot: "bg-emerald-400",
-    solid: "bg-emerald-400 hover:bg-emerald-300 text-black",
-    soft: "bg-emerald-400/10 hover:bg-emerald-400/15 border-emerald-400/25 hover:border-emerald-400/40 text-emerald-200",
-    border: "border-emerald-400/30",
-    focus: "focus:border-emerald-400/70 focus:ring-1 focus:ring-emerald-400/30",
-    fill: "bg-emerald-400",
-    accent: "accent-emerald-400",
-    shadow: "shadow-lg shadow-emerald-500/15",
+    hex: "#E8B15C",
+    discordColor: 15249756,
+    icon: SellPillarIcon,
+    text: "text-sell",
+    textSoft: "text-sell",
+    dot: "bg-sell",
+    solid: "bg-sell text-night hover:bg-sell/90",
+    soft: "bg-sell/10 border-sell/45 text-sell hover:bg-sell/15",
+    border: "border-sell/50",
+    focus: "focus:border-bone",
+    fill: "bg-sell",
+    accent: "accent-bone",
+    shadow: "",
   },
   buy: {
     key: "buy",
+    num: "02",
     label: "Kaufen",
     badge: "Sofortkauf",
-    icon: ShoppingBag,
-    text: "text-amber-300",
-    textSoft: "text-amber-300/80",
-    dot: "bg-amber-400",
-    solid: "bg-amber-400 hover:bg-amber-300 text-black",
-    soft: "bg-amber-400/10 hover:bg-amber-400/15 border-amber-400/25 hover:border-amber-400/40 text-amber-200",
-    border: "border-amber-400/30",
-    focus: "focus:border-amber-400/70 focus:ring-1 focus:ring-amber-400/30",
-    fill: "bg-amber-400",
-    accent: "accent-amber-400",
-    shadow: "shadow-lg shadow-amber-500/15",
+    hex: "#5CC2E4",
+    discordColor: 6079204,
+    icon: BuyPillarIcon,
+    text: "text-buy",
+    textSoft: "text-buy",
+    dot: "bg-buy",
+    solid: "bg-buy text-night hover:bg-buy/90",
+    soft: "bg-buy/10 border-buy/45 text-buy hover:bg-buy/15",
+    border: "border-buy/50",
+    focus: "focus:border-bone",
+    fill: "bg-buy",
+    accent: "accent-bone",
+    shadow: "",
   },
   trade: {
     key: "trade",
+    num: "03",
     label: "Tauschen",
     badge: "Tausch",
-    icon: ArrowLeftRight,
-    text: "text-violet-300",
-    textSoft: "text-violet-300/80",
-    dot: "bg-violet-400",
-    solid: "bg-violet-500 hover:bg-violet-400 text-white",
-    soft: "bg-violet-400/10 hover:bg-violet-400/15 border-violet-400/25 hover:border-violet-400/40 text-violet-200",
-    border: "border-violet-400/30",
-    focus: "focus:border-violet-400/70 focus:ring-1 focus:ring-violet-400/30",
-    fill: "bg-violet-400",
-    accent: "accent-violet-400",
-    shadow: "shadow-lg shadow-violet-500/20",
+    hex: "#B6A2F2",
+    discordColor: 11969266,
+    icon: TradePillarIcon,
+    text: "text-trade",
+    textSoft: "text-trade",
+    dot: "bg-trade",
+    solid: "bg-trade text-night hover:bg-trade/90",
+    soft: "bg-trade/10 border-trade/45 text-trade hover:bg-trade/15",
+    border: "border-trade/50",
+    focus: "focus:border-bone",
+    fill: "bg-trade",
+    accent: "accent-bone",
+    shadow: "",
   },
   want: {
     key: "want",
+    num: "04",
     label: "Gesucht",
     badge: "Gesuch",
-    icon: Target,
-    text: "text-orange-300",
-    textSoft: "text-orange-300/80",
-    dot: "bg-orange-400",
-    solid: "bg-orange-500 hover:bg-orange-400 text-white",
-    soft: "bg-orange-400/10 hover:bg-orange-400/15 border-orange-400/25 hover:border-orange-400/40 text-orange-200",
-    border: "border-orange-400/30",
-    focus: "focus:border-orange-400/70 focus:ring-1 focus:ring-orange-400/30",
-    fill: "bg-orange-400",
-    accent: "accent-orange-400",
-    shadow: "shadow-lg shadow-orange-500/20",
+    hex: "#74D39A",
+    discordColor: 7656346,
+    icon: SeekPillarIcon,
+    text: "text-seek",
+    textSoft: "text-seek",
+    dot: "bg-seek",
+    solid: "bg-seek text-night hover:bg-seek/90",
+    soft: "bg-seek/10 border-seek/45 text-seek hover:bg-seek/15",
+    border: "border-seek/50",
+    focus: "focus:border-bone",
+    fill: "bg-seek",
+    accent: "accent-bone",
+    shadow: "",
   },
 };
 
-/** Akzent eines Inserats, so wie es andere Sammler im Marktplatz sehen. */
+/** Facette eines Inserats, so wie es andere Sammler im Marktplatz sehen. */
 export function listingTheme(type: ListingType): ModeTheme {
   if (type === "trade") return MODE_THEME.trade;
   if (type === "looking_for") return MODE_THEME.want;
   return MODE_THEME.buy;
 }
 
-/** Akzent des Erstellungs-Assistenten (Verkaufen = eigene Vitrine). */
+/** Facette des Erstellungs-Assistenten (Verkaufen = eigene Vitrine). */
 export function studioTheme(type: ListingType): ModeTheme {
   if (type === "trade") return MODE_THEME.trade;
   if (type === "looking_for") return MODE_THEME.want;
@@ -144,26 +161,38 @@ export function listingTypeLabel(type: string): string {
 }
 
 /* ==============================================================================
-   NEUTRALE KOMPONENTEN-TOKENS
+   BRAND KIT v1.0 COMPONENT PRIMITIVES (Radius 0 · Hairlines · No Shadows)
    ============================================================================== */
 
-/** Sekundärer Button auf dunklem Grund (Abbrechen, Zurück, Kontakt …) */
+/** Primärer Call-to-Action — Ember (#E9703E) mit Night (#0F0E15) Text (Brand Kit Regel) */
+export const BTN_PRIMARY =
+  "bg-ember hover:bg-ember-hover text-night font-bold rounded-none border border-ember transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed";
+
+/** Sekundärer Button — transparent auf Night/Anvil mit 1px Seam-Border */
 export const BTN_SECONDARY =
-  "bg-white/[0.04] hover:bg-white/[0.08] border border-hairline hover:border-hairline-strong text-ink-muted hover:text-ink transition-colors";
+  "bg-transparent hover:bg-anvil-hover border border-seam hover:border-seam-strong text-bone font-semibold rounded-none transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed";
 
-/** Standard-Eingabefeld */
+/** Destruktiver Button — Error (#E5534B) */
+export const BTN_DANGER =
+  "bg-error/10 hover:bg-error/20 border border-error/50 text-error font-bold rounded-none transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed";
+
+/** Standard-Eingabefeld — Night-Basis in Anvil-Containern, 1px Seam-Border, 0px Radius */
 export const INPUT_BASE =
-  "w-full bg-surface-2 border border-hairline rounded-xl text-ink placeholder:text-ink-subtle outline-none transition-colors";
+  "w-full bg-night border border-seam focus:border-bone rounded-none text-bone placeholder:text-subtle outline-none transition-colors";
 
-/** Icon-Schließen-Button für Modals (44×44 Touch-Target) */
+/** Icon-Schließen-Button für Modals (44×44 Touch-Target, 0px Radius) */
 export const BTN_CLOSE =
-  "inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-hairline text-ink-muted hover:text-ink transition-colors cursor-pointer";
+  "inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-none bg-night hover:bg-anvil-hover border border-seam hover:border-seam-strong text-muted hover:text-bone transition-colors cursor-pointer";
 
-/** Modal-Overlay & Container */
+/** Modal-Overlay & Container (scharfe 0px Kanten, Anvil-Surface, 1px Seam) */
 export const MODAL_OVERLAY =
-  "fixed inset-0 z-[80] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-md";
+  "fixed inset-0 z-[80] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-night/85";
 export const MODAL_PANEL =
-  "relative w-full max-h-[92dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-surface-1 border border-hairline-strong shadow-[0_30px_80px_rgba(0,0,0,0.85)]";
+  "relative w-full max-h-[92dvh] overflow-y-auto rounded-none bg-anvil border-t sm:border border-seam";
+
+/** Mono-Datenlabel (12px, +0.08em, Uppercase) */
+export const LABEL_MONO =
+  "font-mono text-[11px] sm:text-xs font-medium uppercase tracking-[0.08em] text-muted";
 
 /* ==============================================================================
    KARTENZUSTÄNDE
@@ -186,7 +215,36 @@ export function isVerifiedCollector(user?: { verified?: boolean; dealsCount?: nu
   return Boolean(user.verified) || (user.dealsCount || 0) >= 3;
 }
 
+const EURO_FORMATTER = new Intl.NumberFormat("de-DE", {
+  style: "currency",
+  currency: "EUR",
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
 export function formatEuro(value: number | undefined | null): string {
   if (value === undefined || value === null || Number.isNaN(value)) return "VB";
-  return `${value.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+  return EURO_FORMATTER.format(value);
+}
+
+/** Formatiert Such-Budgets sauber mit €-Einheit (z. B. "129" -> "129,00 €", "80-120" -> "80-120 €"). */
+export function formatBudget(
+  priceRange: string | undefined | null,
+  price: number | undefined | null
+): string {
+  const raw = priceRange?.trim();
+  if (raw) {
+    const normalized = raw.replace(/\s+/g, "").replace(",", ".");
+    if (/^\d+(\.\d{1,2})?$/.test(normalized)) {
+      return formatEuro(Number(normalized));
+    }
+    if (/\d/.test(raw) && !/[€$]|eur/i.test(raw)) {
+      return `${raw} €`;
+    }
+    return raw;
+  }
+  if (price !== undefined && price !== null && !Number.isNaN(price)) {
+    return formatEuro(price);
+  }
+  return "VB";
 }

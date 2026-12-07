@@ -17,6 +17,8 @@ import {
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import { cn } from "@/lib/utils";
+import { BTN_PRIMARY, BTN_SECONDARY, BTN_CLOSE } from "@/lib/design-system";
+import { CrystalMark } from "@/components/brand/manaforge-brand";
 
 type RipStage =
   | "ready" // User sees the pack with the glowing tear seam and animated swipe indicator
@@ -342,110 +344,98 @@ export function BoosterRipModal() {
   if (!isBoosterModalOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/92 backdrop-blur-2xl animate-in fade-in duration-200 select-none overflow-hidden h-dvh max-h-dvh">
-      {/* Dynamic Ambient Background Light Rays */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {stage === "revealed" && (
-          <div
-            className={cn(
-              "absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full blur-[140px] transition-all duration-1000",
-              reward?.rarity === "mythic"
-                ? "bg-gradient-to-b from-amber-500/40 via-purple-600/30 to-cyan-500/30"
-                : "bg-gradient-to-b from-cyan-500/30 via-orange-500/20 to-transparent"
-            )}
-          />
-        )}
-        <div className="absolute bottom-0 inset-x-0 h-64 bg-gradient-to-t from-black via-transparent to-transparent pointer-events-none" />
-      </div>
-
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-night/95 select-none overflow-hidden h-dvh max-h-dvh">
       {/* Close Button */}
       <button
         type="button"
         onClick={handleCloseModal}
-        className="absolute top-4 right-4 z-50 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-neutral-300 hover:text-white transition-all cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center border border-white/10 active:scale-95 shadow-xl"
+        className={cn(BTN_CLOSE, "absolute top-4 right-4 z-50")}
         aria-label="Schließen"
       >
-        <X className="w-5 h-5" />
+        <X className="w-4 h-4" />
       </button>
 
       {/* Header Info Banner */}
       <div className="absolute top-4 sm:top-6 inset-x-0 mx-auto max-w-md text-center z-40 px-4 pointer-events-none">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-black/60 border border-orange-500/30 text-xs font-bold text-neutral-200 backdrop-blur-md shadow-lg shadow-orange-500/10">
-          <Flame className="w-3.5 h-3.5 text-orange-400 fill-orange-400" />
-          <span>Manaforge Booster Arena</span>
-          <span className="text-neutral-500">•</span>
+        <div className="inline-flex items-center gap-2 px-3.5 py-2 bg-anvil border border-seam font-mono text-[11px] uppercase tracking-[0.06em] text-bone">
+          <CrystalMark size={16} variant="solid-light" />
+          <span>Manaforge Booster</span>
+          <span className="text-subtle">·</span>
           {availableBoosters > 0 ? (
-            <span className="text-cyan-400 font-extrabold">
-              {availableBoosters} {availableBoosters === 1 ? "Booster" : "Booster"} bereit
-            </span>
+            <span className="text-buy">{availableBoosters} bereit</span>
           ) : canClaimDailyBooster ? (
-            <span className="text-emerald-400 font-extrabold">Täglicher Gratis-Booster bereit!</span>
+            <span className="text-seek">Gratis-Booster bereit</span>
           ) : (
-            <span className="text-neutral-400 font-semibold">Keine Booster übrig</span>
+            <span className="text-subtle">Keine übrig</span>
           )}
         </div>
       </div>
 
       {/* Main Interactive Stage Container */}
       <div className="relative z-30 flex flex-col items-center justify-center max-w-lg w-full min-h-[460px] sm:min-h-[560px]">
-        {/* Error message toast if needed */}
         {errorMsg && (
-          <div className="mb-4 p-3 rounded-2xl bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-bold flex items-center gap-2 shadow-lg">
+          <div className="mb-4 p-3 bg-error/10 border border-error text-error font-mono text-xs flex items-center gap-2">
             <span>!</span>
             <span>{errorMsg}</span>
           </div>
         )}
 
-        {/* ================= CASE 1: NOT LOGGED IN ================= */}
+        {/* CASE 1: NOT LOGGED IN */}
         {!currentUser && (
-          <div className="flex flex-col items-center text-center space-y-5 p-6 max-w-sm">
+          <div className="flex flex-col items-center text-center space-y-5 p-6 max-w-sm bg-anvil border border-seam">
             <BoosterPackCard size="md" isLocked={true} interactive={false} />
             <div className="space-y-2">
-              <h3 className="text-lg font-black text-white">Melde dich mit Discord an</h3>
-              <p className="text-xs text-neutral-300 leading-relaxed">
-                Registriere dich mit deinem Discord-Account und schalte sofort deinen kostenlosen Manaforge Willkommens-Booster frei!
+              <h3 className="mf-h2 text-lg text-bone">Mit Discord anmelden</h3>
+              <p className="text-xs text-muted leading-relaxed">
+                Verbinde dein Discord-Konto und schalte deinen ersten Manaforge-Booster frei.
               </p>
             </div>
             <button
               type="button"
               onClick={() => loginWithDiscord()}
-              className="w-full py-3.5 px-6 rounded-2xl bg-[#5865F2] hover:bg-[#4752C4] text-white font-black text-xs sm:text-sm shadow-lg shadow-[#5865F2]/30 transition-all active:scale-[0.98] cursor-pointer min-h-[48px] flex items-center justify-center gap-2"
+              className={cn(
+                BTN_PRIMARY,
+                "w-full py-3.5 px-6 text-xs uppercase tracking-[0.06em] min-h-[48px] flex items-center justify-center gap-2"
+              )}
             >
-              <DiscordIcon className="w-5 h-5 flex-shrink-0" />
-              <span>Mit Discord anmelden & Booster erhalten</span>
+              <DiscordIcon className="w-4 h-4 shrink-0" />
+              <span>Mit Discord anmelden</span>
             </button>
           </div>
         )}
 
-        {/* ================= CASE 2: LOGGED IN BUT 0 PACKS & DAILY CLAIMABLE ================= */}
+        {/* CASE 2: 0 PACKS & DAILY CLAIMABLE */}
         {currentUser && availableBoosters === 0 && canClaimDailyBooster && stage === "ready" && (
-          <div className="flex flex-col items-center text-center space-y-5 p-4 max-w-sm animate-in fade-in zoom-in-95 duration-300">
+          <div className="flex flex-col items-center text-center space-y-5 p-6 max-w-sm bg-anvil border border-seam">
             <BoosterPackCard size="md" interactive={false} />
             <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-black">
-                <Gift className="w-3.5 h-3.5 text-emerald-400" />
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-night border border-seek text-seek font-mono text-[11px] uppercase tracking-[0.06em]">
+                <Gift className="w-3.5 h-3.5" />
                 <span>Täglicher Bonus bereit</span>
               </div>
-              <h3 className="text-lg font-black text-white">Dein Gratis-Booster wartet!</h3>
-              <p className="text-xs text-neutral-300 leading-relaxed">
-                Hole dir jetzt deinen täglichen kostenlosen Booster ab und ziehe ihn direkt auf!
+              <h3 className="mf-h2 text-lg text-bone">Gratis-Booster abholen</h3>
+              <p className="text-xs text-muted leading-relaxed">
+                Sichere dir deinen täglichen Booster und öffne ihn direkt.
               </p>
             </div>
             <button
               type="button"
               onClick={handleClaimDailyInModal}
               disabled={isClaiming}
-              className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-black text-xs sm:text-sm shadow-lg shadow-emerald-500/30 transition-all active:scale-[0.98] cursor-pointer min-h-[48px] flex items-center justify-center gap-2 disabled:opacity-50"
+              className={cn(
+                BTN_PRIMARY,
+                "w-full py-3.5 px-6 text-xs uppercase tracking-[0.06em] min-h-[48px] flex items-center justify-center gap-2 disabled:opacity-50"
+              )}
             >
-              <Gift className="w-4 h-4 text-white" />
-              <span>{isClaiming ? "Wird abgeholt..." : "Gratis-Booster abholen & rippen"}</span>
+              <Gift className="w-4 h-4" />
+              <span>{isClaiming ? "Wird abgeholt…" : "Booster abholen & öffnen"}</span>
             </button>
           </div>
         )}
 
-        {/* ================= CASE 3: LOGGED IN BUT 0 PACKS & COOLDOWN ACTIVE ================= */}
+        {/* CASE 3: 0 PACKS & COOLDOWN ACTIVE */}
         {currentUser && availableBoosters === 0 && !canClaimDailyBooster && stage === "ready" && (
-          <div className="flex flex-col items-center text-center space-y-5 p-4 max-w-sm animate-in fade-in zoom-in-95 duration-300">
+          <div className="flex flex-col items-center text-center space-y-5 p-6 max-w-sm bg-anvil border border-seam">
             <BoosterPackCard
               size="md"
               isLocked={true}
@@ -453,13 +443,13 @@ export function BoosterRipModal() {
               interactive={false}
             />
             <div className="space-y-2">
-              <h3 className="text-lg font-black text-white">Du hast keine Booster mehr zum Rippen.</h3>
-              <p className="text-xs text-neutral-300 leading-relaxed">
-                Dein nächster täglicher Gratis-Booster kommt in:
+              <h3 className="mf-h2 text-lg text-bone">Keine Booster mehr übrig</h3>
+              <p className="text-xs text-muted leading-relaxed">
+                Dein nächster täglicher Gratis-Booster erscheint in:
               </p>
-              <div className="pt-2">
-                <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-black/60 border border-amber-500/30 text-amber-300 text-xs font-black shadow-lg">
-                  <Timer className="w-4 h-4 text-amber-400" />
+              <div className="pt-1">
+                <div className="inline-flex items-center gap-2 px-4 py-2 bg-night border border-seam text-bone font-mono text-xs tabular-nums">
+                  <Timer className="w-4 h-4 text-sell" />
                   <span>{dailyBoosterCountdown}</span>
                 </div>
               </div>
@@ -467,18 +457,17 @@ export function BoosterRipModal() {
             <button
               type="button"
               onClick={handleCloseModal}
-              className="w-full py-3 px-5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs sm:text-sm border border-white/10 transition-all cursor-pointer min-h-[44px] flex items-center justify-center"
+              className={cn(BTN_SECONDARY, "w-full py-3 px-5 text-xs min-h-[44px] flex items-center justify-center")}
             >
-              Verstanden & Schließen
+              Schließen
             </button>
           </div>
         )}
 
-        {/* ================= ACTIVE RIPPING & CARD EXTRACTION STAGES ================= */}
+        {/* ACTIVE RIPPING & CARD EXTRACTION STAGES */}
         {availableBoosters > 0 &&
           (stage === "ready" || stage === "ripping" || stage === "ripped" || stage === "extracting") && (
             <div className="relative flex flex-col items-center">
-              {/* The 3D Booster Pack & Extraction Arena */}
               <div className="relative flex items-center justify-center">
                 <BoosterPackCard
                   size="hero"
@@ -496,14 +485,10 @@ export function BoosterRipModal() {
                   onTearPointerCancel={handlePointerUp}
                 />
 
-                {/* STAGE: EXTRACTING - 3 Cards sliding up smoothly out of opened pack */}
+                {/* STAGE: EXTRACTING - 3 Cards sliding up out of opened pack */}
                 {stage === "extracting" && (
                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-30">
-                    {/* Mystical Mana Rays Bursting from Booster Opening */}
-                    <div className="absolute inset-x-4 top-[6%] h-44 bg-gradient-to-t from-cyan-400/60 via-amber-400/35 to-transparent blur-xl animate-pulse z-10" />
-
-                    {/* Left Fan Card */}
-                    <div className="absolute w-[220px] sm:w-[260px] h-[330px] sm:h-[390px] rounded-2xl overflow-hidden shadow-2xl border border-amber-500/40 bg-neutral-900 animate-card-emerge-left z-20">
+                    <div className="absolute w-[210px] sm:w-[250px] h-[315px] sm:h-[375px] overflow-hidden border border-seam-strong bg-anvil animate-card-emerge-left z-20">
                       <img
                         src="/manaforge-card-back.png"
                         alt="Manaforge Kartenstapel"
@@ -511,8 +496,7 @@ export function BoosterRipModal() {
                       />
                     </div>
 
-                    {/* Right Fan Card */}
-                    <div className="absolute w-[220px] sm:w-[260px] h-[330px] sm:h-[390px] rounded-2xl overflow-hidden shadow-2xl border border-orange-500/40 bg-neutral-900 animate-card-emerge-right z-20">
+                    <div className="absolute w-[210px] sm:w-[250px] h-[315px] sm:h-[375px] overflow-hidden border border-seam-strong bg-anvil animate-card-emerge-right z-20">
                       <img
                         src="/manaforge-card-back.png"
                         alt="Manaforge Kartenstapel"
@@ -520,87 +504,70 @@ export function BoosterRipModal() {
                       />
                     </div>
 
-                    {/* Center Main Card rising smoothly out of pack */}
-                    <div className="relative z-30 w-[240px] sm:w-[280px] h-[360px] sm:h-[420px] rounded-2xl overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.95),0_0_40px_rgba(245,158,11,0.6)] border-2 border-amber-400/60 animate-card-emerge-center bg-neutral-900">
+                    <div className="relative z-30 w-[230px] sm:w-[270px] h-[345px] sm:h-[405px] overflow-hidden border border-bone bg-anvil animate-card-emerge-center">
                       <img
                         src="/manaforge-card-back.png"
                         alt="Hauptkarte"
                         className="w-full h-full object-cover"
                       />
-                      <div className="absolute inset-0 bg-radial from-amber-400/30 via-transparent to-transparent animate-pulse" />
                     </div>
                   </div>
                 )}
               </div>
 
-              {/* Quick 1-Click Rip Fallback (Accessible & Thumb-Friendly per AGENTS.md) */}
               {(stage === "ready" || stage === "ripping") && (
                 <div className="mt-5 w-full max-w-xs flex flex-col items-center gap-2">
                   <button
                     type="button"
                     onClick={triggerRipComplete}
-                    className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-red-600 hover:from-amber-400 hover:to-orange-500 text-white font-black text-xs sm:text-sm shadow-xl transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-2 min-h-[46px]"
+                    className={cn(
+                      BTN_PRIMARY,
+                      "w-full py-3.5 px-6 text-xs uppercase tracking-[0.06em] flex items-center justify-center gap-2 min-h-[46px]"
+                    )}
                   >
-                    <Zap className="w-4 h-4 fill-white" />
-                    <span>Booster sofort aufreißen (1-Klick)</span>
+                    <Zap className="w-4 h-4" />
+                    <span>Booster öffnen</span>
                   </button>
-                  <p className="text-[11px] text-neutral-400 text-center font-medium">
-                    Tipp: Wische mit Finger oder Maus über die leuchtende Naht.
+                  <p className="font-mono text-[10px] uppercase text-subtle text-center">
+                    Oder über die Naht wischen
                   </p>
                 </div>
               )}
             </div>
           )}
 
-        {/* ================= STAGES 3 & 4: FLOATING CARD & 3D FLIP REVEAL ================= */}
+        {/* STAGES 3 & 4: FLOATING CARD & 3D FLIP REVEAL */}
         {(stage === "reveal_waiting" || stage === "revealed") && reward && (
-          <div className="flex flex-col items-center justify-center animate-in fade-in zoom-in-95 duration-500 w-full">
-            {/* Prompt Banner */}
+          <div className="flex flex-col items-center justify-center w-full">
             <div className="text-center mb-4">
               {!isFlipped ? (
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/20 border border-amber-500/40 text-xs sm:text-sm font-black text-amber-300 animate-bounce shadow-lg shadow-amber-500/20">
-                  <Zap className="w-4 h-4 text-amber-300 fill-amber-300" />
-                  <span>Tippe auf die Karte, um deinen Fund zu enthüllen!</span>
+                <div className="inline-flex items-center gap-2 px-3.5 py-2 bg-anvil border border-bone/60 font-mono text-xs uppercase tracking-[0.06em] text-bone">
+                  <Zap className="w-3.5 h-3.5 text-sell" />
+                  <span>Karte antippen zum Aufdecken</span>
                 </div>
               ) : (
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-xs sm:text-sm font-black text-emerald-300 shadow-md">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  <span>Erfolgreich erhalten!</span>
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-anvil border border-seek font-mono text-xs uppercase tracking-[0.06em] text-seek">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>Gutschrift gebucht</span>
                 </div>
               )}
             </div>
 
-            {/* 3D Flip Card Container */}
             <div
               onClick={handleRevealCard}
-              className={cn(
-                "relative w-[260px] sm:w-[310px] h-[390px] sm:h-[465px] cursor-pointer group perspective-1000",
-                !isFlipped && "hover:scale-105 transition-transform duration-300"
-              )}
+              className="relative w-[260px] sm:w-[300px] h-[390px] sm:h-[450px] cursor-pointer group perspective-1000"
               style={{ perspective: "1200px" }}
             >
-              {/* Rarity Aura Glow */}
               <div
-                className={cn(
-                  "absolute -inset-6 rounded-3xl blur-2xl opacity-80 transition-all duration-700 pointer-events-none",
-                  reward.rarity === "mythic" && "bg-gradient-to-tr from-amber-500 via-pink-500 to-cyan-500 animate-pulse",
-                  reward.rarity === "epic" && "bg-gradient-to-tr from-purple-600 to-indigo-600",
-                  reward.rarity === "rare" && "bg-gradient-to-tr from-blue-600 to-cyan-500",
-                  reward.rarity === "common" && "bg-gradient-to-tr from-emerald-600 to-teal-500"
-                )}
-              />
-
-              {/* Card Inner with 3D Flip */}
-              <div
-                className="relative w-full h-full rounded-2xl shadow-2xl transition-transform duration-700"
+                className="relative w-full h-full transition-transform duration-700"
                 style={{
                   transformStyle: "preserve-3d",
                   transform: isFlipped ? "rotateY(180deg)" : "rotateY(0deg)",
                 }}
               >
-                {/* 1. CARD BACK FACE (Pre-flip) */}
+                {/* 1. CARD BACK FACE */}
                 <div
-                  className="absolute inset-0 w-full h-full rounded-2xl overflow-hidden border-2 border-amber-500/50 shadow-[0_20px_50px_rgba(0,0,0,0.9),0_0_35px_rgba(245,158,11,0.3)] bg-neutral-900"
+                  className="absolute inset-0 w-full h-full overflow-hidden border border-bone/60 bg-anvil"
                   style={{
                     backfaceVisibility: "hidden",
                     WebkitBackfaceVisibility: "hidden",
@@ -611,18 +578,16 @@ export function BoosterRipModal() {
                     alt="Manaforge Rückseite"
                     className="w-full h-full object-cover"
                   />
-                  {/* Glowing core pulse */}
-                  <div className="absolute inset-0 bg-radial from-amber-500/25 via-transparent to-transparent animate-pulse pointer-events-none" />
                 </div>
 
-                {/* 2. CARD FRONT FACE (Revealed Collectible Card) */}
+                {/* 2. CARD FRONT FACE */}
                 <div
                   className={cn(
-                    "absolute inset-0 w-full h-full rounded-2xl overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.95)] bg-[#0c101c] border-2",
-                    reward.rarity === "mythic" && "border-amber-400 shadow-[0_0_35px_rgba(245,158,11,0.6)]",
-                    reward.rarity === "epic" && "border-purple-400 shadow-[0_0_30px_rgba(168,85,247,0.5)]",
-                    reward.rarity === "rare" && "border-cyan-400 shadow-[0_0_25px_rgba(6,182,212,0.4)]",
-                    reward.rarity === "common" && "border-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.3)]"
+                    "absolute inset-0 w-full h-full overflow-hidden bg-night border-2",
+                    reward.rarity === "mythic" && "border-sell",
+                    reward.rarity === "epic" && "border-trade",
+                    reward.rarity === "rare" && "border-buy",
+                    reward.rarity === "common" && "border-seek"
                   )}
                   style={{
                     transform: "rotateY(180deg)",
@@ -630,44 +595,40 @@ export function BoosterRipModal() {
                     WebkitBackfaceVisibility: "hidden",
                   }}
                 >
-                  {/* Full High-Resolution Collectible Card Artwork */}
                   <img
                     src={reward.cardImage}
                     alt={reward.title}
                     className="w-full h-full object-cover object-center"
                   />
 
-                  {/* Holographic foil sheen overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/30 to-transparent opacity-65 mix-blend-color-dodge pointer-events-none" />
-
-                  {/* Rarity Stamp Badge (Top Right) */}
+                  {/* Rarity Stamp Badge */}
                   <div
                     className={cn(
-                      "absolute top-2.5 right-2.5 px-3 py-1 rounded-full text-[10px] font-black tracking-wider uppercase shadow-xl flex items-center gap-1 backdrop-blur-md",
-                      reward.rarity === "mythic" && "bg-amber-500 text-black border border-amber-300 shadow-amber-500/50",
-                      reward.rarity === "epic" && "bg-purple-600 text-white border border-purple-400",
-                      reward.rarity === "rare" && "bg-cyan-600 text-white border border-cyan-300",
-                      reward.rarity === "common" && "bg-emerald-600 text-white border border-emerald-300"
+                      "absolute top-2.5 right-2.5 px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.08em] uppercase flex items-center gap-1 border",
+                      reward.rarity === "mythic" && "bg-sell text-night border-sell",
+                      reward.rarity === "epic" && "bg-trade text-night border-trade",
+                      reward.rarity === "rare" && "bg-buy text-night border-buy",
+                      reward.rarity === "common" && "bg-seek text-night border-seek"
                     )}
                   >
-                    {reward.rarity === "mythic" && <Crown className="w-3.5 h-3.5 fill-black" />}
+                    {reward.rarity === "mythic" && <Crown className="w-3 h-3" />}
                     <span>{reward.rarityLabel}</span>
                   </div>
 
-                  {/* Floating Mana Reward Banner (Bottom) */}
-                  <div className="absolute bottom-3 inset-x-3 pointer-events-none">
-                    <div className="w-full py-2 px-3 rounded-xl bg-black/85 backdrop-blur-md border border-cyan-400/50 flex items-center justify-between shadow-2xl">
-                      <div className="text-left">
-                        <span className="text-[10px] text-neutral-300 block font-bold">
+                  {/* Mana Reward Banner */}
+                  <div className="absolute bottom-2.5 inset-x-2.5 pointer-events-none">
+                    <div className="w-full py-2 px-3 bg-night/95 border border-seam-strong flex items-center justify-between gap-2">
+                      <div className="text-left min-w-0">
+                        <span className="text-xs text-bone block font-semibold truncate">
                           {reward.title}
                         </span>
-                        <span className="text-[9px] text-neutral-400 block line-clamp-1">
+                        <span className="font-mono text-[10px] text-muted block truncate">
                           {reward.subtitle}
                         </span>
                       </div>
-                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-xs font-black shrink-0">
-                        <Flame className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-                        <span>+{reward.manaPoints} Mana</span>
+                      <div className="inline-flex items-center gap-1 px-2 py-1 bg-anvil border border-seam text-bone font-mono text-xs font-bold shrink-0 tabular-nums">
+                        <Flame className="w-3.5 h-3.5 text-sell" />
+                        <span>+{reward.manaPoints}</span>
                       </div>
                     </div>
                   </div>
@@ -675,9 +636,8 @@ export function BoosterRipModal() {
               </div>
             </div>
 
-            {/* Revealed Post-Loot Action Bar */}
             {stage === "revealed" && (
-              <div className="mt-6 flex flex-col sm:flex-row items-center gap-3 w-full max-w-sm animate-in fade-in slide-in-from-bottom-4 duration-300">
+              <div className="mt-6 flex flex-col sm:flex-row items-center gap-3 w-full max-w-sm">
                 {availableBoosters > 0 && (
                   <button
                     type="button"
@@ -687,19 +647,25 @@ export function BoosterRipModal() {
                       setReward(null);
                       setIsFlipped(false);
                     }}
-                    className="w-full flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-amber-500 hover:from-cyan-400 hover:to-amber-400 text-white font-black text-xs sm:text-sm shadow-lg shadow-cyan-500/30 transition-all active:scale-95 cursor-pointer min-h-[44px] flex items-center justify-center gap-2"
+                    className={cn(
+                      BTN_PRIMARY,
+                      "w-full flex-1 py-3 px-4 text-xs uppercase tracking-[0.06em] min-h-[44px] flex items-center justify-center gap-2"
+                    )}
                   >
                     <RotateCcw className="w-4 h-4" />
-                    <span>Nächsten Booster rippen ({availableBoosters})</span>
+                    <span>Nächster Booster ({availableBoosters})</span>
                   </button>
                 )}
 
                 <button
                   type="button"
                   onClick={closeBoosterModal}
-                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs sm:text-sm border border-white/10 transition-all cursor-pointer min-h-[44px] flex items-center justify-center gap-2"
+                  className={cn(
+                    BTN_SECONDARY,
+                    "w-full sm:w-auto px-6 py-3 text-xs min-h-[44px] flex items-center justify-center gap-2"
+                  )}
                 >
-                  <span>Fertig & Schließen</span>
+                  <span>Schließen</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -710,8 +676,8 @@ export function BoosterRipModal() {
 
       {/* Footer Info: Current Mana Points Balance */}
       <div className="absolute bottom-4 inset-x-0 mx-auto text-center z-40 px-4 pointer-events-none">
-        <p className="text-xs text-neutral-400">
-          Dein Gesamtkonto: <b className="text-amber-400 font-extrabold">{manaPoints.toLocaleString()} Mana-Punkte</b>
+        <p className="font-mono text-xs text-muted tabular-nums">
+          Gesamtkonto: <span className="text-bone font-bold">{manaPoints.toLocaleString("de-DE")} Mana-Punkte</span>
         </p>
       </div>
     </div>

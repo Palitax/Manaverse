@@ -1,501 +1,702 @@
 "use client";
 
-import React from "react";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { motion, useScroll, useTransform } from "framer-motion";
+import React, { useMemo, useState } from "react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { useStore } from "@/lib/store";
 import {
-  CircleDot,
-  ChevronDown,
-  ArrowRight,
-  ArrowUpRight,
-} from "lucide-react";
-import { setAmbientHoveredCard } from "@/lib/ambient-theme";
-import { MODE_THEME, type ModeKey } from "@/lib/design-system";
+  CrystalMark,
+  DiscordIcon,
+} from "@/components/brand/manaforge-brand";
+import { CollectorSlabCard } from "@/components/cards/collector-slab-card";
 import { VerifiedSeal } from "@/components/ui/verified-seal";
+import {
+  MODE_THEME,
+  BTN_PRIMARY,
+  BTN_SECONDARY,
+  isVerifiedCollector,
+  type ModeKey,
+} from "@/lib/design-system";
 import { cn } from "@/lib/utils";
+import type { ListingType } from "@/types";
+
+type ShowcaseFilter = "all" | ListingType;
+
+const PILLAR_CARDS: Array<{
+  mode: ModeKey;
+  href: string;
+  channel: string;
+  headline: string;
+  desc: string;
+  countKey?: "sell" | "trade" | "looking_for";
+  fallbackMetric: string;
+}> = [
+  {
+    mode: "sell",
+    href: "/sell",
+    channel: "#verkaufen",
+    headline: "Verkaufen",
+    desc: "Einzelkarten, Graded Slabs oder ganze Sammlungen einreichen. Auszahlung in 24 Std. per PayPal oder IBAN.",
+    fallbackMetric: "24 STD. AUSZAHLUNG",
+  },
+  {
+    mode: "buy",
+    href: "/buy",
+    channel: "#kaufen",
+    headline: "Kaufen",
+    desc: "Geprüfte Community-Inserate mit klaren Zustandsangaben und Fotos. Keine Käufergebühren.",
+    countKey: "sell",
+    fallbackMetric: "0 % GEBÜHREN",
+  },
+  {
+    mode: "trade",
+    href: "/trade",
+    channel: "#tauschen",
+    headline: "Tauschen",
+    desc: "Faire 1:1 Tauschdeals mit integrierter ETV-Waage — jede Differenz auf den Cent sichtbar.",
+    countKey: "trade",
+    fallbackMetric: "1:1 ETV-WAAGE",
+  },
+  {
+    mode: "want",
+    href: "/looking-for",
+    channel: "#gesucht",
+    headline: "Gesucht",
+    desc: "Wunschkarte mit Maximalbudget ausschreiben. Live in #gesucht synchronisiert.",
+    countKey: "looking_for",
+    fallbackMetric: "LIVE IN #GESUCHT",
+  },
+];
+
+const STEPS = [
+  {
+    num: "01",
+    title: "Karte erfassen",
+    desc: "Foto hochladen oder aus über 29.000 indexierten Karten (DE, EN, JP, KR, CN) wählen. Zustand, Sprache und Preis oder Tauschwert festlegen.",
+  },
+  {
+    num: "02",
+    title: "Live im Marktplatz & Discord",
+    desc: "Jedes Inserat erscheint sofort als Collector Slab im Marktplatz und wird automatisch mit Facetten-Farbe im passenden Discord-Kanal gepostet.",
+  },
+  {
+    num: "03",
+    title: "Fair abschließen",
+    desc: "Direkt per Kaufanfrage, ETV-Tauschwaage oder Discord-Kontakt einigen. Ab 3 bestätigten Deals erhält dein Profil das Manaforge-Siegel.",
+  },
+];
+
+const VERIFICATION_TIERS = [
+  { level: 0, deals: "0–2 Deals", label: "Anwärter" },
+  { level: 1, deals: "3+ Deals", label: "Verifiziert" },
+  { level: 2, deals: "10+ Deals", label: "Veteran" },
+  { level: 3, deals: "25+ Deals", label: "Elite" },
+  { level: 4, deals: "50+ Deals", label: "Meister" },
+  { level: 5, deals: "100+ Deals", label: "Legende" },
+];
 
 export default function HomePage() {
-  const router = useRouter();
-  const { scrollY } = useScroll();
-  // Keep scroll indicator visible significantly longer while scrolling toward the 4 core sections
-  const indicatorOpacity = useTransform(scrollY, [0, 180, 500], [1, 1, 0]);
-  const indicatorScale = useTransform(scrollY, [0, 180, 500], [1, 1, 0.85]);
-  const indicatorY = useTransform(scrollY, [0, 180, 500], [0, 6, 25]);
+  const { listings, users, deals, currentUser, openAuthModal } = useStore();
+  const [showcaseFilter, setShowcaseFilter] = useState<ShowcaseFilter>("all");
 
-  // Top 4 Hero Action Cards
-  const heroCards = [
-    {
-      id: "sell",
-      categoryNum: "01",
-      sidebarText: "SELL // VERKAUFEN",
-      badgeText: "ANKAUF",
-      badgeDot: "bg-emerald-400",
-      badgeBorder: "border-emerald-500/30 text-emerald-300",
-      title: "VERKAUFEN",
-      nameGradient: "holo-text-sell",
-      description: "Einzelkarten verkaufen oder ganze Sammlungen bei Manaforge einreichen.",
-      href: "/sell",
-      bgImage: "/pokemon/rayquaza.webp",
-      cardBg: "from-emerald-950/40 via-teal-950/20 to-black/60",
-      sidebarBg: "bg-gradient-to-b from-emerald-400/90 via-green-500/90 to-teal-600/90",
-      borderColor: "border-emerald-500/40 group-hover:border-emerald-400/90",
-      glowColor: "group-hover:shadow-[0_0_35px_rgba(16,185,129,0.45)]",
-      patternColor: "rgba(16, 185, 129, 0.05)",
-    },
-    {
-      id: "buy",
-      categoryNum: "02",
-      sidebarText: "BUY // KAUFEN",
-      badgeText: "MARKTPLATZ",
-      badgeDot: "bg-amber-400",
-      badgeBorder: "border-amber-400/30 text-amber-300",
-      title: "KAUFEN",
-      nameGradient: "holo-text-buy",
-      description: "Karten und Angebote aus der Community erwerben.",
-      href: "/buy",
-      bgImage: "/pokemon/pikachu.webp",
-      cardBg: "from-amber-950/40 via-yellow-950/20 to-black/60",
-      sidebarBg: "bg-gradient-to-b from-amber-300/90 via-amber-400/90 to-yellow-500/90",
-      borderColor: "border-amber-400/40 group-hover:border-amber-300/90",
-      glowColor: "group-hover:shadow-[0_0_35px_rgba(251,191,36,0.4)]",
-      patternColor: "rgba(251, 191, 36, 0.05)",
-    },
-    {
-      id: "trade",
-      categoryNum: "03",
-      sidebarText: "TRADE // TAUSCHEN",
-      badgeText: "1:1 TAUSCH",
-      badgeDot: "bg-violet-400",
-      badgeBorder: "border-violet-400/30 text-violet-300",
-      title: "TAUSCHEN",
-      nameGradient: "holo-text-trade",
-      description: "Karten fair 1:1 innerhalb der Community tauschen.",
-      href: "/trade",
-      bgImage: "/pokemon/mewtwo.webp",
-      cardBg: "from-violet-950/40 via-purple-950/20 to-black/60",
-      sidebarBg: "bg-gradient-to-b from-violet-400/90 via-purple-400/90 to-fuchsia-500/90",
-      borderColor: "border-violet-400/40 group-hover:border-violet-300/90",
-      glowColor: "group-hover:shadow-[0_0_35px_rgba(139,92,246,0.45)]",
-      patternColor: "rgba(139, 92, 246, 0.05)",
-    },
-    {
-      id: "looking-for",
-      categoryNum: "04",
-      sidebarText: "SEEK // GESUCHT",
-      badgeText: "GESUCHE",
-      badgeDot: "bg-orange-400",
-      badgeBorder: "border-orange-500/30 text-orange-300",
-      title: "GESUCHT",
-      nameGradient: "holo-text-look",
-      description: "Eigene Wunschkarten ausschreiben.",
-      href: "/looking-for",
-      bgImage: "/pokemon/charizard.webp",
-      cardBg: "from-amber-950/40 via-orange-950/20 to-black/60",
-      sidebarBg: "bg-gradient-to-b from-amber-400/90 via-orange-500/90 to-red-500/90",
-      borderColor: "border-orange-400/40 group-hover:border-amber-300/90",
-      glowColor: "group-hover:shadow-[0_0_35px_rgba(249,115,22,0.45)]",
-      patternColor: "rgba(249, 115, 22, 0.05)",
-    },
-  ];
+  const activeListings = useMemo(
+    () => listings.filter((l) => l.status === "active"),
+    [listings]
+  );
 
-  // Detailed 4 Bento Cards with alternating alignment (Left, Right, Left, Right)
-  const bentoDetails = [
-    {
-      id: "bento-sell",
-      align: "left",
-      categoryName: "ANKAUF",
-      pokemonImg: "/pokemon/rayquaza.webp",
-      objectPosition: "50% 16%",
-      flip: false,
-      title: "Einzelkarten & Sammlungen direkt verkaufen",
-      description: (
-        <>
-          Reiche einzelne Holos, Graded Slabs (PSA, BGS, CGC) oder ganze Sammlungen unkompliziert bei uns ein. Wir ermitteln faire Ankaufspreise auf Basis aktueller <strong className="text-white font-semibold">Cardmarket-Marktwerte</strong> und zahlen dein Guthaben innerhalb von <strong className="text-white font-semibold">24 Stunden per PayPal oder IBAN</strong> aus.
-        </>
-      ),
-      cta: "Jetzt Karten einreichen",
-      href: "/sell",
-    },
-    {
-      id: "bento-buy",
-      align: "right",
-      categoryName: "MARKTPLATZ",
-      pokemonImg: "/pokemon/pikachu.webp",
-      objectPosition: "50% 24%",
-      flip: true,
-      title: "Geprüfter Community-Marktplatz",
-      description: (
-        <>
-          Entdecke seltene Einzelkarten und Sammlerstücke direkt von verifizierten Community-Mitgliedern. Jedes Inserat bietet <strong className="text-white font-semibold">lückenlose Front- & Back-Scans</strong> sowie eine transparente Zustandsprüfung – garantiert <strong className="text-white font-semibold">ohne versteckte Käufergebühren</strong>.
-        </>
-      ),
-      cta: "Marktplatz durchstöbern",
-      href: "/buy",
-    },
-    {
-      id: "bento-trade",
-      align: "left",
-      categoryName: "1:1 TAUSCH",
-      pokemonImg: "/pokemon/mewtwo.webp",
-      objectPosition: "50% 16%",
-      flip: false,
-      title: "Fairer 1:1 Kartentausch mit ETV-Wertausgleich",
-      description: (
-        <>
-          Tausche Karten ohne finanzielles Risiko auf Augenhöhe. Unser integrierter <strong className="text-white font-semibold">Estimated Trade Value (ETV)</strong> Algorithmus berechnet sekundengenau den fairen Differenzbetrag in Euro, sodass beide Seiten einen absolut <strong className="text-white font-semibold">gleichwertigen Deal</strong> abschließen.
-        </>
-      ),
-      cta: "Tauschbörse ansehen",
-      href: "/trade",
-    },
-    {
-      id: "bento-seek",
-      align: "right",
-      categoryName: "GESUCHE",
-      pokemonImg: "/pokemon/charizard.webp",
-      objectPosition: "50% 16%",
-      flip: true,
-      title: "Wunschkarten suchen & finden",
-      description: (
-        <>
-          Fehlt dir eine bestimmte Karte für dein Set? Schreibe ein Gesuch mit deinem <strong className="text-white font-semibold">individuellen Wunschpreis</strong> aus. Dein Inserat wird automatisch in Echtzeit mit unserem <strong className="text-white font-semibold">Discord synchronisiert (#gesucht)</strong>, damit interessierte Sammler dich direkt kontaktieren können.
-        </>
-      ),
-      cta: "Wunschkarte posten",
-      href: "/looking-for",
-    },
+  const counts = useMemo(() => {
+    const sell = activeListings.filter((l) => l.type === "sell").length;
+    const trade = activeListings.filter((l) => l.type === "trade").length;
+    const looking_for = activeListings.filter((l) => l.type === "looking_for").length;
+    return { sell, trade, looking_for, total: sell + trade + looking_for };
+  }, [activeListings]);
+
+  const verifiedCollectorsCount = useMemo(
+    () => users.filter((u) => isVerifiedCollector(u)).length,
+    [users]
+  );
+
+  const completedDealsCount = useMemo(
+    () => deals.filter((d) => d.status === "completed").length,
+    [deals]
+  );
+
+  const showcaseCards = useMemo(() => {
+    const pool =
+      showcaseFilter === "all"
+        ? activeListings
+        : activeListings.filter((l) => l.type === showcaseFilter);
+    return pool.slice(0, 4);
+  }, [activeListings, showcaseFilter]);
+
+  const filterTabs: Array<{ id: ShowcaseFilter; label: string; count: number; barClass: string }> = [
+    { id: "all", label: "Alle", count: counts.total, barClass: "bg-bone" },
+    { id: "sell", label: "Kaufen", count: counts.sell, barClass: "bg-buy" },
+    { id: "trade", label: "Tauschen", count: counts.trade, barClass: "bg-trade" },
+    { id: "looking_for", label: "Gesucht", count: counts.looking_for, barClass: "bg-seek" },
   ];
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden select-none">
-      {/* Blue Hour Background is applied site-wide in layout.tsx */}
+    <div className="bg-night text-bone">
+      {/* ==================================================================== */}
+      {/* 00 // HERO — Hairline Crosshair Crystal & Brand-Kit Display Type     */}
+      {/* ==================================================================== */}
+      <section className="border-b border-seam">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Mobile Compact Crystal Mark above headline */}
+            <div className="flex lg:hidden items-center gap-3.5 pb-4 border-b border-seam">
+              <div className="relative w-16 h-16 border border-seam bg-anvil/40 flex items-center justify-center shrink-0">
+                <span aria-hidden="true" className="absolute inset-x-0 top-1/2 h-px bg-seam" />
+                <span aria-hidden="true" className="absolute inset-y-0 left-1/2 w-px bg-seam" />
+                <CrystalMark size={40} variant="facets" className="relative z-10" />
+              </div>
+              <div className="min-w-0 flex-1 space-y-1">
+                <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-muted leading-snug">
+                  MANAFORGE // POKÉMON TCG · DE
+                </p>
+                <p className="font-mono text-[10px] text-subtle leading-snug">
+                  01 VERKAUF · 02 KAUF · 03 TAUSCH · 04 GESUCH
+                </p>
+              </div>
+            </div>
 
-      {/* ========================================================
-          HERO SECTION: 4 COMPACT ACTION CARDS
-         ======================================================== */}
-      <section className="relative min-h-[calc(100dvh-4rem)] flex flex-col justify-between items-center py-2 sm:py-4 md:py-6 overflow-visible">
-        {/* ========================================================
-            HERO BRAND LOGO: Centered at top of website in grand size
-           ======================================================== */}
-        <div className="w-full flex flex-col items-center justify-center pt-1 sm:pt-2 pb-1 sm:pb-2 px-4 z-30 pointer-events-auto">
-          <Image
-            src="/manaforge-logo.webp"
-            alt="MANAFORGE"
-            width={720}
-            height={270}
-            priority
-            fetchPriority="high"
-            className="w-[290px] min-[390px]:w-[330px] sm:w-[420px] md:w-[500px] lg:w-[580px] xl:w-[660px] 2xl:w-[720px] max-w-[85vw] h-auto object-contain filter drop-shadow-[0_4px_32px_rgba(249,115,22,0.6)] drop-shadow-[0_12px_28px_rgba(0,0,0,0.9)] hover:scale-105 transition-all duration-300 select-none"
-          />
-        </div>
+            {/* Left Column (7/12): Copy & Single Primary Ember CTA */}
+            <div className="lg:col-span-7 space-y-6">
+              <p className="hidden lg:block mf-label text-muted">
+                MANAFORGE // POKÉMON TCG · DE
+              </p>
 
-        {/* Main 4 Cards: 2x2 Grid on Mobile (Zero horizontal scrolling), 4-in-a-row on Desktop */}
-        <main className="w-full max-w-5xl lg:max-w-6xl xl:max-w-7xl 2xl:max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 overflow-visible flex items-center justify-center my-auto">
-          <div className="relative w-full max-w-[390px] min-[410px]:max-w-[420px] sm:max-w-none flex items-center justify-center">
-            {/* Sanfter Kontrast-Schatten direkt hinter den 4 Hauptkarten (um 30% aufgehellt) */}
-            <div className="absolute -inset-3 sm:-inset-6 md:-inset-10 bg-black/50 rounded-[32px] sm:rounded-[48px] blur-2xl sm:blur-3xl pointer-events-none -z-10" />
+              <h1 className="mf-display text-[clamp(38px,5.6vw,72px)] text-bone">
+                Deine Karten.
+                <br />
+                Vier Wege.
+              </h1>
 
-            <div className="grid grid-cols-2 sm:flex sm:flex-row sm:items-center sm:justify-center gap-3 min-[390px]:gap-3.5 sm:gap-4 md:gap-5 lg:gap-6 xl:gap-7 2xl:gap-8 pt-3 sm:pt-6 pb-3 sm:pb-5 px-1 w-full">
-              {heroCards.map((card, index) => (
-                <motion.div
-                  key={card.id}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.08 * index }}
-                  onClick={() => router.push(card.href)}
-                  onMouseEnter={() => setAmbientHoveredCard(card.id as any)}
-                  onMouseLeave={() => setAmbientHoveredCard(null)}
-                  onTouchStart={() => setAmbientHoveredCard(card.id as any)}
-                  onTouchEnd={() => {
-                    setTimeout(() => setAmbientHoveredCard(null), 1200);
-                  }}
-                  className="group relative w-full sm:w-[170px] md:w-[195px] lg:w-[235px] xl:w-[275px] 2xl:w-[315px] h-[205px] min-[390px]:h-[220px] min-[420px]:h-[235px] sm:h-[295px] md:h-[335px] lg:h-[395px] xl:h-[455px] 2xl:h-[505px] shrink-0 cursor-pointer transition-transform duration-300 ease-out hover:-translate-y-2.5 active:scale-95"
-                >
-                  {/* Main Card Box Container (Pokemon Artwork as Background) */}
-                  <div
-                    className={`relative w-full h-full rounded-xl sm:rounded-2xl lg:rounded-3xl border ${card.borderColor} ring-1 ring-white/15 group-hover:ring-white/35 bg-black/80 backdrop-blur-md ${card.glowColor} overflow-hidden shadow-[0_16px_45px_rgba(0,0,0,0.95),_0_4px_16px_rgba(0,0,0,0.8)] flex flex-row justify-between transition-all duration-300`}
+              <p className="text-base sm:text-lg text-muted max-w-xl leading-[1.55]">
+                Vier Facetten, eine Community. Einzelkarten, Graded Slabs und
+                ausgeglichene 1:1 Tauschdeals — geprüft von Sammlern, live
+                synchronisiert mit Discord.
+              </p>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                {currentUser ? (
+                  <Link
+                    href="/create"
+                    className={cn(
+                      BTN_PRIMARY,
+                      "inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] text-sm uppercase tracking-[0.06em]"
+                    )}
                   >
-                    {/* Pokemon Artwork Background with smooth hover zoom and high clarity */}
-                    <img
-                      src={card.bgImage}
-                      alt={card.title}
-                      loading="eager"
-                      decoding="async"
-                      className="absolute inset-0 w-full h-full object-cover object-top sm:object-center transform group-hover:scale-110 transition-transform duration-500 ease-out pointer-events-none select-none z-0 brightness-[0.95] contrast-[1.04]"
-                    />
+                    <span>Karte einstellen</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => openAuthModal("register")}
+                    className={cn(
+                      BTN_PRIMARY,
+                      "inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] text-sm uppercase tracking-[0.06em]"
+                    )}
+                  >
+                    <span>Karte einstellen</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                )}
 
-                    {/* Interaktives Aktions-Badge / Klick-Indikator oben links */}
-                    <div className="absolute top-2 min-[390px]:top-2.5 sm:top-3.5 left-2 min-[390px]:left-2.5 sm:left-3.5 z-20 flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-[7px] min-[390px]:text-[8px] sm:text-[9.5px] lg:text-[11px] font-bold text-white shadow-lg pointer-events-none group-hover:border-white/40 group-hover:bg-black/90 transition-all">
-                      <span className={`w-1.5 h-1.5 rounded-full ${card.badgeDot} shadow-[0_0_6px_currentColor]`} />
-                      <span className="tracking-wide font-black">{card.badgeText}</span>
-                      <ArrowUpRight className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-neutral-400 group-hover:text-white transition-colors" />
-                    </div>
+                <Link
+                  href="/buy"
+                  className={cn(
+                    BTN_SECONDARY,
+                    "inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] text-sm"
+                  )}
+                >
+                  <span>Marktplatz ansehen</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
 
-                    {/* Weicher Grundverlauf für plastische Tiefenwirkung */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 via-40% to-transparent pointer-events-none z-10" />
+            {/* Right Column (5/12): Architectural Crystal Stage on Hairline Crosshair */}
+            <div className="hidden lg:flex lg:col-span-5 justify-end">
+              <div className="relative w-full max-w-[380px] aspect-square border border-seam bg-anvil/35 flex items-center justify-center">
+                {/* Crosshair hairlines */}
+                <span aria-hidden="true" className="absolute inset-x-0 top-1/2 h-px bg-seam" />
+                <span aria-hidden="true" className="absolute inset-y-0 left-1/2 w-px bg-seam" />
 
-                    {/* Intensiver Bottom Fade-out & Blur über das untere Viertel der Karte (~28-32%) für perfekte Lesbarkeit */}
-                    <div className="absolute inset-x-0 bottom-0 h-[32%] sm:h-[30%] bg-gradient-to-t from-black via-black/90 via-50% to-transparent pointer-events-none z-10" />
-                    <div className="absolute inset-x-0 bottom-0 h-[30%] sm:h-[28%] pointer-events-none z-10 backdrop-blur-sm [mask-image:linear-gradient(to_top,black_45%,transparent)] [-webkit-mask-image:linear-gradient(to_top,black_45%,transparent)]" />
+                {/* Corner Facet Coordinates matching the 4 physical crystal quadrants */}
+                <span className="absolute top-3 left-3 font-mono text-[10px] tracking-[0.08em] uppercase text-seek">
+                  04 // GESUCHT
+                </span>
+                <span className="absolute top-3 right-3 font-mono text-[10px] tracking-[0.08em] uppercase text-sell">
+                  01 // VERKAUFEN
+                </span>
+                <span className="absolute bottom-3 left-3 font-mono text-[10px] tracking-[0.08em] uppercase text-trade">
+                  03 // TAUSCHEN
+                </span>
+                <span className="absolute bottom-3 right-3 font-mono text-[10px] tracking-[0.08em] uppercase text-buy">
+                  02 // KAUFEN
+                </span>
 
-                    {/* Top Glass Sheen */}
-                    <div className="absolute inset-x-0 top-0 h-10 sm:h-14 lg:h-18 bg-gradient-to-b from-white/10 to-transparent pointer-events-none z-10" />
-
-                    {/* Background Tech Texture / Halftone Grid (Subtle overlay) */}
-                    <div
-                      className="absolute inset-0 z-10 opacity-15 halftone-pattern pointer-events-none"
-                      style={{
-                        backgroundColor: card.patternColor,
-                      }}
-                    />
-
-                    {/* Left/Center Content Area (with min-w-0 to prevent pushing the fixed sidebar) */}
-                    <div className="relative z-30 flex-1 min-w-0 flex flex-col justify-end p-2.5 min-[390px]:p-3 sm:p-3.5 lg:p-4.5 xl:p-5 pr-1 sm:pr-1.5 lg:pr-2 pb-2.5 min-[390px]:pb-3 sm:pb-3.5 lg:pb-5 xl:pb-6">
-                      {/* Category Title with Adjusted Sizing */}
-                      <h2
-                        className={`text-xs min-[390px]:text-sm sm:text-lg md:text-xl lg:text-2xl xl:text-3xl font-black uppercase tracking-tight leading-none pt-0.5 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] ${card.nameGradient} group-hover:scale-105 transition-transform origin-left`}
-                      >
-                        {card.title}
-                      </h2>
-
-                      {/* Short Full Description */}
-                      <p className="text-[7.5px] min-[390px]:text-[8.5px] sm:text-[9.5px] md:text-[10px] lg:text-xs xl:text-[13px] 2xl:text-sm text-neutral-200 leading-tight lg:leading-snug pt-1 lg:pt-2 xl:pt-2.5 font-normal line-clamp-2 min-[390px]:line-clamp-3 sm:line-clamp-none drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
-                        {card.description}
-                      </p>
-                    </div>
-
-                    {/* Right-Side Vertical Tech Stripe (Strictly fixed uniform width across all cards) */}
-                    <div
-                      className={`relative z-30 w-[24px] min-[390px]:w-[26px] sm:w-[34px] md:w-[40px] lg:w-[46px] xl:w-[54px] 2xl:w-[58px] min-w-[24px] min-[390px]:min-w-[26px] sm:min-w-[34px] md:min-w-[40px] lg:min-w-[46px] xl:min-w-[54px] 2xl:min-w-[58px] max-w-[24px] min-[390px]:max-w-[26px] sm:max-w-[34px] md:max-w-[40px] lg:max-w-[46px] xl:max-w-[54px] 2xl:max-w-[58px] h-full ${card.sidebarBg} flex flex-col items-center justify-between py-2 min-[390px]:py-2.5 sm:py-3 lg:py-4 xl:py-5 px-0.5 lg:px-1 shrink-0 shadow-lg border-l border-black/20 backdrop-blur-md`}
-                    >
-                      {/* Top Category Number Pill */}
-                      <div className="bg-black text-white font-black text-[7px] min-[390px]:text-[8px] sm:text-[9px] lg:text-[11px] xl:text-xs px-1 lg:px-1.5 py-0.5 lg:py-1 rounded-[2px] lg:rounded-sm tracking-wider leading-none shadow">
-                        {card.categoryNum}
-                      </div>
-
-                      {/* Middle Vertical Rotated Title */}
-                      <div className="writing-vertical font-black tracking-wider text-[6.5px] min-[390px]:text-[7.5px] sm:text-[8.5px] md:text-[9.5px] lg:text-[11.5px] xl:text-[13px] 2xl:text-sm text-black uppercase select-none my-auto whitespace-nowrap">
-                        {card.sidebarText}
-                      </div>
-
-                      {/* Bottom Tech Target Circle Icon */}
-                      <div className="w-3 h-3 min-[390px]:w-3.5 min-[390px]:h-3.5 sm:w-4 sm:h-4 lg:w-5 lg:h-5 xl:w-6 xl:h-6 rounded-full bg-black/20 flex items-center justify-center">
-                        <CircleDot className="w-2 h-2 min-[390px]:w-2.5 min-[390px]:h-2.5 sm:w-3 sm:h-3 lg:w-3.5 lg:h-3.5 xl:w-4 xl:h-4 text-black" />
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
+                <CrystalMark
+                  size={210}
+                  variant="facets"
+                  ariaLabel="Manaforge Vier-Facetten-Kristall"
+                  className="relative z-10"
+                />
+              </div>
             </div>
           </div>
-        </main>
+        </div>
 
-        {/* Floating Scroll Indicator that progressively fades out on scroll */}
-        <motion.div
-          style={{
-            opacity: indicatorOpacity,
-            scale: indicatorScale,
-            y: indicatorY,
-          }}
-          className="w-full flex flex-col items-center justify-center pb-2 z-20 pointer-events-auto"
-        >
-          <a
-            href="#ecosystem-bento"
-            className="flex flex-col items-center gap-1.5 text-xs font-semibold tracking-widest uppercase text-ink-muted hover:text-ink transition-colors group cursor-pointer"
-          >
-            <span className="drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] text-[11px] sm:text-xs">
-              Alle 4 Optionen im Detail
-            </span>
-            <motion.div
-              animate={{ y: [0, 6, 0] }}
-              transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-              className="w-8 h-8 rounded-full bg-surface-1/80 backdrop-blur-md border border-hairline-strong flex items-center justify-center group-hover:border-white/35 transition-colors shadow-lg"
-            >
-              <ChevronDown className="w-4 h-4 text-ink" />
-            </motion.div>
-          </a>
-        </motion.div>
+        {/* Live Stats Strip — 4 hairline cells */}
+        <div className="border-t border-seam">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-seam border-x border-seam">
+              <div className="bg-night p-5 sm:p-6">
+                <p className="font-mono text-2xl sm:text-3xl font-medium text-bone tabular-nums">
+                  {counts.total}
+                </p>
+                <p className="mf-label text-subtle mt-1">Aktive Inserate</p>
+              </div>
+              <div className="bg-night p-5 sm:p-6">
+                <p className="font-mono text-2xl sm:text-3xl font-medium text-bone tabular-nums">
+                  {verifiedCollectorsCount}
+                </p>
+                <p className="mf-label text-subtle mt-1">Verifizierte Sammler</p>
+              </div>
+              <div className="bg-night p-5 sm:p-6">
+                <p className="font-mono text-2xl sm:text-3xl font-medium text-bone tabular-nums">
+                  24 STD.
+                </p>
+                <p className="mf-label text-subtle mt-1">Ankauf-Auszahlung</p>
+              </div>
+              <div className="bg-night p-5 sm:p-6">
+                <p className="font-mono text-2xl sm:text-3xl font-medium text-bone tabular-nums">
+                  {completedDealsCount > 0 ? completedDealsCount : "0,00 €"}
+                </p>
+                <p className="mf-label text-subtle mt-1">
+                  {completedDealsCount > 0 ? "Bestätigte Deals" : "Käufergebühren"}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
-      {/* ========================================================
-          DETAILED UNIFIED 4-TIER HORIZONTAL BENTO GRID
-         ======================================================== */}
-      <section
-        id="ecosystem-bento"
-        className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24"
-      >
-        {/* Section Header with Scroll Reveal Animation */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 space-y-3"
-        >
-          <span className="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-ink-subtle">
-            Manaforge Plattform
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-ink tracking-[-0.025em] leading-tight">
-            Alle 4 Kernbereiche{" "}
-            <span className="text-ink-muted">im Detail</span>
-          </h2>
+      {/* ==================================================================== */}
+      {/* 01 // VIER FACETTEN — Pillar Hairline Grid                           */}
+      {/* ==================================================================== */}
+      <section className="py-16 sm:py-24 border-b border-seam">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <p className="mf-label text-muted">01 // VIER FACETTEN</p>
+              <h2 className="mf-h1 text-[clamp(26px,3.6vw,44px)] text-bone">
+                Ein System. Klare Farben.
+              </h2>
+            </div>
+            <Link
+              href="/tcg-index"
+              className="font-mono text-xs uppercase tracking-[0.08em] text-muted hover:text-bone inline-flex items-center gap-1.5 min-h-[44px]"
+            >
+              <span>TCG-Index (29.000+ Karten)</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
 
-          <p className="text-xs sm:text-sm text-ink-muted max-w-2xl mx-auto leading-relaxed">
-            Transparenter Ankauf, geprüfter Marktplatz, fairer 1:1-Tausch und Gesuche in einer ruhigen, zusammenhängenden Community-Plattform.
-          </p>
-        </motion.div>
-
-        {/* Unified 4-Tier Horizontal Bento Grid */}
-        <div className="w-full rounded-3xl border border-hairline bg-surface-1/95 backdrop-blur-2xl shadow-2xl overflow-hidden divide-y divide-white/[0.06]">
-          {bentoDetails.map((bento) => {
-            const isLeft = bento.align === "left";
-            const bentoThemeKey =
-              bento.id === "bento-sell"
-                ? "sell"
-                : bento.id === "bento-buy"
-                ? "buy"
-                : bento.id === "bento-trade"
-                ? "trade"
-                : "looking-for";
-            const modeKey: ModeKey =
-              bento.id === "bento-sell"
-                ? "sell"
-                : bento.id === "bento-buy"
-                ? "buy"
-                : bento.id === "bento-trade"
-                ? "trade"
-                : "want";
-            const modeTheme = MODE_THEME[modeKey];
-
-            return (
-              <div
-                key={bento.id}
-                onMouseEnter={() => setAmbientHoveredCard(bentoThemeKey)}
-                onMouseLeave={() => setAmbientHoveredCard(null)}
-                className="group relative flex flex-col md:flex-row items-center justify-between overflow-hidden transition-colors duration-300 hover:bg-white/[0.02] p-6 sm:p-8 md:p-10 min-h-[260px] sm:min-h-[280px]"
-              >
-                {/* Full-Height Stretched Pokemon Artwork as seamless background (Left-aligned for 01 & 03, Right-aligned for 02 & 04) */}
-                <div
-                  className={`absolute top-0 bottom-0 ${
-                    isLeft ? "left-0 bento-mask-left" : "right-0 bento-mask-right"
-                  } w-full md:w-[60%] lg:w-[56%] h-full pointer-events-none overflow-hidden select-none z-0`}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-seam border border-seam">
+            {PILLAR_CARDS.map((item) => {
+              const theme = MODE_THEME[item.mode];
+              const Icon = theme.icon;
+              const liveCount = item.countKey ? counts[item.countKey] : null;
+              return (
+                <Link
+                  key={item.mode}
+                  href={item.href}
+                  className="group relative bg-night hover:bg-anvil transition-colors p-6 flex flex-col justify-between min-h-[248px]"
                 >
-                  <img
-                    src={bento.pokemonImg}
-                    alt={bento.title}
-                    loading="lazy"
-                    decoding="async"
-                    style={{ objectPosition: bento.objectPosition }}
-                    className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-85 md:opacity-95 ${
-                      bento.flip ? "scale-x-[-1]" : ""
-                    }`}
+                  {/* 2px Facet Top Stripe */}
+                  <span
+                    aria-hidden="true"
+                    className={cn("absolute inset-x-0 top-0 h-[2px]", theme.fill)}
                   />
-                  {/* Horizontal fade into the dark section background on desktop */}
-                  <div
-                    className={`absolute inset-0 hidden md:block ${
-                      isLeft
-                        ? "bg-gradient-to-r from-transparent via-black/30 via-35% via-black/80 via-75% to-black"
-                        : "bg-gradient-to-l from-transparent via-black/30 via-35% via-black/80 via-75% to-black"
-                    }`}
-                  />
-                  {/* Mobile dark overlay to maintain complete text legibility while revealing Pokemon */}
-                  <div className="absolute inset-0 md:hidden bg-gradient-to-b from-black/40 via-black/80 via-60% to-black" />
-                  {/* Subtle bottom edge vignetting so bottom never cuts harshly */}
-                  <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black to-transparent pointer-events-none" />
-                </div>
 
-                {/* Ambient Halftone Grid Noise */}
-                <div className="absolute inset-0 halftone-pattern opacity-5 pointer-events-none z-0" />
+                  <div className="space-y-5">
+                    <div className="flex items-center justify-between gap-3">
+                      <span
+                        className={cn(
+                          "font-mono text-xs font-medium uppercase tracking-[0.08em]",
+                          theme.text
+                        )}
+                      >
+                        {`${theme.num} // ${item.headline}`}
+                      </span>
+                      <Icon className={cn("w-5 h-5", theme.text)} />
+                    </div>
 
-                {/* ================= CONTENT & FEATURES SECTION ================= */}
-                <div
-                  className={`relative z-10 w-full md:w-[56%] lg:w-[52%] flex flex-col justify-center py-2 ${
-                    isLeft ? "md:ml-auto md:pl-8 text-left" : "md:mr-auto md:pr-8 text-left"
-                  }`}
-                >
-                  {/* Category Pill Tag */}
-                  <div className="flex items-center gap-2 mb-2.5">
-                    <span className={cn("inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold tracking-[0.14em] uppercase border backdrop-blur-md", modeTheme.soft)}>
-                      <span className={cn("w-1.5 h-1.5 rounded-full", modeTheme.dot)} />
-                      {bento.categoryName}
+                    <div className="space-y-2">
+                      <h3 className="mf-h2 text-2xl text-bone">{item.headline}</h3>
+                      <p className="text-sm text-muted leading-relaxed">{item.desc}</p>
+                    </div>
+                  </div>
+
+                  <div className="pt-6 mt-6 border-t border-seam flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.08em]">
+                    <span className="text-subtle">
+                      {liveCount !== null
+                        ? `${liveCount} ${liveCount === 1 ? "INSERAT" : "INSERATE"}`
+                        : item.fallbackMetric}
+                    </span>
+                    <span className="text-bone inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                      <span>Öffnen</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
-                  {/* Title */}
-                  <div className="w-full text-left">
-                    <h3 className="text-xl sm:text-2xl md:text-3xl font-black text-ink tracking-tight leading-tight">
-                      {bento.title}
-                    </h3>
-                  </div>
+      {/* ==================================================================== */}
+      {/* 02 // FRISCH EINGESTELLT — Preserved Collector Slabs in Hairline Grid */}
+      {/* ==================================================================== */}
+      <section className="py-16 sm:py-24 border-b border-seam">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <p className="mf-label text-muted">02 // MARKTPLATZ</p>
+              <h2 className="mf-h1 text-[clamp(26px,3.6vw,44px)] text-bone">
+                Frisch eingestellt
+              </h2>
+            </div>
 
-                  {/* Highlighted Focused Description */}
-                  <p className="text-xs sm:text-sm text-ink-muted leading-relaxed my-3 max-w-xl text-left">
-                    {bento.description}
-                  </p>
-
-                  {/* Unified Mode Action CTA Button */}
-                  <div className="w-full pt-2 flex justify-start">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between md:justify-end gap-3 sm:gap-4">
+              {/* Segmented Hairline Pillar Filter Group (2x2 grid on <sm so zero clipping) */}
+              <div
+                role="group"
+                aria-label="Inserate nach Bereich filtern"
+                className="grid grid-cols-2 sm:inline-flex gap-px sm:gap-0 bg-seam sm:bg-night border border-seam sm:divide-x sm:divide-seam w-full sm:w-auto"
+              >
+                {filterTabs.map((tab) => {
+                  const active = showcaseFilter === tab.id;
+                  return (
                     <button
+                      key={tab.id}
                       type="button"
-                      onClick={() => router.push(bento.href)}
+                      aria-pressed={active}
+                      onClick={() => setShowcaseFilter(tab.id)}
                       className={cn(
-                        "h-11 min-h-[44px] px-6 rounded-xl font-black text-xs sm:text-sm flex items-center gap-2 transition-colors active:scale-[0.98] cursor-pointer",
-                        modeTheme.solid,
-                        modeTheme.shadow
+                        "relative px-3 sm:px-3.5 min-h-[44px] font-mono text-xs uppercase tracking-[0.06em] flex sm:inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap",
+                        active ? "bg-anvil text-bone font-bold" : "bg-night text-muted hover:text-bone"
                       )}
                     >
-                      <span>{bento.cta}</span>
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      <span>{tab.label}</span>
+                      <span className="text-[10px] text-subtle tabular-nums">{tab.count}</span>
+                      {active && (
+                        <span
+                          aria-hidden="true"
+                          className={cn("absolute inset-x-0 bottom-0 h-0.5", tab.barClass)}
+                        />
+                      )}
                     </button>
+                  );
+                })}
+              </div>
+
+              <Link
+                href={
+                  showcaseFilter === "trade"
+                    ? "/trade"
+                    : showcaseFilter === "looking_for"
+                    ? "/looking-for"
+                    : "/buy"
+                }
+                className="font-mono text-xs uppercase tracking-[0.08em] text-muted hover:text-bone inline-flex items-center gap-1.5 min-h-[44px]"
+              >
+                <span>Alle ansehen</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          {showcaseCards.length === 0 ? (
+            <div className="border border-seam bg-anvil p-10 text-center space-y-3">
+              <p className="mf-label text-subtle">KEINE INSERATE IN DIESER ANSICHT</p>
+              <p className="text-sm text-muted max-w-md mx-auto">
+                Sobald Sammler neue Karten einstellen, erscheinen sie hier im Collector-Slab-Format.
+              </p>
+            </div>
+          ) : (
+            <>
+              {/* Mobile horizontal snap deck */}
+              <div className="flex md:hidden gap-4 overflow-x-auto snap-x snap-mandatory pb-2 -mx-4 px-4 no-scrollbar">
+                {showcaseCards.map((card) => (
+                  <div
+                    key={card.id}
+                    className="snap-center shrink-0 w-[85vw] max-w-[330px] border border-seam bg-anvil/40 p-4"
+                  >
+                    <CollectorSlabCard card={card} />
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop / Tablet Hairline Plinth Grid */}
+              <div className="hidden md:grid md:grid-cols-2 xl:grid-cols-4 gap-px bg-seam border border-seam">
+                {showcaseCards.map((card) => (
+                  <div
+                    key={card.id}
+                    className="bg-night p-5 flex items-start justify-center"
+                  >
+                    <CollectorSlabCard card={card} />
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      </section>
+
+      {/* ==================================================================== */}
+      {/* 03 // SO FUNKTIONIERT'S + 1:1 TAUSCH ETV-CHECK                       */}
+      {/* ==================================================================== */}
+      <section className="py-16 sm:py-24 border-b border-seam">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="space-y-2">
+            <p className="mf-label text-muted">03 // ABLAUF</p>
+            <h2 className="mf-h1 text-[clamp(26px,3.6vw,44px)] text-bone">
+              Karte zuerst. Fakten sofort.
+            </h2>
+          </div>
+
+          {/* 3-Step Hairline Row */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-seam border border-seam">
+            {STEPS.map((s) => (
+              <div key={s.num} className="bg-night p-6 sm:p-7 space-y-4">
+                <span className="font-mono text-xs text-subtle tracking-[0.08em] block">
+                  SCHRITT {s.num}
+                </span>
+                <h3 className="mf-h2 text-xl text-bone">{s.title}</h3>
+                <p className="text-sm text-muted leading-relaxed">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* 1:1 Trade ETV Specimen (Brand Kit 07) */}
+          <div className="border border-seam bg-anvil p-6 sm:p-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-seam">
+              <div className="space-y-1">
+                <span className="font-mono text-xs uppercase tracking-[0.08em] text-trade">
+                  03 // 1:1 TAUSCH · ETV-ABGLEICH
+                </span>
+                <h3 className="mf-h2 text-xl sm:text-2xl text-bone">
+                  Jeder Tausch auf den Cent ausgeglichen
+                </h3>
+              </div>
+              <Link
+                href="/trade"
+                className={cn(
+                  BTN_SECONDARY,
+                  "inline-flex items-center justify-center gap-2 px-4 min-h-[44px] text-xs font-mono uppercase tracking-[0.08em] self-start sm:self-auto"
+                )}
+              >
+                <span>Zur Tausch-Waage</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-seam border border-seam mt-6">
+              <div className="bg-night p-5 space-y-1.5">
+                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-subtle block">
+                  DU GIBST · NM HOLO RARE · SET 03
+                </span>
+                <p className="font-mono text-xl font-medium text-bone tabular-nums">
+                  ETV 184,00 €
+                </p>
+              </div>
+              <div className="bg-night p-5 space-y-1.5">
+                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-trade block">
+                  DU BEKOMMST · PSA 9 FULL ART · SET 11
+                </span>
+                <p className="font-mono text-xl font-medium text-trade tabular-nums">
+                  ETV 201,50 €
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm text-muted">
+              <p>
+                Differenz:{" "}
+                <span className="font-mono font-medium text-bone tabular-nums">
+                  17,50 €
+                </span>{" "}
+                — Zuzahlung hinzufügen oder direkt ein Gegenangebot senden.
+              </p>
+              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-subtle">
+                TRANSPARENTE BEWERTUNG OHNE KLEINGEDRUCKTES
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ==================================================================== */}
+      {/* 04 // VERTRAUEN & DISCORD LIVE-SYNC (Brand Kit 08)                   */}
+      {/* ==================================================================== */}
+      <section className="py-16 sm:py-24 border-b border-seam">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="space-y-2">
+            <p className="mf-label text-muted">04 // VERTRAUEN &amp; DISCORD</p>
+            <h2 className="mf-h1 text-[clamp(26px,3.6vw,44px)] text-bone">
+              Geprüfte Sammler. Live in Discord.
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-px bg-seam border border-seam">
+            {/* Left: Verification System */}
+            <div className="bg-night p-6 sm:p-8 flex flex-col justify-between space-y-6">
+              <div className="space-y-3">
+                <span className="mf-label text-subtle">MANAFORGE-SIEGEL</span>
+                <h3 className="mf-h2 text-2xl text-bone">
+                  Verifiziert ab 3 abgeschlossenen Deals
+                </h3>
+                <p className="text-sm text-muted leading-relaxed">
+                  Jeder abgeschlossene Kauf oder Tausch wird von beiden Seiten
+                  bestätigt. Ab 3 Deals — oder nach manueller Prüfung — erhält
+                  dein Profil das Verifizierungs-Siegel.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-px bg-seam border border-seam">
+                {VERIFICATION_TIERS.map((t) => (
+                  <div key={t.level} className="bg-anvil p-3.5 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <VerifiedSeal level={t.level} size={20} />
+                      <span className="font-mono text-[10px] text-subtle">
+                        0{t.level}
+                      </span>
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-bone">{t.label}</p>
+                      <p className="font-mono text-[10px] text-muted">{t.deals}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right: Discord Real-Time Embed Preview */}
+            <div className="bg-night p-6 sm:p-8 flex flex-col justify-between space-y-6">
+              <div className="space-y-3">
+                <span className="mf-label text-subtle inline-flex items-center gap-2">
+                  <DiscordIcon className="w-3.5 h-3.5 text-bone" />
+                  <span>ECHTZEIT-SYNCHRONISATION</span>
+                </span>
+                <h3 className="mf-h2 text-2xl text-bone">
+                  Jedes Inserat direkt in den Kanälen
+                </h3>
+                <p className="text-sm text-muted leading-relaxed">
+                  Verkäufe, Tauschangebote und Gesuche landen automatisch mit
+                  Facetten-Farbe, Collector Slab und Datenfeldern in Discord.
+                </p>
+              </div>
+
+              {/* Discord Embed Specimens matching Brand Kit 08 */}
+              <div className="space-y-3">
+                <div className="bg-anvil border border-seam border-l-[3px] border-l-buy p-4 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.08em]">
+                    <span className="text-buy">#KAUFEN · NEUES INSERAT</span>
+                    <span className="text-subtle">LIVE</span>
+                  </div>
+                  <p className="text-sm font-bold text-bone">
+                    Full Art Trainer · Deutsch
+                  </p>
+                  <div className="grid grid-cols-3 gap-2 pt-1 font-mono text-xs">
+                    <div>
+                      <span className="block text-[10px] text-subtle">PREIS</span>
+                      <span className="text-bone">64,90 €</span>
+                    </div>
+                    <div>
+                      <span className="block text-[10px] text-subtle">ZUSTAND</span>
+                      <span className="text-bone">NM</span>
+                    </div>
+                    <div>
+                      <span className="block text-[10px] text-subtle">SCANS</span>
+                      <span className="text-bone">Vorne + Hinten</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-anvil border border-seam border-l-[3px] border-l-trade p-4 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.08em]">
+                    <span className="text-trade">#TAUSCHEN · 1:1 TAUSCH</span>
+                    <span className="text-subtle">LIVE</span>
+                  </div>
+                  <p className="text-sm font-bold text-bone">
+                    Holo Rare ⇄ Full Art
+                  </p>
+                  <div className="grid grid-cols-3 gap-2 pt-1 font-mono text-xs">
+                    <div>
+                      <span className="block text-[10px] text-subtle">GIBST</span>
+                      <span className="text-bone">184,00 €</span>
+                    </div>
+                    <div>
+                      <span className="block text-[10px] text-subtle">BEKOMMST</span>
+                      <span className="text-bone">201,50 €</span>
+                    </div>
+                    <div>
+                      <span className="block text-[10px] text-subtle">AUSGLEICH</span>
+                      <span className="text-trade">+ 17,50 €</span>
+                    </div>
                   </div>
                 </div>
               </div>
-            );
-          })}
-        </div>
-
-        {/* Community & Discord Quick Banner */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="mt-14 rounded-3xl border border-hairline bg-surface-1/95 backdrop-blur-xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-2xl relative overflow-hidden"
-        >
-          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
-          <div className="flex items-center gap-4 text-left">
-            <div className="w-12 h-12 rounded-2xl bg-surface-2 border border-hairline-strong flex items-center justify-center shrink-0">
-              <VerifiedSeal level={3} size={28} />
-            </div>
-            <div>
-              <h4 className="text-base sm:text-lg font-black text-ink tracking-tight">
-                Verifizierte TCG-Community &amp; Discord Live-Sync
-              </h4>
-              <p className="text-xs sm:text-sm text-ink-muted mt-0.5 leading-relaxed">
-                Jedes Inserat, jedes Gesuch und jeder Tausch wird in Echtzeit mit unserem Discord synchronisiert.
-              </p>
             </div>
           </div>
+        </div>
+      </section>
 
-          <button
-            type="button"
-            onClick={() => router.push("/buy")}
-            className="h-11 min-h-[44px] px-6 rounded-xl bg-white hover:bg-neutral-200 text-black font-black text-xs transition-colors active:scale-[0.98] shrink-0 flex items-center gap-2 cursor-pointer"
-          >
-            <span>Zum Marktplatz</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </button>
-        </motion.div>
+      {/* ==================================================================== */}
+      {/* 05 // CLOSING BAND — Anvil Surface + Single Ember CTA                */}
+      {/* ==================================================================== */}
+      <section className="bg-anvil border-b border-seam">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <p className="mf-label text-sell">01 // ANKAUF &amp; MARKTPLATZ</p>
+            <h2 className="mf-h1 text-[clamp(24px,3.2vw,38px)] text-bone">
+              Einzelkarten listen oder ganze Sammlung verkaufen.
+            </h2>
+            <p className="text-sm text-muted">
+              Auszahlung bei Manacards innerhalb von 24 Stunden per PayPal oder
+              IBAN — oder direkt gebührenfrei in der Community handeln.
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+            <Link
+              href="/sell/bulk"
+              className={cn(
+                BTN_SECONDARY,
+                "inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] text-xs uppercase tracking-[0.06em]"
+              )}
+            >
+              <span>Sammlung einreichen</span>
+            </Link>
+            <Link
+              href="/create"
+              className={cn(
+                BTN_PRIMARY,
+                "inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] text-xs uppercase tracking-[0.06em]"
+              )}
+            >
+              <CheckCircle2 className="w-4 h-4" />
+              <span>Inserat erstellen</span>
+            </Link>
+          </div>
+        </div>
       </section>
     </div>
   );
 }
-
-
-
-
-
-
-
-

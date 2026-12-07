@@ -2,12 +2,6 @@ import React from "react";
 import { Languages, Globe2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/**
- * Sprach-Kennzeichnung ohne Emoji-Flaggen.
- * Emoji-Flaggen rendern je nach Betriebssystem unterschiedlich (Windows zeigt nur Buchstaben)
- * und wirken unruhig. Stattdessen: präzise CSS-Mikroflaggen + ISO-Code in Mono-Typografie.
- */
-
 export interface LanguageMeta {
   code: string;
   label: string;
@@ -47,7 +41,6 @@ export function getLanguageMeta(lang?: string | null): LanguageMeta {
   );
 }
 
-/** Reiner Sprachcode (z. B. für die weiße Slab-Plakette) */
 export function getLanguageCode(lang?: string | null): string {
   return getLanguageMeta(lang).code;
 }
@@ -62,13 +55,13 @@ export function FlagSwatch({
   const meta = getLanguageMeta(lang);
   if (!meta.flag) {
     const Icon = meta.code === "INT" ? Globe2 : Languages;
-    return <Icon aria-hidden className={cn("w-3.5 h-3.5 text-ink-subtle flex-shrink-0", className)} />;
+    return <Icon aria-hidden="true" className={cn("w-3.5 h-3.5 text-subtle shrink-0", className)} />;
   }
   return (
     <span
-      aria-hidden
+      aria-hidden="true"
       className={cn(
-        "inline-block w-[15px] h-[10px] rounded-[2px] flex-shrink-0 ring-1 ring-black/20 shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.25)]",
+        "inline-block w-[15px] h-[10px] rounded-none shrink-0 border border-seam",
         className
       )}
       style={{ background: meta.flag }}
@@ -78,9 +71,7 @@ export function FlagSwatch({
 
 interface LanguageTagProps {
   lang?: string | null;
-  /** Zeigt den ausgeschriebenen Sprachnamen statt nur des Codes */
   showLabel?: boolean;
-  /** "dark" für dunkle Flächen, "plain" ohne Rahmen */
   variant?: "dark" | "plain";
   className?: string;
 }
@@ -93,15 +84,15 @@ export function LanguageTag({ lang, showLabel = false, variant = "dark", classNa
       className={cn(
         "inline-flex items-center gap-1.5 leading-none whitespace-nowrap",
         variant === "dark" &&
-          "px-2 py-1 rounded-md bg-white/[0.04] border border-hairline text-ink-muted",
+          "px-2 py-1 rounded-none bg-night border border-seam text-muted",
         className
       )}
     >
       <FlagSwatch lang={lang} />
       {showLabel ? (
-        <span className="text-[11px] font-semibold">{meta.label}</span>
+        <span className="font-mono text-[11px] font-medium uppercase tracking-[0.06em]">{meta.label}</span>
       ) : (
-        <span className="font-mono text-[10px] font-semibold tracking-[0.08em]">{meta.code}</span>
+        <span className="font-mono text-[10px] font-medium tracking-[0.08em]">{meta.code}</span>
       )}
     </span>
   );

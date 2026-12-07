@@ -130,7 +130,7 @@ export async function generateSlabImageBuffer(
       ? "JP"
       : langUpper;
 
-  // Type configuration exactly mirroring collector-slab-card.tsx
+  // Type configuration aligned to Manaforge Brand Kit v1.0 Facets + Ember CTA
   const typeConfig: Record<
     string,
     {
@@ -147,52 +147,52 @@ export async function generateSlabImageBuffer(
     }
   > = {
     sell: {
-      collectionTag: "EINGESTELLT: NEU",
+      collectionTag: "02 // KAUFEN",
       valueLabel: "KAUFPREIS",
-      valueColor: "#fcd34d",
+      valueColor: "#5CC2E4",
       btnText: "Kaufen",
-      btnBg: "#fbbf24",
-      btnTextColor: "#1c1300",
-      perkText: "Sofortkauf im Marktplatz",
-      perkBg: "rgba(251, 191, 36, 0.12)",
-      perkBorder: "rgba(251, 191, 36, 0.28)",
-      perkColor: "#fcd34d",
+      btnBg: "#E9703E",
+      btnTextColor: "#0F0E15",
+      perkText: "Geprüftes Community-Inserat",
+      perkBg: "rgba(92, 194, 228, 0.12)",
+      perkBorder: "rgba(92, 194, 228, 0.35)",
+      perkColor: "#5CC2E4",
     },
     trade: {
-      collectionTag: "1:1 TAUSCH",
-      valueLabel: "ESTIMATED TRADE VALUE",
-      valueColor: "#c4b5fd",
-      btnText: "Angebot machen",
-      btnBg: "#8b5cf6",
-      btnTextColor: "#ffffff",
-      perkText: "Gleichwertiger Tausch gesucht",
-      perkBg: "rgba(139, 92, 246, 0.14)",
-      perkBorder: "rgba(139, 92, 246, 0.32)",
-      perkColor: "#c4b5fd",
+      collectionTag: "03 // TAUSCHEN",
+      valueLabel: "TAUSCHWERT (ETV)",
+      valueColor: "#B6A2F2",
+      btnText: "Tauschen",
+      btnBg: "#E9703E",
+      btnTextColor: "#0F0E15",
+      perkText: "Fairer 1:1 Tausch nach ETV",
+      perkBg: "rgba(182, 162, 242, 0.12)",
+      perkBorder: "rgba(182, 162, 242, 0.35)",
+      perkColor: "#B6A2F2",
     },
     looking_for: {
-      collectionTag: "KOPFGELD",
+      collectionTag: "04 // GESUCHT",
       valueLabel: "MAXIMALES BUDGET",
-      valueColor: "#fdba74",
+      valueColor: "#74D39A",
       btnText: "Karte anbieten",
-      btnBg: "#f97316",
-      btnTextColor: "#ffffff",
-      perkText: "Gesuch aus der Community",
-      perkBg: "rgba(249, 115, 22, 0.12)",
-      perkBorder: "rgba(249, 115, 22, 0.28)",
-      perkColor: "#fdba74",
+      btnBg: "#E9703E",
+      btnTextColor: "#0F0E15",
+      perkText: "Gesuch in #gesucht",
+      perkBg: "rgba(116, 211, 154, 0.12)",
+      perkBorder: "rgba(116, 211, 154, 0.35)",
+      perkColor: "#74D39A",
     },
     bulk: {
-      collectionTag: "ANKAUF",
+      collectionTag: "01 // VERKAUFEN",
       valueLabel: "ANKAUFSPREIS",
-      valueColor: "#f1f5f9",
+      valueColor: "#E8B15C",
       btnText: "Ankauf prüfen",
-      btnBg: "#f1f5f9",
-      btnTextColor: "#0b1220",
-      perkText: "Manacards Ankauf-Service",
-      perkBg: "rgba(241, 245, 249, 0.08)",
-      perkBorder: "rgba(241, 245, 249, 0.24)",
-      perkColor: "#e2e8f0",
+      btnBg: "#E9703E",
+      btnTextColor: "#0F0E15",
+      perkText: "Auszahlung in 24 Std.",
+      perkBg: "rgba(232, 177, 92, 0.12)",
+      perkBorder: "rgba(232, 177, 92, 0.35)",
+      perkColor: "#E8B15C",
     },
   };
 
@@ -222,41 +222,22 @@ export async function generateSlabImageBuffer(
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: "#07090e",
+        backgroundColor: "#0F0E15",
         position: "relative",
       }}
     >
-      {/* Subtle ambient backdrop reflection */}
-      <div
-        style={{
-          display: "flex",
-          position: "absolute",
-          width: "380px",
-          height: "700px",
-          borderRadius: "32px",
-          backgroundColor:
-            type === "trade"
-              ? "rgba(168, 85, 247, 0.15)"
-              : type === "looking_for"
-              ? "rgba(6, 182, 212, 0.15)"
-              : "rgba(16, 185, 129, 0.14)",
-          filter: "blur(40px)",
-        }}
-      />
-
       {/* The Acrylic Display Slab (Exact class matching .acrylic-display-slab) */}
       <div
         style={{
           width: "410px",
           display: "flex",
           flexDirection: "column",
-          borderRadius: "28px",
+          borderRadius: "26px",
           background:
-            "linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.03) 40%, rgba(15,23,42,0.45) 100%)",
-          border: "1.5px solid rgba(255, 255, 255, 0.24)",
+            "linear-gradient(145deg, rgba(44,41,56,0.95) 0%, rgba(28,26,35,0.98) 55%, rgba(15,14,21,1) 100%)",
+          border: "1.5px solid rgba(244, 241, 234, 0.22)",
           padding: "16px",
           position: "relative",
-          boxShadow: "0 25px 60px rgba(0, 0, 0, 0.88)",
         }}
       >
         {/* Chamfered Bevel Inner Line (.slab-edge-bevel) */}

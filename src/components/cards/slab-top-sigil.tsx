@@ -2,70 +2,71 @@
 
 import React from "react";
 import { cn } from "@/lib/utils";
+import { CrystalMark, type CrystalVariant } from "@/components/brand/manaforge-brand";
 
 interface SlabTopSigilProps {
   className?: string;
   isExpanded?: boolean;
   onClick?: (e: React.MouseEvent) => void;
   interactive?: boolean;
+  facet?: "sell" | "buy" | "trade" | "seek";
+  controlsId?: string;
 }
 
 /**
- * Manaforge-Siegel für Collector Slabs
- * - Lebendiges Glimmen & Magma-Wärmeaura (Smoldering Heat Glow) dauerhaft aktiv
- * - Aufsteigende Asche- & Funken-Partikel dauerhaft aktiv
- * - 90°-Drehanimation beim Ausklappen
+ * Manaforge Crystal Sigil Trigger for Collector Slabs (Brand Kit v1.0)
+ * - Replaces legacy lava PNG + ash particles with the faceted Manaforge Crystal.
+ * - Flanked by hairlines (`——◆——`), minimum 44x44px hit area when interactive.
+ * - Rotates 90° on expand so the lit pillar facet visibly turns.
  */
 export function SlabTopSigil({
   className,
   isExpanded = false,
   onClick,
   interactive = false,
+  facet,
+  controlsId,
 }: SlabTopSigilProps) {
+  const variant: CrystalVariant = facet ? `pillar-${facet}` : "light";
+
+  if (!interactive) {
+    return (
+      <div className={cn("w-full flex items-center gap-3 select-none pointer-events-none", className)}>
+        <span aria-hidden="true" className="flex-1 h-px bg-bone/15" />
+        <span
+          className={cn(
+            "inline-flex items-center justify-center transition-transform duration-300 motion-reduce:transition-none",
+            isExpanded && "rotate-90"
+          )}
+        >
+          <CrystalMark size={22} variant={variant} />
+        </span>
+        <span aria-hidden="true" className="flex-1 h-px bg-bone/15" />
+      </div>
+    );
+  }
+
   return (
-    <div
-      onClick={onClick}
-      className={cn(
-        "relative flex items-center justify-center select-none group/sigil-btn",
-        interactive ? "cursor-pointer pointer-events-auto" : "pointer-events-none",
-        className
-      )}
-      title={interactive ? (isExpanded ? "Details einklappen" : "Details & Sammler ausklappen") : undefined}
-    >
-      {/* 1. Pulsierende Magma-Wärmeaura (Smoldering Heat Core Glow) */}
-      <div className="slab-sigil-heat-aura" />
-
-      {/* 2. Aufsteigende Asche- & glimmende Funken-Partikel (Sparks of Ash Rising) */}
-      <div className="slab-ash-emitter">
-        {/* Funke 1: Magma-Glut aus linker Sichel */}
-        <span className="slab-ash-particle ash-p1" />
-        {/* Funke 2: Heller Glutpartikel aus innerer Lavaspirale */}
-        <span className="slab-ash-particle ash-p2" />
-        {/* Funke 3: Aufsteigende Glut aus oberem Lavagestein */}
-        <span className="slab-ash-particle ash-p3" />
-        {/* Funke 4: Feine Ascheflocke aus rechter Glutspitze */}
-        <span className="slab-ash-particle ash-p4" />
-        {/* Funke 5: Aschepartikel aus unterer Felsbasis */}
-        <span className="slab-ash-particle ash-p5" />
-        {/* Funke 6: Mikro-Glutfunke aus dem oberen Flammenkern */}
-        <span className="slab-ash-particle ash-p6" />
-      </div>
-
-      {/* 3. Das eigentliche Fels- & Lavasiegel mit 90°-Drehung & Glut-Flicker */}
-      <div
-        className={cn(
-          "slab-top-sigil transition-transform duration-500 ease-out",
-          isExpanded && "rotate-90"
-        )}
+    <div className={cn("w-full flex items-center gap-2 select-none", className)}>
+      <span aria-hidden="true" className="flex-1 h-px bg-bone/15" />
+      <button
+        type="button"
+        onClick={onClick}
+        aria-expanded={isExpanded}
+        aria-controls={controlsId}
+        aria-label={isExpanded ? "Sammler-Details einklappen" : "Sammler-Details ausklappen"}
+        className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center cursor-pointer text-bone hover:bg-bone/5 transition-colors rounded-none"
       >
-        <img
-          src="/manaforge-emblem.png"
-          alt="Manaforge Siegel"
-          className="w-full h-full object-contain slab-sigil-img"
-          loading="eager"
-          draggable={false}
-        />
-      </div>
+        <span
+          className={cn(
+            "inline-flex items-center justify-center transition-transform duration-300 motion-reduce:transition-none",
+            isExpanded && "rotate-90"
+          )}
+        >
+          <CrystalMark size={24} variant={variant} />
+        </span>
+      </button>
+      <span aria-hidden="true" className="flex-1 h-px bg-bone/15" />
     </div>
   );
 }

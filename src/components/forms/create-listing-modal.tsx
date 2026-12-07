@@ -11,10 +11,6 @@ interface CreateListingModalProps {
   onClose: () => void;
 }
 
-/**
- * Backward compatibility wrapper for CreateListingModal.
- * Embeds the next-level CardForgeStudio.
- */
 export function CreateListingModal({
   initialType = "looking_for",
   isOpen,
@@ -38,7 +34,12 @@ export function CreateListingModal({
   if (!isOpen || !mounted) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-xl overflow-y-auto">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Inserat erstellen"
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-0 sm:p-6 bg-night/90 overflow-y-auto"
+    >
       <div className="w-full max-w-5xl my-auto">
         <CardForgeStudio
           initialType={initialType}

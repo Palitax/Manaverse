@@ -1230,20 +1230,20 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const dispatchDiscordWebhook = async (listing: CardListing) => {
     let channel: "sell" | "trade" | "looking_for" = "sell";
-    let embedColor = 0xfbbf24;
-    let typeLabel = "VERKAUF";
+    let embedColor = 6079204; // #5CC2E4 Buy Facet
+    let typeLabel = "KAUFEN";
 
     if (listing.type === "sell") {
       channel = "sell";
-      embedColor = 0xfbbf24;
-      typeLabel = "VERKAUF";
+      embedColor = 6079204; // #5CC2E4
+      typeLabel = "KAUFEN";
     } else if (listing.type === "trade") {
       channel = "trade";
-      embedColor = 0x8b5cf6;
+      embedColor = 11969266; // #B6A2F2
       typeLabel = "TAUSCH";
     } else if (listing.type === "looking_for") {
       channel = "looking_for";
-      embedColor = 0xf97316;
+      embedColor = 7656346; // #74D39A
       typeLabel = "GESUCH";
     }
 
@@ -1687,7 +1687,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           embed: {
             title: `[MANACARDS ANKAUF] Neue Sammlung eingereicht von ${currentUser.username}!`,
             description: `Enthält **${newSubmission.totalCards} Karten**. Wunschpreis: ${newSubmission.askingPrice ? `${newSubmission.askingPrice} €` : "Offen / Gebot erwünscht"}\n\nNotizen: ${newSubmission.notes || "Keine"}`,
-            color: 0xe2e8f0,
+            color: 15249756, // #E8B15C Sell / Ankauf Facet
             fields: newSubmission.cards.slice(0, 5).map((c, i) => ({
               name: `Karte #${i + 1}: ${c.name}`,
               value: `Zustand: ${c.condition} | Sprache: ${c.language}${c.estimatedValue ? ` | Wert: ${c.estimatedValue} €` : ""}`,

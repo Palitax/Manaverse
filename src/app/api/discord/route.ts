@@ -11,43 +11,43 @@ const channelConfig: Record<
     avatarUrl: string;
     color: number;
     badge: string;
-    tagEmoji: string;
+    channelTag: string;
   }
 > = {
   sell: {
-    botName: "Manaforge • VERKAUF 🟡",
+    botName: "Manaforge · Kaufen",
     avatarUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png",
-    color: 0xfbbf24, // Gold (Kaufen / Sofortkauf)
-    badge: "VERKAUF (SOFORTKAUF)",
-    tagEmoji: "🟡",
+    color: 6079204, // #5CC2E4 (02 // Buy / Kaufen Facet)
+    badge: "#KAUFEN · NEUES INSERAT",
+    channelTag: "02 // KAUFEN",
   },
   trade: {
-    botName: "Manaforge • TAUSCH 🟣",
+    botName: "Manaforge · Tauschen",
     avatarUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/master-ball.png",
-    color: 0x8b5cf6, // Violett (Tauschen)
-    badge: "1:1 KARTEN-TAUSCH",
-    tagEmoji: "🟣",
+    color: 11969266, // #B6A2F2 (03 // Trade / Tauschen Facet)
+    badge: "#TAUSCHEN · 1:1 TAUSCH",
+    channelTag: "03 // TAUSCHEN",
   },
   looking_for: {
-    botName: "Manaforge • GESUCH 🟠",
+    botName: "Manaforge · Gesucht",
     avatarUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/great-ball.png",
-    color: 0xf97316, // Orange (Gesucht)
-    badge: "GESUCH",
-    tagEmoji: "🟠",
+    color: 7656346, // #74D39A (04 // Seek / Gesucht Facet)
+    badge: "#GESUCHT · GESUCH",
+    channelTag: "04 // GESUCHT",
   },
   bulk: {
-    botName: "Manaforge • ANKAUF 📦",
+    botName: "Manaforge · Ankauf",
     avatarUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/ultra-ball.png",
-    color: 0xe2e8f0, // Platin (Manacards Ankauf)
-    badge: "SAMMLUNG-ANKAUF",
-    tagEmoji: "⚪",
+    color: 15249756, // #E8B15C (01 // Sell / Verkaufen Facet)
+    badge: "#VERKAUFEN · ANKAUF",
+    channelTag: "01 // VERKAUFEN",
   },
   test: {
-    botName: "Manaforge • TEST-SIGNAL 🧪",
+    botName: "Manaforge · System",
     avatarUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/safari-ball.png",
-    color: 0x6366f1, // Indigo
-    badge: "TEST-SIGNAL",
-    tagEmoji: "⚪",
+    color: 15298622, // #E9703E (Ember)
+    badge: "SYSTEM · VERBINDUNGSTEST",
+    channelTag: "TEST",
   },
 };
 
@@ -164,8 +164,7 @@ export async function POST(request: Request) {
     const sanitizedEmbed = embed
       ? {
           author: {
-            name: `${cfg.tagEmoji} ${cfg.badge} • MANAFORGE MARKTPLATZ`,
-            icon_url: cfg.avatarUrl,
+            name: `${cfg.channelTag} · ${cfg.badge}`,
           },
           title: String(embed.title || "").slice(0, 256),
           description: String(embed.description || "").slice(0, 2048),

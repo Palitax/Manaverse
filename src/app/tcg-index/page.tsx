@@ -14,10 +14,11 @@ import {
 import { TCG_SETS, TCG_CARDS } from "@/lib/tcg-index-data";
 import { CardLanguage, PokemonApiCard } from "@/types";
 import { cn } from "@/lib/utils";
+import { BTN_PRIMARY, BTN_SECONDARY, INPUT_BASE } from "@/lib/design-system";
 import { FlagSwatch, LanguageTag, getLanguageCode } from "@/components/ui/language-tag";
 
 const LANGUAGE_TABS: { id: CardLanguage | "ALL"; label: string }[] = [
-  { id: "ALL", label: "Alle Sprachen" },
+  { id: "ALL", label: "Alle" },
   { id: "DE", label: "Deutsch" },
   { id: "EN", label: "Englisch" },
   { id: "JP", label: "Japanisch" },
@@ -37,14 +38,8 @@ function localTcgToApiCard(c: (typeof TCG_CARDS)[number]): PokemonApiCard {
     language: c.language,
     number: c.number,
     rarity: c.rarity,
-    set: {
-      id: c.setCode,
-      name: c.setName,
-    },
-    images: {
-      small: c.imageUrl,
-      large: c.imageUrl,
-    },
+    set: { id: c.setCode, name: c.setName },
+    images: { small: c.imageUrl, large: c.imageUrl },
   };
 }
 
@@ -64,13 +59,9 @@ export default function TcgIndexPage() {
   const [offset, setOffset] = useState<number>(0);
 
   const toggleCardTitle = (cardId: string) => {
-    setToggledCardIds((prev) => ({
-      ...prev,
-      [cardId]: !prev[cardId],
-    }));
+    setToggledCardIds((prev) => ({ ...prev, [cardId]: !prev[cardId] }));
   };
 
-  // Fetch paginated cards from unified server TCG index (27,200+ JP cards + DE/EN/KR/CN)
   useEffect(() => {
     const controller = new AbortController();
     const timer = setTimeout(async () => {
@@ -83,15 +74,11 @@ export default function TcgIndexPage() {
           params.set("language", selectedLanguage);
           params.set("strict", "1");
         }
-        if (selectedSetCode !== "ALL") {
-          params.set("set", selectedSetCode);
-        }
+        if (selectedSetCode !== "ALL") params.set("set", selectedSetCode);
         params.set("limit", String(PAGE_SIZE));
         params.set("offset", "0");
 
-        const res = await fetch(`/api/pokemon?${params.toString()}`, {
-          signal: controller.signal,
-        });
+        const res = await fetch(`/api/pokemon?${params.toString()}`, { signal: controller.signal });
         if (res.ok) {
           const data = await res.json();
           if (Array.isArray(data?.cards)) {
@@ -100,9 +87,7 @@ export default function TcgIndexPage() {
           }
         }
       } catch (err: any) {
-        if (err?.name !== "AbortError") {
-          console.warn("TCG-Index Abfragefehler:", err);
-        }
+        if (err?.name !== "AbortError") console.warn("TCG-Index Abfragefehler:", err);
       } finally {
         setIsLoading(false);
       }
@@ -125,9 +110,7 @@ export default function TcgIndexPage() {
         params.set("language", selectedLanguage);
         params.set("strict", "1");
       }
-      if (selectedSetCode !== "ALL") {
-        params.set("set", selectedSetCode);
-      }
+      if (selectedSetCode !== "ALL") params.set("set", selectedSetCode);
       params.set("limit", String(PAGE_SIZE));
       params.set("offset", String(nextOffset));
 
@@ -146,7 +129,6 @@ export default function TcgIndexPage() {
     }
   };
 
-  // Filtered Sets
   const filteredSets = useMemo(() => {
     return TCG_SETS.filter((s) => {
       const matchLang = selectedLanguage === "ALL" || s.language === selectedLanguage;
@@ -162,418 +144,385 @@ export default function TcgIndexPage() {
   }, [selectedLanguage, searchQuery]);
 
   return (
-    <div className="min-h-screen bg-[#060911] text-white pt-20 pb-28 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
-      <div className="max-w-7xl mx-auto relative">
-        <div className="absolute -top-32 -left-32 w-96 h-96 bg-indigo-600/15 rounded-full blur-[140px] pointer-events-none" />
-        
-
-        {/* Header Hero Section */}
-        <div className="relative z-10 text-center max-w-3xl mx-auto space-y-4 mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-neutral-300 backdrop-blur-md">
-            <Database className="w-4 h-4 text-ink-subtle" />
-            <span>Vollständiger Pokémon TCG-Index (29.200+ japanische & internationale Karten)</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
-            Einheitlicher{" "}
-            <span className="text-ink-muted">
-              TCG-Katalog
-            </span>
-          </h1>
-
-          <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
-            Verifizierte Kartennamen, sämtliche japanische Erweiterungen & Promo-Serien (1996–2026 inkl. XY-P, SM-P, S-P, SV-P, Old Back) sowie internationale Set-Verknüpfungen für Deutsch, Englisch, Japanisch, Koreanisch und Chinesisch.
+    <div className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      {/* Header */}
+      <header className="pb-6 mb-6 border-b border-seam flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div className="space-y-2 max-w-2xl">
+          <span className="mf-label text-muted inline-flex items-center gap-2">
+            <Database className="w-3.5 h-3.5" />
+            <span>DATENBANK // 1996–2026</span>
+          </span>
+          <h1 className="mf-h1 text-[clamp(28px,4vw,44px)] text-bone">TCG-Kartenindex</h1>
+          <p className="text-sm text-muted leading-relaxed">
+            Geprüfte Kartennamen, sämtliche japanische Erweiterungen und Promo-Serien (XY-P, SM-P,
+            S-P, SV-P, Old Back) sowie internationale Set-Verknüpfungen.
           </p>
         </div>
 
-        {/* Global Controls & Language Selector */}
-        <div className="relative z-10 space-y-4 mb-8">
-          {/* Language Selector Pills */}
-          <div className="flex items-center justify-center gap-2 flex-wrap">
-            {LANGUAGE_TABS.map((tab) => {
-              const isSelected = selectedLanguage === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => {
-                    setSelectedLanguage(tab.id);
-                    setSelectedSetCode("ALL");
-                  }}
-                  className={cn(
-                    "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 cursor-pointer min-h-[44px] border active:scale-95",
-                    isSelected
-                      ? "bg-white text-black border-white"
-                      : "bg-surface-2 hover:bg-white/[0.06] text-ink-muted border-hairline"
-                  )}
-                >
-                  <FlagSwatch lang={tab.id} />
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
+        <div className="border border-seam bg-anvil px-4 py-3 self-start md:self-auto">
+          <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-subtle block">
+            TREFFER IM INDEX
+          </span>
+          <span className="font-mono text-xl font-medium text-bone tabular-nums">
+            {totalCards.toLocaleString("de-DE")}
+          </span>
+        </div>
+      </header>
+
+      {/* Controls */}
+      <div className="space-y-3 mb-8">
+        {/* Language Hairline Bar */}
+        <div className="inline-flex flex-wrap border border-seam bg-anvil divide-x divide-seam">
+          {LANGUAGE_TABS.map((tab) => {
+            const isSelected = selectedLanguage === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => {
+                  setSelectedLanguage(tab.id);
+                  setSelectedSetCode("ALL");
+                }}
+                className={cn(
+                  "relative px-3.5 py-2.5 text-xs font-semibold transition-colors flex items-center gap-2 cursor-pointer min-h-[44px]",
+                  isSelected ? "bg-night text-bone" : "text-muted hover:text-bone hover:bg-anvil-hover"
+                )}
+              >
+                <FlagSwatch lang={tab.id} />
+                <span>{tab.label}</span>
+                {isSelected && (
+                  <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[2px] bg-bone" />
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Search, Set Select & View Switcher */}
+        <div className="p-3 bg-anvil border border-seam flex flex-col lg:flex-row gap-2.5 items-stretch lg:items-center justify-between">
+          <div className="relative flex-1">
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Suche nach Pokémon, Nummer oder Set (z. B. Pikachu 070/XY-P, Glurak 201, リザードン) …"
+              className={cn(INPUT_BASE, "pl-11 pr-24 py-2.5 text-sm min-h-[46px]")}
+            />
+            {isLoading ? (
+              <Loader2 className="w-4 h-4 text-muted animate-spin absolute left-4 top-1/2 -translate-y-1/2" />
+            ) : (
+              <Search className="w-4 h-4 text-subtle absolute left-4 top-1/2 -translate-y-1/2" />
+            )}
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="absolute right-2 top-1/2 -translate-y-1/2 font-mono text-[10px] uppercase text-muted hover:text-bone px-2.5 py-1.5 bg-anvil border border-seam cursor-pointer min-h-[32px]"
+              >
+                Leeren
+              </button>
+            )}
           </div>
 
-          {/* Search Bar & Mode Switcher */}
-          <div className="p-3 sm:p-4 rounded-2xl bg-[#0d121f] border border-white/10 flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between shadow-2xl">
-            {/* Search Input */}
-            <div className="relative flex-1">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Suche nach Pokémon, Nummer oder Set (z.B. Pikachu 070/XY-P, Glurak 201, リザードン, Poncho)..."
-                className="w-full bg-surface-2 border border-hairline rounded-xl px-4 py-3 pl-11 pr-24 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-amber-400 min-h-[46px]"
-              />
-              {isLoading ? (
-                <Loader2 className="w-4 h-4 text-ink-muted animate-spin absolute left-4 top-1/2 -translate-y-1/2" />
-              ) : (
-                <Search className="w-4 h-4 text-neutral-400 absolute left-4 top-1/2 -translate-y-1/2" />
-              )}
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-neutral-300 hover:text-white px-2 py-1 rounded-lg bg-white/10 cursor-pointer min-h-[30px]"
-                >
-                  Zurücksetzen
-                </button>
-              )}
-            </div>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <select
+              aria-label="Set filtern"
+              value={selectedSetCode}
+              onChange={(e) => setSelectedSetCode(e.target.value)}
+              className={cn(INPUT_BASE, "px-3 py-2.5 text-xs font-semibold cursor-pointer min-h-[46px] flex-1 sm:max-w-[250px]")}
+            >
+              <option value="ALL">Alle Editionen / Sets</option>
+              {TCG_SETS.filter((s) => selectedLanguage === "ALL" || s.language === selectedLanguage).map((s) => (
+                <option key={s.id} value={s.code}>
+                  {s.code} — {s.name} ({s.language})
+                </option>
+              ))}
+            </select>
 
-            {/* Set Dropdown Filter + View Switcher */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-              <select
-                value={selectedSetCode}
-                onChange={(e) => setSelectedSetCode(e.target.value)}
-                className="bg-surface-2 border border-hairline rounded-xl px-3 py-3 text-xs sm:text-sm text-white font-semibold focus:outline-none focus:border-white/30 cursor-pointer min-h-[46px] flex-1 sm:max-w-[260px]"
+            <div className="grid grid-cols-2 border border-seam divide-x divide-seam bg-night">
+              <button
+                type="button"
+                onClick={() => setActiveTab("cards")}
+                className={cn(
+                  "relative px-3.5 py-2.5 font-mono text-xs uppercase tracking-[0.06em] transition-colors cursor-pointer min-h-[46px] whitespace-nowrap",
+                  activeTab === "cards" ? "bg-anvil-hover text-bone font-bold" : "text-muted hover:text-bone"
+                )}
               >
-                <option value="ALL">Alle Editionen / Sets</option>
-                {TCG_SETS.filter(
-                  (s) => selectedLanguage === "ALL" || s.language === selectedLanguage
-                ).map((s) => (
-                  <option key={s.id} value={s.code}>
-                    {s.code} – {s.name} ({s.language})
-                  </option>
-                ))}
-              </select>
-
-              {/* View Switcher: Karten vs. Set-Matrix */}
-              <div className="flex bg-[#131929] p-1 rounded-xl border border-white/10">
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("cards")}
-                  className={cn(
-                    "flex-1 sm:flex-initial px-3 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer min-h-[38px]",
-                    activeTab === "cards"
-                      ? "bg-white/20 text-white shadow-sm"
-                      : "text-neutral-400 hover:text-white"
-                  )}
-                >
-                  Karten ({totalCards.toLocaleString("de-DE")})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("sets")}
-                  className={cn(
-                    "flex-1 sm:flex-initial px-3 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer min-h-[38px]",
-                    activeTab === "sets"
-                      ? "bg-white/20 text-white shadow-sm"
-                      : "text-neutral-400 hover:text-white"
-                  )}
-                >
-                  Set-Matrix ({filteredSets.length})
-                </button>
-              </div>
+                Karten ({totalCards.toLocaleString("de-DE")})
+                {activeTab === "cards" && (
+                  <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[2px] bg-bone" />
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab("sets")}
+                className={cn(
+                  "relative px-3.5 py-2.5 font-mono text-xs uppercase tracking-[0.06em] transition-colors cursor-pointer min-h-[46px] whitespace-nowrap",
+                  activeTab === "sets" ? "bg-anvil-hover text-bone font-bold" : "text-muted hover:text-bone"
+                )}
+              >
+                Sets ({filteredSets.length})
+                {activeTab === "sets" && (
+                  <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[2px] bg-bone" />
+                )}
+              </button>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* ================================================================ */}
-        {/* VIEW 1: KARTEN-KATALOG                                           */}
-        {/* ================================================================ */}
-        {activeTab === "cards" && (
-          <div className="space-y-8">
-            {cards.length === 0 && !isLoading ? (
-              <div className="p-10 sm:p-12 text-center rounded-3xl bg-surface-1/95 border border-hairline space-y-3">
-                <p className="text-base font-bold text-white">
-                  Keine passenden Karten im TCG-Index gefunden
-                </p>
-                <p className="text-xs text-neutral-400 max-w-md mx-auto">
-                  Überprüfe die gewählte Sprache oder das Set-Kürzel. Japanische Promos und Editionen (wie XY-P, SM-P, SV2a) sind unter „Japanisch“ und „Alle Sprachen“ verfügbar.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedLanguage("ALL");
-                    setSearchQuery("");
-                    setSelectedSetCode("ALL");
-                  }}
-                  className="px-4 py-2.5 rounded-xl bg-white hover:bg-neutral-200 text-black font-bold text-xs cursor-pointer min-h-[44px]"
-                >
-                  Filter zurücksetzen
-                </button>
-              </div>
-            ) : (
-              <>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6">
-                  {cards.map((card, idx) => {
-                    const cardKey = card.id || `card-${idx}`;
-                    const isToggled = toggledCardIds[cardKey] || false;
-                    const lang = card.language || "DE";
-                    const primaryLabel =
-                      lang === "DE"
-                        ? card.nameDe || card.name
-                        : card.nameEn || card.name;
-                    const originalLabel = card.nameOriginal || card.name;
-                    const displayTitle = isToggled ? originalLabel : primaryLabel;
+      {/* VIEW 1: CARDS */}
+      {activeTab === "cards" && (
+        <div className="space-y-8">
+          {cards.length === 0 && !isLoading ? (
+            <div className="p-10 text-center bg-anvil border border-seam space-y-4">
+              <p className="mf-h2 text-xl text-bone">Keine passenden Karten gefunden</p>
+              <p className="text-xs text-muted max-w-md mx-auto">
+                Überprüfe Sprache oder Set-Kürzel. Japanische Promos (XY-P, SM-P, SV2a) sind unter
+                „Japanisch“ und „Alle“ verfügbar.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedLanguage("ALL");
+                  setSearchQuery("");
+                  setSelectedSetCode("ALL");
+                }}
+                className={cn(BTN_PRIMARY, "px-5 py-2.5 text-xs uppercase tracking-[0.06em] min-h-[44px]")}
+              >
+                Filter zurücksetzen
+              </button>
+            </div>
+          ) : (
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-px bg-seam border border-seam">
+                {cards.map((card, idx) => {
+                  const cardKey = card.id || `card-${idx}`;
+                  const isToggled = toggledCardIds[cardKey] || false;
+                  const lang = card.language || "DE";
+                  const primaryLabel = lang === "DE" ? card.nameDe || card.name : card.nameEn || card.name;
+                  const originalLabel = card.nameOriginal || card.name;
+                  const displayTitle = isToggled ? originalLabel : primaryLabel;
+                  const imageSrc = card.images?.large || card.images?.small || "/manaforge-card-back.png";
+                  const setCode = card.set?.id || "TCG";
+                  const setName = card.set?.name || setCode;
 
-                    const flagLang = lang;
-
-                    const imageSrc =
-                      card.images?.large ||
-                      card.images?.small ||
-                      "/manaforge-card-back.png";
-                    const setCode = card.set?.id || "TCG";
-                    const setName = card.set?.name || setCode;
-
-                    return (
-                      <div
-                        key={cardKey}
-                        className="group relative rounded-2xl bg-surface-1/95 border border-hairline hover:border-hairline-strong p-4 transition-all duration-300 hover:shadow-[0_12px_30px_rgba(0,0,0,0.6)] flex flex-col justify-between"
-                      >
-                        {/* Top Header Badge */}
-                        <div className="flex items-center justify-between gap-1 mb-3">
-                          <span className="px-2 py-1 rounded-md bg-white/[0.04] text-[10px] font-bold text-ink-muted border border-hairline truncate max-w-[65%] inline-flex items-center gap-1.5">
-                            <FlagSwatch lang={flagLang} />
-                            <span className="font-mono tracking-[0.06em] truncate">{getLanguageCode(flagLang)} · {setCode}</span>
+                  return (
+                    <div
+                      key={cardKey}
+                      className="bg-night hover:bg-anvil/60 p-4 transition-colors flex flex-col justify-between"
+                    >
+                      <div className="flex items-center justify-between gap-2 mb-3">
+                        <span className="px-2 py-1 bg-anvil border border-seam font-mono text-[10px] text-muted truncate max-w-[68%] inline-flex items-center gap-1.5">
+                          <FlagSwatch lang={lang} />
+                          <span className="truncate">
+                            {getLanguageCode(lang)} · {setCode}
                           </span>
-                          {card.number && (
-                            <span className="text-[10px] font-mono text-neutral-400 truncate">
-                              #{card.number}
-                            </span>
-                          )}
-                        </div>
+                        </span>
+                        {card.number && (
+                          <span className="font-mono text-[10px] text-subtle truncate">#{card.number}</span>
+                        )}
+                      </div>
 
-                        {/* Card Artwork Display */}
-                        <div className="relative aspect-[2.5/3.5] rounded-xl overflow-hidden bg-black/60 border border-white/5 flex items-center justify-center p-2 mb-3">
-                          <img
-                            src={imageSrc}
-                            alt={displayTitle}
-                            referrerPolicy="no-referrer"
-                            className="w-full h-full object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.8)] group-hover:scale-105 transition-transform duration-300"
-                            loading="lazy"
-                            onError={(e) => {
-                              (e.target as HTMLImageElement).src = "/manaforge-card-back.png";
-                            }}
-                          />
-                        </div>
+                      <div className="relative aspect-[2.5/3.5] overflow-hidden bg-anvil border border-seam flex items-center justify-center p-2 mb-3">
+                        <img
+                          src={imageSrc}
+                          alt={displayTitle}
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-contain"
+                          loading="lazy"
+                          onError={(e) => {
+                            (e.target as HTMLImageElement).src = "/manaforge-card-back.png";
+                          }}
+                        />
+                      </div>
 
-                        {/* Card Details & Interactive Title */}
-                        <div className="space-y-1.5 flex-1">
-                          <button
-                            type="button"
-                            onClick={() => toggleCardTitle(cardKey)}
-                            title="Klicken, um zwischen übersetztem und originalem Namen zu wechseln"
-                            className="text-left w-full group/title cursor-pointer min-h-[44px]"
-                          >
-                            <h3 className="font-extrabold text-sm text-white group-hover/title:text-ink-muted transition-colors line-clamp-1">
-                              {displayTitle}
-                            </h3>
-                            <span className="text-[10px] text-neutral-400 flex items-center gap-1 group-hover/title:text-ink transition-colors truncate">
-                              <ArrowLeftRight className="w-3 h-3 flex-shrink-0" />
+                      <div className="space-y-1.5 flex-1">
+                        <button
+                          type="button"
+                          onClick={() => toggleCardTitle(cardKey)}
+                          className="text-left w-full cursor-pointer min-h-[44px]"
+                        >
+                          <h3 className="font-bold text-sm text-bone line-clamp-1">{displayTitle}</h3>
+                          <span className="font-mono text-[10px] text-subtle flex items-center gap-1 truncate mt-0.5">
+                            <ArrowLeftRight className="w-3 h-3 shrink-0" />
+                            <span>
                               {isToggled
                                 ? lang === "DE"
-                                  ? `Deutsch: ${primaryLabel}`
-                                  : `Englisch: ${primaryLabel}`
-                                : `Original: ${originalLabel}`}
+                                  ? `DE: ${primaryLabel}`
+                                  : `EN: ${primaryLabel}`
+                                : `ORIG: ${originalLabel}`}
                             </span>
-                          </button>
+                          </span>
+                        </button>
 
-                          <p className="text-[11px] text-neutral-400 truncate" title={setName}>
-                            {setName}
-                          </p>
+                        <p className="text-[11px] text-muted truncate" title={setName}>
+                          {setName}
+                        </p>
 
-                          {card.rarity && (
-                            <div className="pt-1">
-                              <span className="inline-block text-[10px] font-semibold text-ink-muted bg-white/[0.04] border border-hairline px-2 py-0.5 rounded truncate max-w-full">
-                                {card.rarity}
-                              </span>
-                            </div>
-                          )}
-                        </div>
-
-                        {/* Action CTA: Inserat mit verifizierten Daten erstellen */}
-                        <div className="pt-4 mt-2 border-t border-white/10">
-                          <Link
-                            href={`/sell?name=${encodeURIComponent(
-                              primaryLabel
-                            )}&set=${encodeURIComponent(setCode)}&number=${encodeURIComponent(
-                              card.number || ""
-                            )}&lang=${encodeURIComponent(lang)}&photo=${encodeURIComponent(
-                              imageSrc
-                            )}`}
-                            className="w-full py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all shadow-md active:scale-95 min-h-[44px]"
-                          >
-                            <Tag className="w-3.5 h-3.5" />
-                            <span>Karte anbieten</span>
-                          </Link>
-                        </div>
+                        {card.rarity && (
+                          <span className="inline-block font-mono text-[10px] text-subtle bg-anvil border border-seam px-2 py-0.5 truncate max-w-full">
+                            {card.rarity}
+                          </span>
+                        )}
                       </div>
-                    );
-                  })}
-                </div>
 
-                {/* Load More Pagination */}
-                {cards.length < totalCards && (
-                  <div className="flex flex-col items-center justify-center gap-2 pt-4">
-                    <p className="text-xs text-neutral-400">
-                      Zeige {cards.length.toLocaleString("de-DE")} von{" "}
-                      {totalCards.toLocaleString("de-DE")} passenden Karten
-                    </p>
-                    <button
-                      type="button"
-                      onClick={handleLoadMore}
-                      disabled={isLoadingMore}
-                      className="px-6 py-3 rounded-xl bg-[#131929] hover:bg-white/10 border border-white/15 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition-all cursor-pointer min-h-[46px] active:scale-95"
-                    >
-                      {isLoadingMore ? (
-                        <>
-                          <Loader2 className="w-4 h-4 animate-spin text-ink-muted" />
-                          <span>Weitere Karten werden geladen...</span>
-                        </>
-                      ) : (
-                        <>
-                          <ChevronDown className="w-4 h-4 text-ink-muted" />
-                          <span>Weitere 24 Karten laden</span>
-                        </>
-                      )}
-                    </button>
+                      <div className="pt-3 mt-3 border-t border-seam">
+                        <Link
+                          href={`/sell?name=${encodeURIComponent(primaryLabel)}&set=${encodeURIComponent(
+                            setCode
+                          )}&number=${encodeURIComponent(card.number || "")}&lang=${encodeURIComponent(
+                            lang
+                          )}&photo=${encodeURIComponent(imageSrc)}`}
+                          className={cn(
+                            BTN_SECONDARY,
+                            "w-full py-2.5 px-3 text-xs flex items-center justify-center gap-1.5 min-h-[44px]"
+                          )}
+                        >
+                          <Tag className="w-3.5 h-3.5" />
+                          <span>Karte anbieten</span>
+                        </Link>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {cards.length < totalCards && (
+                <div className="flex flex-col items-center justify-center gap-2.5 pt-2">
+                  <p className="font-mono text-xs text-subtle tabular-nums">
+                    {cards.length.toLocaleString("de-DE")} VON {totalCards.toLocaleString("de-DE")} KARTEN
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleLoadMore}
+                    disabled={isLoadingMore}
+                    className={cn(
+                      BTN_SECONDARY,
+                      "px-6 py-3 text-xs font-mono uppercase tracking-[0.08em] flex items-center gap-2 min-h-[46px]"
+                    )}
+                  >
+                    {isLoadingMore ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Lade weitere Karten …</span>
+                      </>
+                    ) : (
+                      <>
+                        <ChevronDown className="w-4 h-4" />
+                        <span>Weitere 24 Karten laden</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      )}
+
+      {/* VIEW 2: SET MATRIX */}
+      {activeTab === "sets" && (
+        <div className="space-y-6">
+          <div className="p-5 bg-anvil border border-seam space-y-1.5">
+            <h2 className="mf-h2 text-lg text-bone flex items-center gap-2">
+              <Globe className="w-4 h-4 text-buy shrink-0" />
+              <span>Internationale Set-Matrix</span>
+            </h2>
+            <p className="text-xs text-muted leading-relaxed">
+              Entsprechungen zwischen westlichen (DE / EN) und asiatischen (JP / KR / CN) Editionen
+              sowie allen japanischen Promo-Blöcken.
+            </p>
+          </div>
+
+          {/* Mobile Card List */}
+          <div className="grid grid-cols-1 gap-px bg-seam border border-seam md:hidden">
+            {filteredSets.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => {
+                  setSelectedLanguage(s.language);
+                  setSelectedSetCode(s.code);
+                  setActiveTab("cards");
+                }}
+                className="text-left p-4 bg-night hover:bg-anvil space-y-2.5 transition-colors cursor-pointer"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="px-2 py-1 bg-anvil border border-seam font-mono font-bold text-xs text-bone">
+                    {s.code}
+                  </span>
+                  <LanguageTag lang={s.language} showLabel variant="plain" />
+                </div>
+                <div>
+                  <p className="text-sm font-bold text-bone">{s.name}</p>
+                  {s.nameOriginal && (
+                    <p className="text-xs font-mono text-subtle mt-0.5">{s.nameOriginal}</p>
+                  )}
+                </div>
+                {s.equivalentName && (
+                  <div className="font-mono text-[11px] text-buy flex items-center gap-1.5 bg-anvil border border-buy/35 px-2.5 py-1.5">
+                    <ArrowLeftRight className="w-3 h-3 shrink-0" />
+                    <span className="truncate">
+                      {s.equivalentName} ({s.equivalentCode})
+                    </span>
                   </div>
                 )}
-              </>
-            )}
+                <div className="flex items-center justify-between font-mono text-[11px] text-subtle pt-1 border-t border-seam">
+                  <span>{s.series}</span>
+                  <span>
+                    {s.releaseYear} · {s.totalCards} KARTEN
+                  </span>
+                </div>
+              </button>
+            ))}
           </div>
-        )}
 
-        {/* ================================================================ */}
-        {/* VIEW 2: SET-MATRIX & MULTILINGUAL EQUIVALENCE                    */}
-        {/* ================================================================ */}
-        {activeTab === "sets" && (
-          <div className="space-y-6">
-            <div className="p-4 sm:p-5 rounded-2xl bg-[#0d121f] border border-white/10 space-y-2">
-              <h2 className="text-lg font-black text-white flex items-center gap-2">
-                <Globe className="w-5 h-5 text-cyan-400 flex-shrink-0" />
-                <span>Internationale Set-Matrix (Kürzel & Namen im Vergleich)</span>
-              </h2>
-              <p className="text-xs text-neutral-300 leading-relaxed">
-                Diese Übersicht zeigt die Entsprechungen zwischen westlichen (DE / EN) und asiatischen (JP / KR / CN) Editionen sowie allen japanischen Promo-Blöcken.
-              </p>
-            </div>
-
-            {/* Mobile Extralocke: Card View on Smartphones (< md) */}
-            <div className="grid grid-cols-1 gap-3 md:hidden">
-              {filteredSets.map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => {
-                    setSelectedLanguage(s.language);
-                    setSelectedSetCode(s.code);
-                    setActiveTab("cards");
-                  }}
-                  className="text-left p-4 rounded-2xl bg-surface-1/95 border border-hairline hover:border-hairline-strong space-y-2.5 transition-all cursor-pointer"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-hairline font-mono font-bold text-xs text-ink">
-                      {s.code}
-                    </span>
-                    <span className="text-xs font-bold text-neutral-300">
+          {/* Desktop Table */}
+          <div className="hidden md:block overflow-x-auto border border-seam bg-night">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-anvil border-b border-seam text-muted font-mono uppercase tracking-[0.08em] text-[10px]">
+                <tr>
+                  <th scope="col" className="py-3.5 px-4">Sprache</th>
+                  <th scope="col" className="py-3.5 px-4">Kürzel</th>
+                  <th scope="col" className="py-3.5 px-4">Offizieller Name</th>
+                  <th scope="col" className="py-3.5 px-4">Original</th>
+                  <th scope="col" className="py-3.5 px-4">Äquivalent</th>
+                  <th scope="col" className="py-3.5 px-4">Jahr / Karten</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-seam text-muted">
+                {filteredSets.map((s) => (
+                  <tr
+                    key={s.id}
+                    onClick={() => {
+                      setSelectedLanguage(s.language);
+                      setSelectedSetCode(s.code);
+                      setActiveTab("cards");
+                    }}
+                    className="hover:bg-anvil transition-colors cursor-pointer"
+                  >
+                    <td className="py-3 px-4 whitespace-nowrap text-bone">
                       <LanguageTag lang={s.language} showLabel variant="plain" />
-                    </span>
-                  </div>
-                  <div>
-                    <p className="text-sm font-extrabold text-white">{s.name}</p>
-                    {s.nameOriginal && (
-                      <p className="text-xs font-mono text-neutral-400 mt-0.5">{s.nameOriginal}</p>
-                    )}
-                  </div>
-                  {s.equivalentName && (
-                    <div className="text-[11px] text-cyan-300 flex items-center gap-1.5 bg-cyan-500/10 border border-cyan-500/20 rounded-lg px-2.5 py-1.5">
-                      <ArrowLeftRight className="w-3 h-3 flex-shrink-0" />
-                      <span className="truncate">
-                        {s.equivalentName} ({s.equivalentCode})
-                      </span>
-                    </div>
-                  )}
-                  <div className="flex items-center justify-between text-[11px] text-neutral-400 pt-1 border-t border-white/5">
-                    <span>{s.series}</span>
-                    <span>
-                      {s.releaseYear} • {s.totalCards} Karten
-                    </span>
-                  </div>
-                </button>
-              ))}
-            </div>
-
-            {/* Desktop Table (>= md) */}
-            <div className="hidden md:block overflow-x-auto rounded-2xl border border-white/10 bg-[#0c101b]">
-              <table className="w-full text-left text-xs">
-                <thead className="bg-white/5 border-b border-white/10 text-neutral-300 font-bold uppercase tracking-wider text-[10px]">
-                  <tr>
-                    <th className="py-3.5 px-4">Sprache</th>
-                    <th className="py-3.5 px-4">Set-Kürzel</th>
-                    <th className="py-3.5 px-4">Offizieller Name</th>
-                    <th className="py-3.5 px-4">Original-Schreibweise</th>
-                    <th className="py-3.5 px-4">Gegenstück / Äquivalent</th>
-                    <th className="py-3.5 px-4">Jahr / Karten</th>
+                    </td>
+                    <td className="py-3 px-4 whitespace-nowrap font-mono font-bold text-bone">
+                      {s.code}
+                    </td>
+                    <td className="py-3 px-4 font-semibold text-bone">{s.name}</td>
+                    <td className="py-3 px-4 font-mono text-subtle">{s.nameOriginal || "—"}</td>
+                    <td className="py-3 px-4 font-mono text-[11px] text-buy">
+                      {s.equivalentName ? `${s.equivalentName} (${s.equivalentCode})` : "—"}
+                    </td>
+                    <td className="py-3 px-4 whitespace-nowrap font-mono text-subtle">
+                      {s.releaseYear} · {s.totalCards}
+                    </td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-white/5 text-neutral-300 font-medium">
-                  {filteredSets.map((s) => (
-                    <tr
-                      key={s.id}
-                      onClick={() => {
-                        setSelectedLanguage(s.language);
-                        setSelectedSetCode(s.code);
-                        setActiveTab("cards");
-                      }}
-                      className="hover:bg-white/[0.04] transition-colors cursor-pointer"
-                      title="Klicken, um alle Karten dieses Sets anzuzeigen"
-                    >
-                      <td className="py-3 px-4 whitespace-nowrap">
-                        <span className="font-bold text-white flex items-center gap-1.5">
-                          <LanguageTag lang={s.language} showLabel variant="plain" />
-                        </span>
-                      </td>
-                      <td className="py-3 px-4 whitespace-nowrap font-mono font-bold text-ink">
-                        {s.code}
-                      </td>
-                      <td className="py-3 px-4 font-bold text-white">{s.name}</td>
-                      <td className="py-3 px-4 font-mono text-neutral-400">
-                        {s.nameOriginal || "—"}
-                      </td>
-                      <td className="py-3 px-4 text-cyan-300">
-                        {s.equivalentName ? (
-                          <span className="flex items-center gap-1 font-mono text-[11px]">
-                            <ArrowLeftRight className="w-3 h-3 text-neutral-400 flex-shrink-0" />
-                            {s.equivalentName} ({s.equivalentCode})
-                          </span>
-                        ) : (
-                          "—"
-                        )}
-                      </td>
-                      <td className="py-3 px-4 whitespace-nowrap text-neutral-400">
-                        {s.releaseYear} • {s.totalCards} Karten
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

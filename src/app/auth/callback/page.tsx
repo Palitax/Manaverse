@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase/client";
+import { BTN_PRIMARY } from "@/lib/design-system";
+import { cn } from "@/lib/utils";
 
 export default function AuthCallbackPage() {
   const router = useRouter();
@@ -70,10 +72,7 @@ export default function AuthCallbackPage() {
               finalizeRedirect(session);
             }
           });
-
-          setTimeout(() => {
-            router.replace("/");
-          }, 2500);
+          setTimeout(() => router.replace("/"), 2500);
         }
       } catch (e) {
         console.error("Auth callback exception:", e);
@@ -86,26 +85,27 @@ export default function AuthCallbackPage() {
 
   return (
     <div className="min-h-[70dvh] flex items-center justify-center p-4">
-      <div className="p-8 rounded-3xl border border-hairline-strong bg-surface-1/95 backdrop-blur-xl text-center space-y-4 max-w-sm w-full shadow-[0_30px_80px_rgba(0,0,0,0.85)]">
+      <div className="p-8 border border-seam bg-anvil text-center space-y-4 max-w-sm w-full">
         {errorMsg ? (
           <>
-            <div className="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-400 border border-rose-500/30 flex items-center justify-center mx-auto text-lg font-black">
+            <div className="w-12 h-12 bg-night text-error border border-error/50 flex items-center justify-center mx-auto font-mono text-lg font-bold">
               !
             </div>
-            <h2 className="text-lg font-black text-ink tracking-tight">Anmeldefehler</h2>
-            <p className="text-xs text-ink-muted leading-relaxed">{errorMsg}</p>
+            <h2 className="mf-h2 text-lg text-bone">Anmeldefehler</h2>
+            <p className="text-xs text-muted leading-relaxed">{errorMsg}</p>
             <button
+              type="button"
               onClick={() => router.replace("/")}
-              className="px-5 py-2.5 bg-white hover:bg-neutral-200 text-black rounded-xl text-xs font-bold transition-colors min-h-[44px] cursor-pointer"
+              className={cn(BTN_PRIMARY, "px-5 py-2.5 text-xs uppercase tracking-[0.06em] min-h-[44px]")}
             >
               Zurück zur Startseite
             </button>
           </>
         ) : (
           <>
-            <div className="w-11 h-11 border-2 border-white/15 border-t-white rounded-full animate-spin mx-auto" />
-            <h2 className="text-lg font-black text-ink tracking-tight">Anmeldung wird abgeschlossen …</h2>
-            <p className="text-xs text-ink-muted leading-relaxed">
+            <div className="w-10 h-10 border-2 border-seam border-t-bone animate-spin mx-auto" />
+            <h2 className="mf-h2 text-lg text-bone">Anmeldung läuft …</h2>
+            <p className="text-xs text-muted leading-relaxed">
               Dein Profil wird mit Manaforge synchronisiert. Du wirst gleich weitergeleitet.
             </p>
           </>

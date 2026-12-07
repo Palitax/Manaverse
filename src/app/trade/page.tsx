@@ -13,59 +13,53 @@ import { ArrowLeftRight, Inbox, CheckCircle2, X as XIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { MarketPageHeader, MarketEmptyState } from "@/components/market/page-shell";
 import { toast } from "@/components/ui/toast";
-import { isVerifiedCollector, MODE_THEME } from "@/lib/design-system";
+import {
+  isVerifiedCollector,
+  MODE_THEME,
+  BTN_PRIMARY,
+  BTN_SECONDARY,
+  formatEuro,
+} from "@/lib/design-system";
 
 export default function TradePage() {
   const { listings, tradeOffers, currentUser, openAuthModal, respondToTradeOffer } = useStore();
-  const violet = MODE_THEME.trade;
+  const tradeTheme = MODE_THEME.trade;
   const [activeTab, setActiveTab] = useState<"browse" | "offers">("browse");
   const [studioOpen, setStudioOpen] = useState(false);
   const [selectedTradeCard, setSelectedTradeCard] = useState<CardListing | null>(null);
   const [viewMode, setViewMode] = useState<"grid" | "deck">("grid");
 
-  // Filters
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedLanguage, setSelectedLanguage] = useState<string>("ALL");
   const [selectedCondition, setSelectedCondition] = useState<string>("ALL");
   const [onlyVerified, setOnlyVerified] = useState(false);
 
-  // Active trade listings
   const tradeListings = useMemo(
     () => listings.filter((l) => l.type === "trade" && l.status === "active"),
     [listings]
   );
 
-  // Filtered
   const filteredTrades = useMemo(() => {
     return tradeListings.filter((card) => {
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
         const matchesName = card.name.toLowerCase().includes(q);
         const matchesSet = card.set ? card.set.toLowerCase().includes(q) : false;
-        const matchesSeller = card.user.username.toLowerCase().includes(q) || (card.cardNumber ? card.cardNumber.toLowerCase().includes(q) : false);
+        const matchesSeller =
+          card.user.username.toLowerCase().includes(q) ||
+          (card.cardNumber ? card.cardNumber.toLowerCase().includes(q) : false);
         const matchesWants = card.lookingForWants
           ? card.lookingForWants.toLowerCase().includes(q)
           : false;
         if (!matchesName && !matchesSet && !matchesSeller && !matchesWants) return false;
       }
-
-      if (selectedLanguage !== "ALL" && card.language !== selectedLanguage) {
-        return false;
-      }
-
-      if (selectedCondition !== "ALL" && card.condition !== selectedCondition) {
-        return false;
-      }
-
-      if (onlyVerified && !isVerifiedCollector(card.user)) {
-        return false;
-      }
-
+      if (selectedLanguage !== "ALL" && card.language !== selectedLanguage) return false;
+      if (selectedCondition !== "ALL" && card.condition !== selectedCondition) return false;
+      if (onlyVerified && !isVerifiedCollector(card.user)) return false;
       return true;
     });
   }, [tradeListings, searchQuery, selectedLanguage, selectedCondition, onlyVerified]);
 
-  // Offers targeting the current user's listings
   const myReceivedOffers = currentUser
     ? tradeOffers.filter((o) => o.listing.userId === currentUser.id)
     : [];
@@ -78,13 +72,15 @@ export default function TradePage() {
       return;
     }
     if (status === "accepted") {
-      toast.success(`Tausch mit ${partner} angenommen`, "Kontaktiert euch jetzt per Discord, um den Versand abzustimmen.");
+      toast.success(
+        `Tausch mit ${partner} angenommen`,
+        "Kontaktiert euch jetzt per Discord, um den Versand abzustimmen."
+      );
     } else {
       toast.info(`Angebot von ${partner} abgelehnt`);
     }
   };
 
-  // Overall counts for navigation hub
   const counts = useMemo(() => {
     const sellCount = listings.filter((l) => l.type === "sell" && l.status === "active").length;
     const tradeCount = tradeListings.length;
@@ -117,19 +113,24 @@ export default function TradePage() {
     }
   };
 
-  const handleTradeClick = (card: CardListing) => {
-    setSelectedTradeCard(card);
-  };
-
   return (
-    <div className="min-h-screen py-8 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pb-28">
+    <div className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <MarketPageHeader
-        theme={violet}
+        theme={tradeTheme}
         title="Karten tauschen"
-        description="Tausche 1:1 oder mit fairem Wertausgleich – die Tausch-Waage zeigt dir sofort, ob ein Angebot ausgeglichen ist."
+        description="Tausche 1:1 oder mit Wertausgleich — die ETV-Waage zeigt dir sofort auf den Cent, ob ein Deal ausgeglichen ist."
+        aside={
+          <div className="border border-seam bg-anvil px-4 py-3 self-start md:self-auto">
+            <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-subtle block">
+              TAUSCH-INSERATE
+            </span>
+            <span className="font-mono text-xl font-medium text-trade tabular-nums">
+              {filteredTrades.length} AKTIV
+            </span>
+          </div>
+        }
       />
 
-      {/* Mode Hub & Navigation */}
       <MarketHubNavigation
         activeMode="trade"
         counts={counts}
@@ -147,9 +148,8 @@ export default function TradePage() {
         onResetFilters={resetFilters}
       />
 
-      {/* In-Page Inserat-Erstellung */}
       {studioOpen && (
-        <div id="trade-create-section" className="mb-8 animate-in fade-in slide-in-from-top-4 duration-300">
+        <div id="trade-create-section" className="mb-8 panel-rise">
           <CardForgeStudio
             initialType="trade"
             mode="inline"
@@ -159,21 +159,27 @@ export default function TradePage() {
         </div>
       )}
 
-      {/* Tabs: Browse vs My Offers */}
-      <div role="tablist" className="inline-flex items-center gap-1 p-1 bg-surface-1/95 backdrop-blur-md rounded-xl border border-hairline mb-6 text-xs font-semibold">
+      {/* Segmented Hairline Tabs: Browse vs My Offers */}
+      <div
+        role="tablist"
+        className="inline-flex items-stretch bg-anvil border border-seam divide-x divide-seam mb-6"
+      >
         <button
           type="button"
           role="tab"
           aria-selected={activeTab === "browse"}
           onClick={() => setActiveTab("browse")}
           className={cn(
-            "px-4 rounded-lg transition-colors min-h-[40px] flex items-center gap-2",
-            activeTab === "browse" ? "bg-white/[0.08] text-ink" : "text-ink-subtle hover:text-ink"
+            "relative px-4 font-mono text-xs uppercase tracking-[0.06em] transition-colors min-h-[44px] flex items-center gap-2 cursor-pointer",
+            activeTab === "browse" ? "bg-night text-bone font-bold" : "text-muted hover:text-bone"
           )}
         >
           <ArrowLeftRight className="w-3.5 h-3.5" />
-          <span>Alle Tauschkarten</span>
-          <span className="text-[10px] text-ink-subtle tabular-nums">{filteredTrades.length}</span>
+          <span>Tauschkarten</span>
+          <span className="text-[10px] text-subtle tabular-nums">{filteredTrades.length}</span>
+          {activeTab === "browse" && (
+            <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[2px] bg-trade" />
+          )}
         </button>
 
         <button
@@ -182,33 +188,35 @@ export default function TradePage() {
           aria-selected={activeTab === "offers"}
           onClick={() => setActiveTab("offers")}
           className={cn(
-            "px-4 rounded-lg transition-colors flex items-center gap-2 min-h-[40px]",
-            activeTab === "offers" ? "bg-white/[0.08] text-ink" : "text-ink-subtle hover:text-ink"
+            "relative px-4 font-mono text-xs uppercase tracking-[0.06em] transition-colors flex items-center gap-2 min-h-[44px] cursor-pointer",
+            activeTab === "offers" ? "bg-night text-bone font-bold" : "text-muted hover:text-bone"
           )}
         >
           <Inbox className="w-3.5 h-3.5" />
-          <span>Eingehende Angebote</span>
+          <span>Gegenangebote</span>
           {pendingReceivedCount > 0 ? (
-            <span className={cn("min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-black flex items-center justify-center", violet.solid)}>
+            <span className="min-w-[18px] h-[18px] px-1 bg-trade text-night text-[10px] font-bold flex items-center justify-center tabular-nums">
               {pendingReceivedCount}
             </span>
           ) : (
-            <span className="text-[10px] text-ink-subtle tabular-nums">{myReceivedOffers.length}</span>
+            <span className="text-[10px] text-subtle tabular-nums">{myReceivedOffers.length}</span>
+          )}
+          {activeTab === "offers" && (
+            <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[2px] bg-trade" />
           )}
         </button>
       </div>
 
-      {/* TAB 1: BROWSE TRADES */}
       {activeTab === "browse" && (
         <>
           {filteredTrades.length === 0 ? (
             <MarketEmptyState
-              theme={violet}
+              theme={tradeTheme}
               title={tradeListings.length === 0 ? "Noch keine Tauschkarten" : "Keine passenden Tauschkarten"}
               description={
                 tradeListings.length === 0
-                  ? "Biete deine erste Karte zum Tausch an und starte den ersten Trade der Community."
-                  : "Für deine Filter gibt es gerade keine Tauschkarten. Passe die Suche an oder setze die Filter zurück."
+                  ? "Biete deine erste Karte zum 1:1 Tausch an."
+                  : "Für deine Filter gibt es keine Tauschkarten. Passe die Suche an oder setze die Filter zurück."
               }
               primaryLabel="Tauschkarte einstellen"
               onPrimary={handleOpenCreate}
@@ -216,44 +224,42 @@ export default function TradePage() {
               onSecondary={resetFilters}
             />
           ) : viewMode === "deck" ? (
-            <MobileSwipeDeck cards={filteredTrades} onTradeClick={handleTradeClick} />
+            <MobileSwipeDeck cards={filteredTrades} onTradeClick={setSelectedTradeCard} />
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-px bg-seam border border-seam">
               {filteredTrades.map((card) => (
-                <CollectorSlabCard key={card.id} card={card} onTradeClick={handleTradeClick} />
+                <div key={card.id} className="bg-night p-4 sm:p-5 flex items-start justify-center">
+                  <CollectorSlabCard card={card} onTradeClick={setSelectedTradeCard} />
+                </div>
               ))}
             </div>
           )}
         </>
       )}
 
-      {/* TAB 2: RECEIVED OFFERS */}
       {activeTab === "offers" && (
         <div className="space-y-4">
           {!currentUser ? (
             <MarketEmptyState
-              theme={violet}
+              theme={tradeTheme}
               icon={Inbox}
               title="Melde dich an"
-              description="Eingehende Tauschangebote für deine Karten siehst du, sobald du angemeldet bist."
+              description="Eingehende Tauschangebote für deine Karten siehst du nach der Anmeldung."
               primaryLabel="Jetzt anmelden"
               onPrimary={() => openAuthModal("login")}
             />
           ) : myReceivedOffers.length === 0 ? (
             <MarketEmptyState
-              theme={violet}
+              theme={tradeTheme}
               icon={Inbox}
               title="Noch keine Gegenangebote"
               description="Sobald ein Sammler über die Tausch-Waage ein Angebot für deine Karten einreicht, erscheint es hier."
             />
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-seam border border-seam">
               {myReceivedOffers.map((offer) => (
-                <div
-                  key={offer.id}
-                  className="p-5 rounded-2xl bg-surface-1/95 backdrop-blur-md border border-hairline space-y-4"
-                >
-                  <div className="flex items-start justify-between gap-3 pb-3 border-b border-hairline">
+                <div key={offer.id} className="p-5 bg-anvil space-y-4">
+                  <div className="flex items-start justify-between gap-3 pb-3 border-b border-seam">
                     <div className="flex items-center gap-3 min-w-0">
                       <HoloAvatarFrame
                         avatarUrl={offer.fromUser.avatarUrl}
@@ -263,26 +269,24 @@ export default function TradePage() {
                         size="sm"
                       />
                       <div className="min-w-0">
-                        <p className="text-xs font-bold text-ink truncate">
-                          {offer.fromUser.username}
-                        </p>
-                        <p className="text-[11px] text-ink-subtle truncate">
-                          für <span className={cn("font-semibold", violet.text)}>{offer.listing.name}</span>
+                        <p className="text-xs font-bold text-bone truncate">{offer.fromUser.username}</p>
+                        <p className="text-[11px] text-subtle truncate">
+                          für <span className="font-semibold text-trade">{offer.listing.name}</span>
                         </p>
                       </div>
                     </div>
-                    <span className="text-xs font-black text-ink bg-white/[0.04] px-2.5 py-1 rounded-lg border border-hairline tabular-nums flex-shrink-0">
-                      ~{offer.estimatedValue} €
+                    <span className="font-mono text-xs font-medium text-bone bg-night px-2.5 py-1 border border-seam tabular-nums shrink-0">
+                      {formatEuro(offer.estimatedValue)}
                     </span>
                   </div>
 
-                  <div className="text-xs bg-surface-2 p-3 rounded-xl border border-hairline space-y-1">
-                    <span className="text-[10px] font-bold text-ink-subtle uppercase tracking-[0.14em] block">
-                      Angeboten
+                  <div className="text-xs bg-night p-3.5 border border-seam space-y-1">
+                    <span className="font-mono text-[10px] text-subtle uppercase tracking-[0.08em] block">
+                      ANGEBOTEN
                     </span>
-                    <p className="text-ink-muted">{offer.offeredCardsDescription}</p>
+                    <p className="text-bone">{offer.offeredCardsDescription}</p>
                     {offer.message && (
-                      <p className="text-ink-subtle italic pt-1.5 mt-1.5 border-t border-hairline">
+                      <p className="text-muted italic pt-1.5 mt-1.5 border-t border-seam">
                         „{offer.message}“
                       </p>
                     )}
@@ -293,31 +297,41 @@ export default function TradePage() {
                       <button
                         type="button"
                         onClick={() => handleRespond(offer.id, "accepted", offer.fromUser.username)}
-                        className={cn("flex-1 py-2.5 rounded-xl font-black text-xs transition-colors min-h-[44px] cursor-pointer flex items-center justify-center gap-1.5", violet.solid)}
+                        className={cn(
+                          BTN_PRIMARY,
+                          "flex-1 py-2.5 text-xs uppercase tracking-[0.06em] min-h-[44px] flex items-center justify-center gap-1.5"
+                        )}
                       >
                         <CheckCircle2 className="w-4 h-4" />
-                        Annehmen
+                        <span>Annehmen</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => handleRespond(offer.id, "declined", offer.fromUser.username)}
-                        className="px-4 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-hairline text-ink-muted hover:text-ink text-xs font-semibold transition-colors min-h-[44px] cursor-pointer flex items-center gap-1.5"
+                        className={cn(
+                          BTN_SECONDARY,
+                          "px-4 py-2.5 text-xs min-h-[44px] flex items-center gap-1.5"
+                        )}
                       >
                         <XIcon className="w-4 h-4" />
-                        Ablehnen
+                        <span>Ablehnen</span>
                       </button>
                     </div>
                   ) : (
                     <div
                       className={cn(
-                        "flex items-center justify-center gap-1.5 py-2.5 rounded-xl border text-xs font-bold",
+                        "flex items-center justify-center gap-1.5 py-2.5 border font-mono text-xs uppercase tracking-[0.06em]",
                         offer.status === "accepted"
-                          ? "bg-emerald-500/[0.06] border-emerald-500/30 text-emerald-300"
-                          : "bg-white/[0.03] border-hairline text-ink-subtle"
+                          ? "bg-night border-seek/50 text-seek"
+                          : "bg-night border-seam text-subtle"
                       )}
                     >
-                      {offer.status === "accepted" ? <CheckCircle2 className="w-4 h-4" /> : <XIcon className="w-4 h-4" />}
-                      {offer.status === "accepted" ? "Angenommen" : "Abgelehnt"}
+                      {offer.status === "accepted" ? (
+                        <CheckCircle2 className="w-4 h-4" />
+                      ) : (
+                        <XIcon className="w-4 h-4" />
+                      )}
+                      <span>{offer.status === "accepted" ? "Angenommen" : "Abgelehnt"}</span>
                     </div>
                   )}
                 </div>
@@ -327,7 +341,6 @@ export default function TradePage() {
         </div>
       )}
 
-      {/* Interactive Trade Balance Drawer */}
       <TradeBalanceDrawer
         listing={selectedTradeCard}
         isOpen={Boolean(selectedTradeCard)}

@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Search, Loader2 } from "lucide-react";
 import { PokemonApiCard, CardLanguage } from "@/types";
 import { cn } from "@/lib/utils";
+import { INPUT_BASE } from "@/lib/design-system";
 import { LanguageTag } from "@/components/ui/language-tag";
 
 interface PokemonSearchInputProps {
@@ -24,7 +25,7 @@ export function PokemonSearchInput({
   language,
   setHint,
   keepCleanNameOnSelect = false,
-  placeholder = "z.B. Pikachu 070/XY-P, Glurak ex, リザードン, Moonbreon...",
+  placeholder = "z. B. Pikachu 070/XY-P, Glurak ex, リザードン, Moonbreon …",
   required = true,
 }: PokemonSearchInputProps) {
   const [suggestions, setSuggestions] = useState<PokemonApiCard[]>([]);
@@ -89,7 +90,6 @@ export function PokemonSearchInput({
     };
   }, [value, language, setHint]);
 
-  // Click outside listener
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
@@ -97,9 +97,7 @@ export function PokemonSearchInput({
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const handleSelect = (card: PokemonApiCard) => {
@@ -116,9 +114,7 @@ export function PokemonSearchInput({
       onChange(cleanTitle);
     }
 
-    if (onSelectCard) {
-      onSelectCard(card);
-    }
+    if (onSelectCard) onSelectCard(card);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -156,33 +152,29 @@ export function PokemonSearchInput({
           placeholder={placeholder}
           required={required}
           autoComplete="off"
-          className="w-full bg-surface-2 border border-hairline rounded-xl px-4 py-3 pl-11 text-ink placeholder:text-ink-subtle focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/10 transition-colors text-sm min-h-[46px]"
+          className={cn(INPUT_BASE, "px-4 py-3 pl-11 text-sm min-h-[46px]")}
         />
-        <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none">
+        <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-subtle pointer-events-none">
           {isLoading ? (
-            <Loader2 className="w-4 h-4 animate-spin text-ink-muted" />
+            <Loader2 className="w-4 h-4 animate-spin text-muted" />
           ) : (
             <Search className="w-4 h-4" />
           )}
         </div>
       </div>
 
-      {/* Autocomplete Dropdown */}
       {isOpen && suggestions.length > 0 && (
-        <div className="absolute left-0 right-0 mt-2 bg-surface-1 border border-hairline-strong rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.85)] z-50 overflow-hidden max-h-96 overflow-y-auto backdrop-blur-xl toast-enter">
-          <div className="px-3.5 py-2 bg-surface-2/95 border-b border-hairline flex items-center justify-between gap-2 text-[11px] text-ink-muted font-semibold sticky top-0 backdrop-blur-md z-10">
-            <span className="flex items-center gap-1.5 truncate">
-              <Search className="w-3.5 h-3.5 flex-shrink-0" />
-              <span>
-                TCG-Index ({totalMatches > suggestions.length ? `${suggestions.length} von ${totalMatches.toLocaleString("de-DE")}` : `${suggestions.length}`} Treffer)
-              </span>
+        <div className="absolute left-0 right-0 mt-1 bg-anvil border border-seam-strong z-50 max-h-96 overflow-y-auto toast-enter">
+          <div className="px-3.5 py-2 bg-night border-b border-seam flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.08em] text-muted sticky top-0 z-10">
+            <span className="truncate">
+              TCG-INDEX ({totalMatches > suggestions.length ? `${suggestions.length} VON ${totalMatches.toLocaleString("de-DE")}` : suggestions.length} TREFFER)
             </span>
-            <span className="opacity-75 text-[10px] hidden sm:inline flex-shrink-0">
-              Auswahl übernimmt Set, Nummer & Sprache
+            <span className="text-subtle hidden sm:inline shrink-0">
+              ÜBERNIMMT SET, NUMMER &amp; SPRACHE
             </span>
           </div>
 
-          <div className="p-1.5 space-y-1">
+          <div className="divide-y divide-seam">
             {suggestions.map((card, idx) => {
               const imageSrc =
                 card.images?.small ||
@@ -199,12 +191,11 @@ export function PokemonSearchInput({
                   onClick={() => handleSelect(card)}
                   onMouseEnter={() => setActiveIndex(idx)}
                   className={cn(
-                    "w-full flex items-center gap-3 p-2 rounded-xl transition-colors text-left group min-h-[54px] cursor-pointer",
-                    isHighlighted ? "bg-white/[0.07] border border-hairline-strong" : "hover:bg-white/[0.04] border border-transparent"
+                    "w-full flex items-center gap-3 p-2.5 transition-colors text-left min-h-[56px] cursor-pointer",
+                    isHighlighted ? "bg-anvil-hover" : "bg-anvil hover:bg-anvil-hover"
                   )}
                 >
-                  {/* Thumbnail */}
-                  <div className="w-10 h-14 bg-black/80 rounded-md overflow-hidden flex-shrink-0 border border-white/10 shadow-sm group-hover:scale-105 transition-transform flex items-center justify-center p-0.5">
+                  <div className="w-10 h-14 bg-night overflow-hidden shrink-0 border border-seam flex items-center justify-center p-0.5">
                     <img
                       src={imageSrc}
                       alt={card.name}
@@ -217,37 +208,32 @@ export function PokemonSearchInput({
                     />
                   </div>
 
-                  {/* Details */}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <p className="text-sm font-bold text-ink truncate">
+                      <p className="text-sm font-bold text-bone truncate">
                         {card.language === "DE" && card.nameDe ? card.nameDe : card.name}
                       </p>
                       {card.nameOriginal && card.nameOriginal !== card.name && (
-                        <span className="text-[11px] text-neutral-400 font-mono truncate">
+                        <span className="text-[11px] text-subtle font-mono truncate">
                           ({card.nameOriginal})
                         </span>
                       )}
                       {card.number && (
-                        <span className="text-[11px] font-mono font-bold text-ink-muted">
+                        <span className="text-[11px] font-mono font-medium text-muted">
                           #{card.number}
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-neutral-400 truncate mt-0.5">
-                      <span className="text-neutral-300">{setName}</span>
-                    </p>
+                    <p className="text-xs text-muted truncate mt-0.5">{setName}</p>
                     <div className="flex items-center gap-1.5 mt-1 flex-wrap">
-                      {card.language && (
-                        <LanguageTag lang={card.language} className="px-1.5 py-0.5" />
-                      )}
+                      {card.language && <LanguageTag lang={card.language} className="px-1.5 py-0.5" />}
                       {card.set?.id && (
-                        <span className="text-[10px] font-mono font-bold text-ink-muted bg-white/[0.04] px-1.5 py-0.5 rounded-md border border-hairline">
+                        <span className="font-mono text-[10px] text-muted bg-night px-1.5 py-0.5 border border-seam">
                           {card.set.id}
                         </span>
                       )}
                       {card.rarity && card.rarity !== "Standard" && (
-                        <span className="text-[10px] text-ink-subtle font-medium bg-white/[0.03] px-1.5 py-0.5 rounded-md border border-hairline truncate max-w-[170px]">
+                        <span className="font-mono text-[10px] text-subtle bg-night px-1.5 py-0.5 border border-seam truncate max-w-[170px]">
                           {card.rarity}
                         </span>
                       )}
