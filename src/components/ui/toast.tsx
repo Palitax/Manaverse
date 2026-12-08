@@ -48,9 +48,9 @@ function subscribe(listener: () => void) {
 }
 
 const VARIANT_STYLES: Record<ToastVariant, { icon: typeof Info; iconClass: string; bar: string }> = {
-  success: { icon: CheckCircle2, iconClass: "text-seek", bar: "bg-seek" },
+  success: { icon: CheckCircle2, iconClass: "text-trade", bar: "bg-trade" },
   error: { icon: AlertCircle, iconClass: "text-error", bar: "bg-error" },
-  info: { icon: Info, iconClass: "text-bone", bar: "bg-bone" },
+  info: { icon: Info, iconClass: "text-gold", bar: "bg-gold" },
 };
 
 export function Toaster() {
@@ -68,7 +68,7 @@ export function Toaster() {
           <div
             key={t.id}
             role="status"
-            className="toast-enter pointer-events-auto relative w-full md:w-[360px] rounded-none bg-anvil border border-seam-strong pl-4 pr-2 py-3 flex items-start gap-3"
+            className="toast-enter pointer-events-auto relative overflow-hidden w-full md:w-[360px] rounded-2xl bg-anvil border border-seam-strong pl-4 pr-2 py-3 flex items-start gap-3 shadow-lg"
           >
             <span aria-hidden="true" className={cn("absolute left-0 top-0 bottom-0 w-[3px]", style.bar)} />
             <Icon className={cn("w-4 h-4 mt-0.5 shrink-0", style.iconClass)} />
@@ -82,7 +82,7 @@ export function Toaster() {
               type="button"
               onClick={() => dismiss(t.id)}
               aria-label="Hinweis schließen"
-              className="min-h-[36px] min-w-[36px] rounded-none flex items-center justify-center text-subtle hover:text-bone hover:bg-night transition-colors cursor-pointer"
+              className="min-h-[36px] min-w-[36px] rounded-full flex items-center justify-center text-subtle hover:text-bone hover:bg-night transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>

@@ -40,10 +40,10 @@ export function AdminMoltenFrame({
 
   return (
     <div className={cn("relative inline-flex items-center justify-center select-none shrink-0", className)}>
-      <div className="rounded-none p-[2px] border border-bone bg-night">
+      <div className="rounded-full p-[2px] border border-bone bg-night">
         <div
           className={cn(
-            "rounded-none overflow-hidden bg-anvil border border-seam flex items-center justify-center relative",
+            "rounded-full overflow-hidden bg-anvil border border-seam flex items-center justify-center relative",
             avatarSizeMap[size]
           )}
         >

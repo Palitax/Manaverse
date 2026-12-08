@@ -3,8 +3,8 @@ import { cn } from "@/lib/utils";
 import { BTN_PRIMARY, BTN_SECONDARY, type ModeTheme } from "@/lib/design-system";
 
 /**
- * Einheitliche Seiten-Bausteine für alle Marktplatz-Bereiche (Brand Kit v1.0)
- * Scharfe 0px Kanten, 1px Seam-Hairlines, Archivo Expanded H1, JetBrains Mono Eyebrows.
+ * Einheitliche Seiten-Bausteine für alle Marktplatz-Bereiche (Redesign v2.0)
+ * Gerundete Verlaufskarten (.mf-grain + theme.surfaceClass) mit kontrastsicherer Typografie.
  */
 
 export function MarketPageHeader({
@@ -19,24 +19,43 @@ export function MarketPageHeader({
   aside?: React.ReactNode;
 }) {
   const Icon = theme.icon;
+  const isDarkInk = theme.onGradientInk === "text-night";
+
   return (
-    <header className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 mb-6 border-b border-seam">
-      <div className="space-y-2.5 max-w-2xl">
+    <header
+      className={cn(
+        "mf-grain rounded-[28px] p-6 sm:p-8 lg:p-10 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-6",
+        theme.surfaceClass,
+        isDarkInk ? "text-night" : "text-bone"
+      )}
+    >
+      <div className="space-y-3 max-w-2xl">
         <span
           className={cn(
-            "inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.08em]",
-            theme.text
+            "inline-flex items-center gap-2 px-3 py-1 rounded-full font-mono text-[11px] font-semibold uppercase tracking-[0.08em]",
+            isDarkInk
+              ? "bg-night/12 text-night"
+              : "bg-night/35 text-bone"
           )}
         >
-          <Icon className="w-4 h-4" />
-          <span>
-            {`${theme.num} // ${theme.label}`}
-          </span>
+          <Icon className="w-3.5 h-3.5" />
+          <span>{theme.label}</span>
         </span>
-        <h1 className="mf-h1 text-[clamp(28px,4vw,44px)] text-bone">{title}</h1>
-        <p className="text-sm sm:text-base text-muted leading-relaxed">{description}</p>
+        <h1 className="mf-h1 text-[clamp(28px,4vw,44px)]">{title}</h1>
+        <p
+          className={cn(
+            "text-sm sm:text-base leading-relaxed",
+            isDarkInk ? "text-night/80" : "text-bone/85"
+          )}
+        >
+          {description}
+        </p>
       </div>
-      {aside}
+      {aside && (
+        <div className="shrink-0 [&_div]:rounded-2xl [&_div]:border-night/15">
+          {aside}
+        </div>
+      )}
     </header>
   );
 }
@@ -64,11 +83,10 @@ export function MarketEmptyState({
 }) {
   const ResolvedIcon = Icon || theme.icon;
   return (
-    <div className="my-10 max-w-lg mx-auto p-8 rounded-none bg-anvil border border-seam text-center space-y-5 relative">
-      <span aria-hidden="true" className={cn("absolute inset-x-0 top-0 h-[2px]", theme.fill)} />
+    <div className="my-10 max-w-lg mx-auto p-8 rounded-[28px] bg-anvil border border-seam text-center space-y-5 relative overflow-hidden">
       <div
         className={cn(
-          "w-12 h-12 rounded-none border flex items-center justify-center mx-auto bg-night",
+          "w-12 h-12 rounded-2xl border flex items-center justify-center mx-auto bg-night",
           theme.border,
           theme.text
         )}
@@ -87,7 +105,7 @@ export function MarketEmptyState({
               onClick={onPrimary}
               className={cn(
                 BTN_PRIMARY,
-                "px-5 py-3 text-xs uppercase tracking-[0.06em] min-h-[44px]"
+                "px-5 py-3 text-sm min-h-[44px]"
               )}
             >
               {primaryLabel}
@@ -98,7 +116,7 @@ export function MarketEmptyState({
               href={secondaryHref}
               className={cn(
                 BTN_SECONDARY,
-                "px-4 py-3 text-xs min-h-[44px] inline-flex items-center justify-center"
+                "px-5 py-3 text-sm min-h-[44px] inline-flex items-center justify-center"
               )}
             >
               {secondaryLabel}
@@ -108,7 +126,7 @@ export function MarketEmptyState({
             <button
               type="button"
               onClick={onSecondary}
-              className={cn(BTN_SECONDARY, "px-4 py-3 text-xs min-h-[44px]")}
+              className={cn(BTN_SECONDARY, "px-5 py-3 text-sm min-h-[44px]")}
             >
               {secondaryLabel}
             </button>

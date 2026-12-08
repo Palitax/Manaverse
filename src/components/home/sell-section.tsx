@@ -1,0 +1,159 @@
+import Link from "next/link";
+import { Check } from "lucide-react";
+import { BTN_DARK } from "@/lib/design-system";
+import { cn } from "@/lib/utils";
+
+export function SellSection() {
+  return (
+    <section
+      aria-labelledby="sell-heading"
+      className="mf-card-sell mf-grain rounded-[28px] sm:rounded-[34px] px-6 py-10 sm:px-10 sm:py-12 lg:px-16 lg:py-14 text-night"
+    >
+      {/* Top 2-Column Header */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start">
+        <div className="lg:col-span-7">
+          <h2
+            id="sell-heading"
+            className="mf-h1 text-[clamp(32px,4.2vw,52px)] text-night leading-[1.04]"
+          >
+            Einzelkarten &amp; Sammlungen
+            <br className="hidden sm:inline" /> direkt verkaufen
+          </h2>
+        </div>
+
+        <div className="lg:col-span-5 space-y-5 lg:pt-1">
+          <p className="text-[15.5px] sm:text-[17px] text-night/85 leading-[1.48]">
+            Reiche einzelne Karten, Graded Slabs von PSA, BGS und CGC oder
+            gleich die ganze Sammlung ein.
+          </p>
+          <div>
+            <Link
+              href="/sell"
+              className={cn(
+                BTN_DARK,
+                "inline-flex items-center justify-center px-7 min-h-[50px] text-[15px]"
+              )}
+            >
+              Jetzt Karten einreichen
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom 3-Step Visual Flow */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-7 lg:gap-10 mt-12 sm:mt-14 items-end">
+        {/* Step 1: Karten einreichen (Binder + PSA 10 Slab) */}
+        <div className="flex flex-col">
+          <div className="relative h-[225px] sm:h-[250px] md:h-[210px] lg:h-[235px] w-full max-w-[330px] mx-auto md:mx-0 flex items-center justify-center md:justify-start select-none">
+            <img
+              src="/redesign/sell-binder.png"
+              alt="Offener Sammelkarten-Binder mit Glurak ex und Pikachu ex"
+              loading="lazy"
+              width={666}
+              height={498}
+              className="w-[74%] max-w-[260px] -translate-x-4 -translate-y-2 -rotate-[3.5deg] rounded-2xl shadow-[0_18px_36px_rgba(29,20,37,0.28)]"
+            />
+            <img
+              src="/redesign/sell-psa-slab.png"
+              alt="PSA 10 Graded Slab Pikachu im Rayquaza-Poncho"
+              loading="lazy"
+              width={364}
+              height={602}
+              className="absolute right-[2%] bottom-1 w-[38%] max-w-[132px] rotate-[6deg] drop-shadow-[0_18px_28px_rgba(29,20,37,0.38)]"
+            />
+          </div>
+
+          <div className="flex items-start gap-3 mt-5">
+            <span
+              aria-hidden="true"
+              className="w-7 h-7 rounded-full bg-night text-bone text-[13px] font-extrabold flex items-center justify-center shrink-0 mt-0.5"
+            >
+              1
+            </span>
+            <div>
+              <h3 className="font-extrabold text-[17px] text-night leading-snug">
+                Karten einreichen
+              </h3>
+              <p className="text-[13.5px] text-night/75 mt-0.5">
+                Einzeln, als Slab oder als Binder
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Step 2: Angebot bekommen (Tilted Cream Offer Card) */}
+        <div className="flex flex-col">
+          <div className="relative h-[200px] sm:h-[220px] md:h-[210px] lg:h-[235px] flex items-center justify-center">
+            <div className="w-full max-w-[280px] -rotate-[2.5deg] rounded-[22px] bg-[#FFFDF8] text-night p-6 shadow-[0_20px_40px_rgba(29,20,37,0.16)] border border-white/80">
+              <p className="text-[13px] font-semibold text-night/75">
+                Unser Angebot
+              </p>
+              <p className="text-[36px] sm:text-[40px] font-extrabold tracking-[-0.03em] text-night leading-tight mt-1 tabular-nums">
+                240 €
+              </p>
+              <p className="text-[12.5px] text-night/70 leading-snug mt-3">
+                Beispiel, berechnet am Cardmarket-Marktwert
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3 mt-5">
+            <span
+              aria-hidden="true"
+              className="w-7 h-7 rounded-full bg-night text-bone text-[13px] font-extrabold flex items-center justify-center shrink-0 mt-0.5"
+            >
+              2
+            </span>
+            <div>
+              <h3 className="font-extrabold text-[17px] text-night leading-snug">
+                Angebot bekommen
+              </h3>
+              <p className="text-[13.5px] text-night/75 mt-0.5">
+                Nach aktuellem Marktwert
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Step 3: Geld erhalten (Tilted Dark Payout Card) */}
+        <div className="flex flex-col">
+          <div className="relative h-[200px] sm:h-[220px] md:h-[210px] lg:h-[235px] flex items-center justify-center">
+            <div className="w-full max-w-[270px] rotate-[2.6deg] rounded-[22px] bg-night text-bone p-6 shadow-[0_20px_42px_rgba(29,20,37,0.3)]">
+              <span
+                aria-hidden="true"
+                className="w-11 h-11 rounded-full bg-gold text-night flex items-center justify-center mb-4"
+              >
+                <Check className="w-5 h-5 stroke-[3]" />
+              </span>
+              <p className="text-[22px] sm:text-[24px] font-extrabold tracking-[-0.02em] text-bone leading-[1.15] tabular-nums">
+                240 € sind
+                <br />
+                unterwegs
+              </p>
+              <p className="text-[13px] text-bone/75 mt-2.5">
+                Per PayPal oder IBAN
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3 mt-5">
+            <span
+              aria-hidden="true"
+              className="w-7 h-7 rounded-full bg-night text-bone text-[13px] font-extrabold flex items-center justify-center shrink-0 mt-0.5"
+            >
+              3
+            </span>
+            <div>
+              <h3 className="font-extrabold text-[17px] text-night leading-snug">
+                Geld erhalten
+              </h3>
+              <p className="text-[13.5px] text-night/75 mt-0.5">
+                Innerhalb von 24 Stunden
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

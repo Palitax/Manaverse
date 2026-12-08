@@ -69,10 +69,10 @@ export function HoloAvatarFrame({
 
   return (
     <div className={cn("relative inline-block select-none shrink-0", className)}>
-      <div className={cn("rounded-none border", borderByRole[role] || borderByRole.member)}>
+      <div className={cn("rounded-full border", borderByRole[role] || borderByRole.member)}>
         <div
           className={cn(
-            "rounded-none overflow-hidden bg-anvil flex items-center justify-center relative",
+            "rounded-full overflow-hidden bg-anvil flex items-center justify-center relative",
             sizeMap[size]
           )}
         >

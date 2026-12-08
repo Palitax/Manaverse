@@ -1,118 +1,49 @@
 "use client";
 
 import Link from "next/link";
-import { ManaforgeLockup, DiscordIcon } from "@/components/brand/manaforge-brand";
+import { ManaforgeLockup } from "@/components/brand/manaforge-brand";
+
+const FOOTER_LINKS = [
+  { label: "Verkaufen", href: "/sell" },
+  { label: "Kaufen", href: "/buy" },
+  { label: "Tauschen", href: "/trade" },
+  { label: "Gesucht", href: "/looking-for" },
+];
 
 export function Footer() {
   return (
-    <footer className="border-t border-seam bg-night mt-auto pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-seam">
-          {/* Brand */}
-          <div className="md:col-span-5 space-y-4">
-            <ManaforgeLockup markSize={26} />
-            <p className="text-sm text-muted max-w-sm leading-relaxed">
-              Vier Facetten, eine Community. Geprüfte Einzelkarten, Graded Slabs
-              und faire 1:1 Tauschdeals mit direkter Discord-Synchronisation.
-            </p>
-            <div className="flex flex-wrap items-center gap-4 pt-1 font-mono text-[11px] uppercase tracking-[0.08em] text-subtle">
-              <span>#VERKAUFEN</span>
-              <span>#KAUFEN</span>
-              <span>#TAUSCHEN</span>
-              <span>#GESUCHT</span>
-            </div>
-          </div>
+    <footer className="bg-night mt-auto pt-10 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:py-12">
+      <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          {/* Brand Lockup */}
+          <Link
+            href="/"
+            aria-label="Manaforge Startseite"
+            className="inline-flex items-center self-start rounded-full"
+          >
+            <ManaforgeLockup markSize={24} textClassName="text-[18px] sm:text-[19px]" />
+          </Link>
 
-          {/* 4 Facets */}
-          <div className="md:col-span-4 space-y-3">
-            <h2 className="mf-label text-subtle">Plattform</h2>
-            <ul className="space-y-0.5 sm:space-y-2 text-sm">
-              <li>
-                <Link
-                  href="/sell"
-                  className="flex sm:inline-flex items-center gap-2 text-muted hover:text-bone transition-colors min-h-[44px] sm:min-h-0 sm:py-0.5"
-                >
-                  <span className="font-mono text-[11px] text-sell">01 //</span>
-                  <span>Verkaufen &amp; Ankauf</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/buy"
-                  className="flex sm:inline-flex items-center gap-2 text-muted hover:text-bone transition-colors min-h-[44px] sm:min-h-0 sm:py-0.5"
-                >
-                  <span className="font-mono text-[11px] text-buy">02 //</span>
-                  <span>Kaufen (Sofortkauf)</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/trade"
-                  className="flex sm:inline-flex items-center gap-2 text-muted hover:text-bone transition-colors min-h-[44px] sm:min-h-0 sm:py-0.5"
-                >
-                  <span className="font-mono text-[11px] text-trade">03 //</span>
-                  <span>1:1 Tauschen (ETV)</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/looking-for"
-                  className="flex sm:inline-flex items-center gap-2 text-muted hover:text-bone transition-colors min-h-[44px] sm:min-h-0 sm:py-0.5"
-                >
-                  <span className="font-mono text-[11px] text-seek">04 //</span>
-                  <span>Gesuchte Karten</span>
-                </Link>
-              </li>
-            </ul>
-          </div>
+          {/* 4 Pillar Links */}
+          <nav
+            aria-label="Footer-Navigation"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2"
+          >
+            {FOOTER_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="inline-flex items-center min-h-[44px] md:min-h-0 text-[15px] md:text-[13px] font-semibold text-bone/90 hover:text-bone transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
 
-          {/* Tools & Community */}
-          <div className="md:col-span-3 space-y-3">
-            <h2 className="mf-label text-subtle">Werkzeuge</h2>
-            <ul className="space-y-0.5 sm:space-y-2 text-sm">
-              <li>
-                <Link
-                  href="/sell/bulk"
-                  className="text-muted hover:text-bone transition-colors flex sm:inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-0.5"
-                >
-                  Sammlung einreichen (Ankauf)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/tcg-index"
-                  className="text-muted hover:text-bone transition-colors flex sm:inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-0.5"
-                >
-                  TCG-Kartenindex (29.000+ Karten)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/create"
-                  className="text-muted hover:text-bone transition-colors flex sm:inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-0.5"
-                >
-                  Neues Inserat erstellen
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/profile"
-                  className="text-muted hover:text-bone transition-colors flex sm:inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-0.5"
-                >
-                  Sammler-Profil &amp; Abschlüsse
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Bottom Legal / Meta Bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.08em] text-subtle">
-          <span>MANAFORGE · BY MANACARDS · 2026</span>
-          <span className="inline-flex items-center gap-2 text-muted">
-            <DiscordIcon className="w-3.5 h-3.5" />
-            <span>Echtzeit-Abgleich mit Discord</span>
-          </span>
+          {/* Byline */}
+          <p className="text-[14px] md:text-[13px] text-bone/75 font-medium">
+            by Manacards, 2026
+          </p>
         </div>
       </div>
     </footer>

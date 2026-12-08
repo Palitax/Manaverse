@@ -1,47 +1,55 @@
 @import "tailwindcss";
 
 /* ==============================================================================
-   MANAFORGE BRAND KIT v1.0 — SINGLE SOURCE OF TRUTH TOKENS (siehe DESIGN.md)
-   Night #0F0E15 · Anvil #1C1A23 · Seam #33303D · Bone #F4F1EA · Muted #BDB8AE
-   Ember #E9703E (CTAs only) · Error #E5534B
-   Facets: Sell #E8B15C · Buy #5CC2E4 · Trade #B6A2F2 · Seek #74D39A
+   MANAFORGE REDESIGN v2.0 — SINGLE SOURCE OF TRUTH TOKENS (siehe DESIGN.md)
+   Canvas / Night #1D1425 · Anvil #261B31 · Seam #3C2E4C · Cream/Bone #F7EBDD
+   Gold #F1C367 · Muted #CFC1CC · Subtle #9B8CA3 · Error #E85D66
+   Facets: Sell #F1C367 · Buy #8EA0FF · Trade #7AD3B8 · Seek #E5806E
    ============================================================================== */
 @theme {
-  /* Core Brand Kit Palette */
-  --color-night: #0F0E15;
-  --color-anvil: #1C1A23;
-  --color-anvil-hover: #24212D;
-  --color-seam: #33303D;
-  --color-seam-strong: #4B4759;
-  --color-bone: #F4F1EA;
-  --color-muted: #BDB8AE;
-  --color-subtle: #8D8880;
-  --color-ember: #E9703E;
-  --color-ember-hover: #F08052;
-  --color-error: #E5534B;
+  /* Core Palette (keeps semantic aliases compatible across all subpages) */
+  --color-night: #1D1425;
+  --color-anvil: #261B31;
+  --color-anvil-hover: #312340;
+  --color-seam: #3C2E4C;
+  --color-seam-strong: #56426B;
+  --color-bone: #F7EBDD;
+  --color-cream: #F7EBDD;
+  --color-muted: #CFC1CC;
+  --color-subtle: #9B8CA3;
+  --color-gold: #F1C367;
+  --color-gold-hover: #F6CF7E;
+  --color-ember: #F1C367;
+  --color-ember-hover: #F6CF7E;
+  --color-error: #E85D66;
 
-  /* 4 Pillar Facet Colors (tag Sell / Buy / Trade / Seek ONLY) */
-  --color-sell: #E8B15C;
-  --color-buy: #5CC2E4;
-  --color-trade: #B6A2F2;
-  --color-seek: #74D39A;
+  /* 4 Pillar Facet Colors (aligned to the 4 Redesign Gradient Worlds) */
+  --color-sell: #F1C367;
+  --color-buy: #8EA0FF;
+  --color-trade: #7AD3B8;
+  --color-seek: #E5806E;
 
   /* Consistent Semantic Surface & Ink Aliases */
-  --color-canvas: #0F0E15;
-  --color-surface-1: #1C1A23;
-  --color-surface-2: #24212D;
-  --color-surface-3: #2C2836;
-  --color-surface-4: #353142;
-  --color-hairline: #33303D;
-  --color-hairline-strong: #4B4759;
-  --color-ink: #F4F1EA;
-  --color-ink-muted: #BDB8AE;
-  --color-ink-subtle: #8D8880;
+  --color-canvas: #1D1425;
+  --color-surface-1: #261B31;
+  --color-surface-2: #312340;
+  --color-surface-3: #3B2B4D;
+  --color-surface-4: #47355C;
+  --color-hairline: #3C2E4C;
+  --color-hairline-strong: #56426B;
+  --color-ink: #F7EBDD;
+  --color-ink-muted: #CFC1CC;
+  --color-ink-subtle: #9B8CA3;
   --color-discord: #5865F2;
 
+  /* Radius Scale */
+  --radius-card: 28px;
+  --radius-panel: 20px;
+  --radius-pill: 9999px;
+
   /* Typography Families */
-  --font-display: var(--font-archivo), "Archivo", system-ui, sans-serif;
-  --font-sans: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  --font-display: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
 }
 
@@ -52,14 +60,16 @@
     --mf-anvil: var(--color-anvil);
     --mf-seam: var(--color-seam);
     --mf-bone: var(--color-bone);
+    --mf-cream: var(--color-cream);
     --mf-muted: var(--color-muted);
+    --mf-gold: var(--color-gold);
     --mf-ember: var(--color-ember);
     --mf-error: var(--color-error);
     --mf-sell: var(--color-sell);
     --mf-buy: var(--color-buy);
     --mf-trade: var(--color-trade);
     --mf-seek: var(--color-seek);
-    --mf-radius: 0;
+    --mf-radius: 28px;
   }
 
   html {
@@ -76,10 +86,10 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* High-contrast Bone focus indicator (Ember reserved strictly for primary CTAs) */
+  /* Accessible high-contrast focus indicator */
   :where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
-    outline: 2px solid var(--color-bone);
-    outline-offset: 2px;
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
   }
 
   @media (forced-colors: active) {
@@ -89,7 +99,7 @@
     }
   }
 
-  /* Sharp Custom Scrollbar (Brand Kit: radius 0) */
+  /* Custom Scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -99,7 +109,7 @@
   }
   ::-webkit-scrollbar-thumb {
     background: var(--color-seam);
-    border-radius: 0;
+    border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
     background: var(--color-seam-strong);
@@ -109,19 +119,16 @@
 @layer components {
   .skip-link {
     position: fixed;
-    top: 0;
-    left: 0;
+    top: 12px;
+    left: 12px;
     z-index: 100;
-    padding: 12px 18px;
+    padding: 12px 20px;
+    border-radius: 9999px;
     background: var(--color-bone);
     color: var(--color-night);
-    border: 1px solid var(--color-seam);
-    font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    transform: translateY(-120%);
+    transform: translateY(-160%);
     transition: transform 0.15s ease;
   }
 
@@ -129,34 +136,26 @@
     transform: translateY(0);
   }
 
-  /* Brand Kit Typography Classes (with explicit wdth variation axis fallback) */
+  /* Redesign Typography Classes (Plus Jakarta Sans) */
   .mf-display {
     font-family: var(--font-display);
-    font-stretch: 125%;
-    font-variation-settings: "wdth" 125;
     font-weight: 800;
-    text-transform: uppercase;
-    line-height: 0.95;
-    letter-spacing: -0.02em;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
   }
 
   .mf-h1 {
     font-family: var(--font-display);
-    font-stretch: 125%;
-    font-variation-settings: "wdth" 125;
     font-weight: 800;
-    text-transform: uppercase;
-    line-height: 1;
-    letter-spacing: -0.015em;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
   }
 
   .mf-h2 {
     font-family: var(--font-display);
-    font-stretch: 125%;
-    font-variation-settings: "wdth" 125;
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.01em;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
   }
 
   .mf-data {
@@ -176,7 +175,173 @@
   .mf-panel {
     background-color: var(--color-anvil);
     border: 1px solid var(--color-seam);
-    border-radius: 0;
+    border-radius: 20px;
+  }
+
+  /* ============================================================================
+     5 REDESIGN GRADIENT WORLDS + PERFORMANT STATIC FILM-GRAIN OVERLAY
+     Static 128x128 tileable noise PNG avoids expensive live SVG feTurbulence
+     on iOS Safari scroll while matching the tactile editorial print grain.
+     ============================================================================ */
+  .mf-grain {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .mf-grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image: url("/redesign/grain-tile.png");
+    background-repeat: repeat;
+    background-size: 148px 148px;
+    opacity: 0.14;
+    mix-blend-mode: overlay;
+  }
+
+  .mf-grain > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  @media (forced-colors: active) {
+    .mf-grain::after {
+      display: none;
+    }
+  }
+
+  /* Hero: Deep Indigo -> Plum -> Warm Forge Ember */
+  .mf-card-hero {
+    background-color: #462A65;
+    background-image:
+      radial-gradient(95% 95% at 8% 10%, #44338A 0%, transparent 62%),
+      radial-gradient(85% 95% at 96% 96%, #DF8640 0%, #B85134 38%, transparent 72%),
+      radial-gradient(80% 80% at 82% 16%, #742D54 0%, transparent 62%),
+      linear-gradient(135deg, #3C2C78 0%, #5F294D 52%, #C97139 100%);
+  }
+
+  /* Verkaufen: Butter Cream -> Warm Honey -> Tangerine Amber */
+  .mf-card-sell {
+    background-color: #F3C46A;
+    background-image:
+      radial-gradient(90% 90% at 6% 8%, #FAF0C8 0%, transparent 60%),
+      radial-gradient(85% 90% at 96% 96%, #F28B3F 0%, transparent 64%),
+      radial-gradient(75% 75% at 70% 18%, #F6CA6C 0%, transparent 58%),
+      linear-gradient(135deg, #F8E5B5 0%, #F3C468 55%, #F29545 100%);
+  }
+
+  /* Kaufen: Deep Royal Indigo -> Soft Periwinkle Highlight -> Cobalt Blue */
+  .mf-card-buy {
+    background-color: #443B9F;
+    background-image:
+      radial-gradient(80% 75% at 92% 6%, #BCB1D5 0%, #7C73C8 35%, transparent 68%),
+      radial-gradient(90% 90% at 8% 14%, #312570 0%, transparent 64%),
+      radial-gradient(85% 85% at 92% 96%, #4568C6 0%, transparent 64%),
+      linear-gradient(135deg, #332673 0%, #4B40A6 54%, #4562BE 100%);
+  }
+
+  /* Tauschen: Seafoam Mint -> Soft Pistachio Cream -> Teal & Spring Green */
+  .mf-card-trade {
+    background-color: #7AC9B2;
+    background-image:
+      radial-gradient(85% 85% at 92% 8%, #EFF2D3 0%, transparent 62%),
+      radial-gradient(85% 85% at 8% 92%, #48AEAF 0%, transparent 62%),
+      radial-gradient(80% 80% at 90% 94%, #9BD997 0%, transparent 62%),
+      linear-gradient(135deg, #74C4B0 0%, #B7E0BF 52%, #86CF9D 100%);
+  }
+
+  /* Gesucht: Deep Midnight Plum -> Indigo Twilight -> Terracotta Coral */
+  .mf-card-seek {
+    background-color: #4A2346;
+    background-image:
+      radial-gradient(82% 88% at 96% 8%, #CF6C55 0%, #8E3A4A 42%, transparent 72%),
+      radial-gradient(85% 85% at 8% 92%, #39296B 0%, transparent 62%),
+      radial-gradient(75% 75% at 10% 10%, #2B1836 0%, transparent 58%),
+      linear-gradient(135deg, #2D1938 0%, #5B2848 56%, #AD534B 100%);
+  }
+
+  /* ============================================================================
+     ACCESSIBLE NATIVE RANGE SLIDER (ETV-WAAGE)
+     Separate WebKit & Firefox rule blocks per Modern Web Guidance.
+     ============================================================================ */
+  .mf-etv-slider {
+    --slider-track-size: 6px;
+    --slider-thumb-size: 20px;
+    --slider-track-color: rgba(255, 255, 255, 0.78);
+    --slider-fill-color: #1D1425;
+    --slider-thumb-color: #1D1425;
+    --slider-progress: 0%;
+
+    appearance: none;
+    -webkit-appearance: none;
+    inline-size: 100%;
+    block-size: 2.75rem; /* 44px accessible touch target */
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .mf-etv-slider::-webkit-slider-runnable-track {
+    block-size: var(--slider-track-size);
+    border: 0;
+    border-radius: 9999px;
+    background: linear-gradient(
+      to right,
+      var(--slider-fill-color) var(--slider-progress),
+      var(--slider-track-color) var(--slider-progress)
+    );
+  }
+
+  .mf-etv-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    inline-size: var(--slider-thumb-size);
+    block-size: var(--slider-thumb-size);
+    margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+    border: 3px solid #F7EBDD;
+    border-radius: 9999px;
+    background: var(--slider-thumb-color);
+    box-shadow: 0 2px 8px rgba(29, 20, 37, 0.35);
+    transition: transform 0.15s ease;
+  }
+
+  .mf-etv-slider:hover::-webkit-slider-thumb,
+  .mf-etv-slider:active::-webkit-slider-thumb {
+    transform: scale(1.12);
+  }
+
+  .mf-etv-slider::-moz-range-track {
+    block-size: var(--slider-track-size);
+    border: 0;
+    border-radius: 9999px;
+    background: var(--slider-track-color);
+  }
+
+  .mf-etv-slider::-moz-range-progress {
+    block-size: var(--slider-track-size);
+    border-radius: 9999px;
+    background: var(--slider-fill-color);
+  }
+
+  .mf-etv-slider::-moz-range-thumb {
+    inline-size: var(--slider-thumb-size);
+    block-size: var(--slider-thumb-size);
+    border: 3px solid #F7EBDD;
+    border-radius: 9999px;
+    background: var(--slider-thumb-color);
+    box-shadow: 0 2px 8px rgba(29, 20, 37, 0.35);
+    transition: transform 0.15s ease;
+  }
+
+  .mf-etv-slider:focus-visible {
+    outline: 2px solid #1D1425;
+    outline-offset: 4px;
+    border-radius: 12px;
   }
 
   .no-scrollbar::-webkit-scrollbar {
@@ -234,9 +399,7 @@
 
 /* ==============================================================================
    PRESERVED COLLECTOR SLAB COMPONENT (Physical Acrylic Graded Slab Casing)
-   Exception documented in DESIGN.md: outer acrylic shell, bevel, glare & card
-   window retain physical rounded geometry; internal label plate, price strip,
-   and buttons follow strict 0px Brand Kit grid rules.
+   Harmonized with deep aubergine-violet #1D1425 canvas & warm cream #F7EBDD plate.
    ============================================================================== */
 @keyframes foil-neutral-sheen {
   0% {
@@ -254,9 +417,9 @@
   background: linear-gradient(
     115deg,
     transparent 0%,
-    rgba(244, 241, 234, 0.05) 35%,
-    rgba(244, 241, 234, 0.14) 50%,
-    rgba(244, 241, 234, 0.05) 65%,
+    rgba(247, 235, 221, 0.05) 35%,
+    rgba(247, 235, 221, 0.14) 50%,
+    rgba(247, 235, 221, 0.05) 65%,
     transparent 100%
   );
   background-size: 240% 240%;
@@ -279,9 +442,9 @@
   max-width: 320px;
   padding: 14px;
   border-radius: 26px;
-  background: linear-gradient(145deg, rgba(44, 41, 56, 0.92) 0%, rgba(28, 26, 35, 0.96) 55%, rgba(15, 14, 21, 0.98) 100%);
-  border: 1px solid rgba(244, 241, 234, 0.22);
-  box-shadow: inset 0 1px 1px rgba(244, 241, 234, 0.18), inset 0 -1px 1px rgba(0, 0, 0, 0.6);
+  background: linear-gradient(145deg, rgba(58, 43, 76, 0.94) 0%, rgba(38, 27, 49, 0.97) 55%, rgba(24, 16, 32, 0.98) 100%);
+  border: 1px solid rgba(247, 235, 221, 0.2);
+  box-shadow: inset 0 1px 1px rgba(247, 235, 221, 0.18), inset 0 -1px 1px rgba(0, 0, 0, 0.55);
   position: relative;
   overflow: visible;
   font-family: var(--font-sans);
@@ -291,7 +454,7 @@
   position: absolute;
   inset: 4px;
   border-radius: 22px;
-  border: 1px solid rgba(244, 241, 234, 0.14);
+  border: 1px solid rgba(247, 235, 221, 0.13);
   pointer-events: none;
   z-index: 5;
 }
@@ -302,18 +465,18 @@
   pointer-events: none;
   border-radius: 26px;
   overflow: hidden;
-  background: radial-gradient(circle 420px at var(--px) var(--py), rgba(244, 241, 234, 0.16), transparent 68%);
+  background: radial-gradient(circle 420px at var(--px) var(--py), rgba(247, 235, 221, 0.16), transparent 68%);
   mix-blend-mode: overlay;
   z-index: 6;
 }
 
-/* Rectangular Grader Label Plate (0px corners per Brand Kit & real grading inserts) */
+/* Rectangular Grader Label Plate (authentic physical grading label insert) */
 .slab-header-plate {
   background: var(--color-bone);
   color: var(--color-night);
   padding: 10px 11px;
-  border-radius: 0;
-  border: 1px solid rgba(15, 14, 21, 0.16);
+  border-radius: 6px;
+  border: 1px solid rgba(29, 20, 37, 0.16);
   position: relative;
   z-index: 10;
 }
@@ -322,7 +485,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid rgba(15, 14, 21, 0.16);
+  border-bottom: 1px solid rgba(29, 20, 37, 0.16);
   padding-bottom: 5px;
   margin-bottom: 6px;
 }
@@ -334,7 +497,7 @@
   background: var(--color-night);
   color: var(--color-bone);
   padding: 2px 6px;
-  border-radius: 0;
+  border-radius: 4px;
   letter-spacing: 0.08em;
   display: inline-block;
   line-height: normal;
@@ -344,7 +507,7 @@
   font-family: var(--font-mono);
   font-size: 9px;
   font-weight: 600;
-  color: #4A4654;
+  color: #534461;
   letter-spacing: 0.06em;
 }
 
@@ -361,7 +524,7 @@
 .set-info {
   font-family: var(--font-mono);
   font-size: 10px;
-  color: #5C5866;
+  color: #625370;
   margin: 2px 0 0;
 }
 
@@ -369,7 +532,7 @@
   margin-top: 12px;
   position: relative;
   border-radius: 12px;
-  background: #0A090E;
+  background: #140D1B;
   padding: 8px;
   border: 1px solid var(--color-seam);
   z-index: 10;
@@ -389,7 +552,7 @@
   background: linear-gradient(
     115deg,
     transparent 24%,
-    rgba(244, 241, 234, 0.12) 48%,
+    rgba(247, 235, 221, 0.12) 48%,
     transparent 74%
   );
   background-position: var(--px) var(--py);
@@ -411,12 +574,12 @@
 .rim-reflection {
   width: 56px;
   height: 2px;
-  border-radius: 0;
-  background: rgba(244, 241, 234, 0.22);
+  border-radius: 9999px;
+  background: rgba(247, 235, 221, 0.22);
 }
 
 /* ==============================================================================
-   BOOSTER RIP MODAL ANIMATIONS (Neutral Bone / Seam)
+   BOOSTER RIP MODAL ANIMATIONS
    ============================================================================== */
 @keyframes seam-energy-slide {
   0% {
@@ -548,7 +711,7 @@
 }
 
 /* ==============================================================================
-   AI CARD SCANNER LASER & GRID OVERLAY (Bone / Hairline Palette)
+   AI CARD SCANNER LASER & GRID OVERLAY
    ============================================================================== */
 @keyframes aiScanLaser {
   0% {
@@ -580,8 +743,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(244, 241, 234, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(244, 241, 234, 0.08) 1px, transparent 1px);
+    linear-gradient(rgba(247, 235, 221, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(247, 235, 221, 0.08) 1px, transparent 1px);
   background-size: 20px 20px;
   pointer-events: none;
   z-index: 25;

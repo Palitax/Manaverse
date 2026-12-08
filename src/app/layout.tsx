@@ -1,15 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { StoreProvider } from "@/lib/store";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { GlobalModals } from "@/components/modals/global-modals";
 
-const archivo = Archivo({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-archivo",
-  axes: ["wdth"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -21,18 +20,18 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0F0E15",
+  themeColor: "#1D1425",
   colorScheme: "dark",
   viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
   title: {
-    default: "MANAFORGE — Pokémon TCG Community & Marktplatz",
-    template: "%s | MANAFORGE",
+    default: "Manaforge — Vier Facetten, eine Community",
+    template: "%s | Manaforge",
   },
   description:
-    "Vier Facetten, eine Community. Karten verkaufen, kaufen, 1:1 tauschen und suchen — mit direkter Discord-Synchronisation.",
+    "Verkaufen, kaufen, tauschen und suchen: die Plattform für die Community von Manacards, direkt mit Discord verbunden.",
   icons: {
     icon: [
       { url: "/brand/logo/favicon.svg", type: "image/svg+xml" },
@@ -50,9 +49,9 @@ export default function RootLayout({
   return (
     <html
       lang="de"
-      className={`dark h-full antialiased ${archivo.variable} ${jetbrainsMono.variable}`}
+      className={`dark h-full antialiased ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-full flex flex-col bg-night text-bone font-sans selection:bg-bone selection:text-night">
+      <body className="min-h-full flex flex-col bg-night text-bone font-sans selection:bg-gold selection:text-night">
         <a href="#main-content" className="skip-link">
           Zum Inhalt springen
         </a>

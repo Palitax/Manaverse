@@ -1,15 +1,14 @@
-# Manaforge Design System (`DESIGN.md`) — Brand Identity v1.0
+# Manaforge Design System (`DESIGN.md`) — Redesign v2.0
 
-Verbindliche Design-Spezifikation für **Manaforge** (Community- & TCG-Marktplatz von Manacards) nach der 9-Säulen-Architektur und dem offiziellen **Manaforge Brand Kit v1.0** („From lava to crystal“).
+Verbindliche Design-Spezifikation für **Manaforge** (Community- & TCG-Marktplatz von Manacards) nach der 9-Säulen-Architektur und der offiziellen Redesign-Vorlage.
 
 ---
 
 ## 1. Visual Theme & Atmosphere
-- **Polarität:** Ruhiges, tiefes Violett-Schwarz (**Night** `#0F0E15` / `oklch(0.16 0.012 285)`) als solide Grundfläche — ohne Video-Hintergründe, Lava-Partikel, Glow oder dekorative Farbverläufe.
-- **Proportion:** `66% Night · 18% Anvil · 10% Bone · 4% Ember · 2% Facets`.
-- **Atmosphäre:** Präzise, sammlerorientierte Fachhändler-Ästhetik („Card first, facts second“). Die Karten-Scans bringen alle Farbe ins Bild; die Benutzeroberfläche bleibt ruhig, kantenscharf und faktisch.
-- **Markenzeichen:** Der **Kristall** (vier Facetten für *Verkaufen*, *Kaufen*, *Tauschen*, *Gesucht*) mit der Wortmarke `MANA` (Regular) + `FORGE` (Extrabold) in Archivo Expanded.
-- **Ausnahme Collector Slab:** Das physische **Collector-Slab-Gehäuse** ([collector-slab-card.tsx](file:///Users/levinrohde/Desktop/_projects/Manaverse/src/components/cards/collector-slab-card.tsx)) bleibt als wiedererkennbares Sammler-Objekt erhalten und integriert innen die Typografie, Facetten-Farben und das Kristall-Siegel des Brand Kits.
+- **Polarität:** Tiefes, warmes Violett-Schwarz (**Night** `#1D1425`) als ruhige Grundfläche, kombiniert mit großzügig abgerundeten, fein gekörnten Verlaufskarten (`28px–34px` Radius) für die vier Plattform-Facetten.
+- **Atmosphäre:** Warm, taktil, sammlerorientiert und modern — echte Pokémon-Karten, Graded Slabs und physische Tauschmomente stehen im Mittelpunkt; eine statische 128px Film-Grain-Kachel (`.mf-grain`) verleiht den Farbflächen organische Tiefe.
+- **Markenzeichen:** Das **5-armige Swirl-Symbol** (`SwirlMark` als flaches Vektor-SVG in Creme/Dunkel und als 3D-Obsidian-Lava-Emblem im Hero) kombiniert mit der Wortmarke **Manaforge** in Plus Jakarta Sans ExtraBold.
+- **Collector Slab:** Das physische **Collector-Slab-Gehäuse** ([collector-slab-card.tsx](file:///Users/levinrohde/Desktop/_projects/Manaverse/src/components/cards/collector-slab-card.tsx)) bleibt als wiedererkennbares Sammler-Objekt erhalten und harmonisiert mit `#1D1425` & `#F7EBDD`.
 
 ---
 
@@ -17,78 +16,73 @@ Verbindliche Design-Spezifikation für **Manaforge** (Community- & TCG-Marktplat
 Definiert in [src/app/globals.css](file:///Users/levinrohde/Desktop/_projects/Manaverse/src/app/globals.css) (`@theme` & `:root`) und typisiert in [src/lib/design-system.ts](file:///Users/levinrohde/Desktop/_projects/Manaverse/src/lib/design-system.ts).
 
 ### Core Palette
-| Token | Hex | OKLCH | Verwendung |
-| :--- | :--- | :--- | :--- |
-| `night` (`canvas`) | `#0F0E15` | `oklch(0.16 0.012 285)` | Primäre Grundfläche, Input-Basis auf Anvil |
-| `anvil` (`surface-1`) | `#1C1A23` | `oklch(0.22 0.014 285)` | Flächen, Panels, Modals, Navigation |
-| `anvil-hover` (`surface-2`) | `#24212D` | `oklch(0.25 0.015 285)` | Interaktive Hover-Flächen, aktive Neutral-Tabs |
-| `seam` (`hairline`) | `#33303D` | `oklch(0.32 0.016 285)` | 1px Hairline-Rahmen & Trennlinien |
-| `seam-strong` (`hairline-strong`) | `#4B4759` | `oklch(0.41 0.018 285)` | Hover-/Aktiv-Rahmen |
-| `bone` (`ink`) | `#F4F1EA` | `oklch(0.96 0.008 85)` | Primärer Text, Überschriften, helle Akzentflächen |
-| `muted` (`ink-muted`) | `#BDB8AE` | `oklch(0.76 0.012 85)` | Sekundärer Text, Beschreibungen |
-| `subtle` (`ink-subtle`) | `#8D8880` | `oklch(0.62 0.010 85)` | Meta-Hinweise, Platzhalter (WCAG-sicher auf Night/Anvil) |
-| `ember` | `#E9703E` | `oklch(0.70 0.17 42)` | **Ausschließlich für primäre Calls to Action** (Text: `night`) |
-| `error` | `#E5534B` | `oklch(0.70 0.19 25)` | Fehlerzustände & destruktive Aktionen |
+| Token | Hex | Verwendung |
+| :--- | :--- | :--- |
+| `night` (`canvas`) | `#1D1425` | Primäre Grundfläche, Text auf hellen Verläufen & Creme-Pills |
+| `anvil` (`surface-1`) | `#261B31` | Sekundäre Flächen, Panels, Modals, Mobile Bottom Bar |
+| `anvil-hover` (`surface-2`) | `#312340` | Hover-Flächen, aktive Neutral-Zustände |
+| `seam` (`hairline`) | `#3C2E4C` | Subtile 1px Rahmen & Trennlinien |
+| `seam-strong` (`hairline-strong`) | `#56426B` | Hover-/Aktiv-Rahmen |
+| `bone` / `cream` (`ink`) | `#F7EBDD` | Primärer Text, helle Pill-CTAs (`BTN_PRIMARY`), Wanted-Karten |
+| `muted` (`ink-muted`) | `#CFC1CC` | Sekundärer Text, Beschreibungen |
+| `subtle` (`ink-subtle`) | `#9B8CA3` | Meta-Hinweise, Platzhalter |
+| `gold` | `#F1C367` | Highlight-Akzent (Abschluss-CTA, Near-Mint-Badge, ETV-Münze, Checkmark) |
+| `error` | `#E85D66` | Fehlerzustände & destruktive Aktionen |
 
-### 4 Pillar Facet Colors (Ausschließlich zur Bereichs-Kennzeichnung)
-Alle vier Facetten teilen identische Helligkeit (`L=0.78`) und Chroma (`C=0.12`) im OKLCH-Raum:
-- **`01 // VERKAUFEN` (`sell`):** `#E8B15C` (`oklch(0.78 0.12 80)`) · Discord `15249756`
-- **`02 // KAUFEN` (`buy`):** `#5CC2E4` (`oklch(0.78 0.12 230)`) · Discord `6079204`
-- **`03 // TAUSCHEN` (`trade`):** `#B6A2F2` (`oklch(0.78 0.12 300)`) · Discord `11969266`
-- **`04 // GESUCHT` (`want` / `seek`):** `#74D39A` (`oklch(0.78 0.12 155)`) · Discord `7656346`
+### 4 Pillar Gradient Worlds & Facet Colors
+- **Hero (`.mf-card-hero`):** Tiefes Indigo `#423282` → Pflaume `#632848` → warmes Forge-Orange `#D37F3E` (Creme-Text)
+- **Verkaufen (`sell` / `.mf-card-sell`):** `#F1C367` · Buttercreme `#F8E5B5` → Honiggold `#F3C468` → Orange `#F28C40` (Dunkler Text `#1D1425`)
+- **Kaufen (`buy` / `.mf-card-buy`):** `#8EA0FF` · Königsindigo `#332673` → Lavendel-Highlight `#A99DBF` → Kobalt `#4463BD` (Creme-Text `#F7EBDD`)
+- **Tauschen (`trade` / `.mf-card-trade`):** `#7AD3B8` · Mint `#78C6B1` → Pastell-Salbei `#E7EBCA` → Türkis `#4CB1B2` (Dunkler Text `#1D1425`)
+- **Gesucht (`want` / `.mf-card-seek`):** `#E5806E` · Pflaume `#2D1937` → Indigo `#372867` → Koralle `#C56351` (Creme-Text `#F7EBDD`)
 
 ---
 
 ## 3. Typography Hierarchy
-Geladen über `next/font/google`: **Archivo** (Variable Font mit `wdth` 62–125 und `wght` 100–900) und **JetBrains Mono** (`400 / 500 / 700`).
-- **Display:** `Archivo`, `font-stretch: 125%`, `weight: 800`, `uppercase`, `clamp(36px, 5.6vw, 72px) / 0.95`
-- **H1:** `Archivo`, `font-stretch: 125%`, `weight: 800`, `uppercase`, `clamp(28px, 3.8vw, 48px) / 1.0`
-- **H2:** `Archivo`, `font-stretch: 125%`, `weight: 700`, `24px–28px / 1.1`
-- **Body:** `Archivo`, `font-stretch: 100%`, `weight: 400 / 600`, `15px–18px / 1.55`
-- **Data:** `JetBrains Mono`, `weight: 500`, `13px–14px / 1.4`, `tabular-nums` (Preise, ETV, Set-Nummern, Zustände, Zeitstempel, Zähler)
-- **Label / Eyebrow:** `JetBrains Mono`, `weight: 500`, `11px–12px`, `tracking-[0.08em]`, `uppercase` (z. B. `02 // KAUFEN`)
+Geladen über `next/font/google`: **Plus Jakarta Sans** (`400–800`) und **JetBrains Mono** (`400 / 500 / 700`).
+- **Display (`.mf-display`):** `Plus Jakarta Sans`, `weight: 800`, `clamp(44px, 6.4vw, 78px)`, `line-height: 0.98`, `tracking: -0.035em`
+- **H1 (`.mf-h1`):** `Plus Jakarta Sans`, `weight: 800`, `clamp(30px, 4.2vw, 52px)`, `line-height: 1.04`, `tracking: -0.03em`
+- **H2 (`.mf-h2`):** `Plus Jakarta Sans`, `weight: 800`, `22px–28px`, `line-height: 1.12`, `tracking: -0.025em`
+- **Body:** `Plus Jakarta Sans`, `weight: 400 / 500 / 600`, `15px–18px`, `line-height: 1.5`
+- **Data (`.mf-data`):** `JetBrains Mono`, `weight: 500`, `tabular-nums` für Preise, ETV-Werte, Set-Nummern & Zähler
 
 ---
 
 ## 4. Component Stylings & Primitives
-- **Geometrie:** Strikte **0px-Ecken (`rounded-none`)**, `1px solid` Seam-Rahmen, **keine Schatten**, **kein Glow**.
-- **Primär-CTA (`BTN_PRIMARY`):** `bg-ember text-night font-bold rounded-none` — genau eine primäre Aktion pro Sektion/Modal.
-- **Sekundär-Button (`BTN_SECONDARY`):** `bg-transparent hover:bg-anvil border border-seam hover:border-seam-strong text-bone rounded-none`.
-- **Pillar-Icons ([manaforge-brand.tsx](file:///Users/levinrohde/Desktop/_projects/Manaverse/src/components/brand/manaforge-brand.tsx)):** 4 maßgeschneiderte 24px-SVG-Icons (`1.75px` Strichstärke, `square` Caps, `miter` Joins). In Bereichs-Labels sitzen sie in ihrer Facetten-Farbe, überall sonst in `bone` / `muted`.
-- **Collector Slab ([collector-slab-card.tsx](file:///Users/levinrohde/Desktop/_projects/Manaverse/src/components/cards/collector-slab-card.tsx)):** Geschütztes Acryl-Gehäuse mit aktualisiertem Kristall-Siegel ([slab-top-sigil.tsx](file:///Users/levinrohde/Desktop/_projects/Manaverse/src/components/cards/slab-top-sigil.tsx)), `JetBrains Mono`-Datenwerten und Facetten-Farbcodierung.
-- **Manaforge-Siegel & Sprach-Tags:** [verified-seal.tsx](file:///Users/levinrohde/Desktop/_projects/Manaverse/src/components/ui/verified-seal.tsx) und [language-tag.tsx](file:///Users/levinrohde/Desktop/_projects/Manaverse/src/components/ui/language-tag.tsx) (scharfe `0px`-Tags, `JetBrains Mono` ISO-Codes `DE`, `EN`, `JP`, `KR`, `CN`).
-- **Overlays & Feedback:** `<Portal>` + `<Toaster />` in `Anvil` + `Seam` + `0px`-Kanten (keine `window.alert()`-Dialoge).
+- **Radien:** Große Sektionskarten `28px–34px`, Panels & Inputs `20px–24px`, Buttons & Badges `9999px` (Full Pills).
+- **CTAs:**
+  - `BTN_PRIMARY`: Creme-Pill (`bg-bone text-night rounded-full`) auf dunklen Flächen & dunklen Verläufen.
+  - `BTN_DARK`: Dunkle Pill (`bg-night text-bone rounded-full`) auf hellen Gold-/Mint-Verläufen.
+  - `BTN_GOLD`: Gold-Pill (`bg-gold text-night rounded-full`) in der Abschluss-Sektion.
+  - `BTN_SECONDARY`: Transluzente Anvil-Pill (`bg-anvil/60 border border-seam text-bone rounded-full`).
+- **Zustands-Hotspots & ETV-Waage:** Interaktive, barrierefreie Komponenten (echte `<button>`-Hotspots mit `aria-pressed`, nativer `<input type="range">` Slider mit `aria-valuetext` und `aria-live="polite"`).
 
 ---
 
 ## 5. Layout & Whitespace
-- **4px/8px-Basisraster** mit konsistenten Container-Breiten (`max-w-7xl` Marktplatz & Startseite, `max-w-6xl` Admin/Index, `max-w-5xl` Profil/Ankauf) und Rand-Padding (`px-4 sm:px-6 lg:px-8`).
-- **Struktur durch Hairlines:** Sektionen und Grids trennen sich sauber über `1px` `border-seam`-Linien statt verschwommener Glas-Karten.
-- **Grid-Kollaps:** `4-up` (`xl`) → `3-up` (`lg`) → `2-up` (`sm`) → `1-up` / Swipe-Deck (Mobile).
+- Einheitliche Container-Breite `max-w-[1220px]` auf der Startseite und `max-w-7xl` auf den Marktplatz-Unterseiten mit `px-4 sm:px-6 lg:px-8`.
+- Vertikaler Karten-Rhythmus `space-y-6 sm:space-y-8` über der ruhigen `#1D1425` Grundfläche.
 
 ---
 
 ## 6. Elevation & Depth
-- Tiefe entsteht ausschließlich durch die zweistufige Flächen-Hierarchie (`night` `#0F0E15` → `anvil` `#1C1A23`) und `1px` `seam`-Hairlines.
-- Keine Schlagschatten (`shadow-none`), kein `backdrop-blur`-Nebel über der Grundfläche (nur sanft abgedunkelter Backdrop bei Modals).
+- Tiefe entsteht durch mehrschichtige Mesh-Verläufe + statische Film-Grain-Textur (`.mf-grain`), sanfte Schatten auf schwebenden Sammelkarten und klare Surface-Abstufungen (`night` → `anvil` → `anvil-hover`).
 
 ---
 
 ## 7. Do's & Don'ts (Guardrails)
 - **Kein `Sparkles`-Icon (`✨`)** und keine dekorativen UI-Emojis.
-- **Kein Glow, keine Lava-Effekte, keine Regenbogen- oder Neon-Verläufe** auf Überschriften, Buttons oder Panels.
-- **Ember (`#E9703E`) ausschließlich für CTAs** — niemals als dekorativer Hintergrund oder Bereichs-Tag.
-- **Facetten-Farben ausschließlich für Sell/Buy/Trade/Seek** — niemals zweckentfremdet.
-- **Tonalität (Brand Kit 10 — Voice):** Konsequent Deutsch mit informellem „du“, präzise Zahlen statt Adjektive („Auszahlung in 24 Stunden“ statt „blitzschnell“), ruhig und fair ohne Hype.
+- **Keine Live-SVG-`feTurbulence`-Filter** auf großen Flächen (Performance auf iOS Safari) — immer die statische PNG-Kachel `/redesign/grain-tile.png` nutzen.
+- **Kontrast-Regel:** Auf Gold (`.mf-card-sell`) und Mint (`.mf-card-trade`) immer dunkle Schrift (`#1D1425`); auf Hero, Kobalt und Pflaume immer Creme (`#F7EBDD`).
+- **Tonalität:** Konsequent Deutsch, informelles „du“, klare Fakten ohne Hype.
 
 ---
 
 ## 8. Responsive & Touch Targets
-- Alle interaktiven Controls, Filter, Tabs, Modal-Close-Buttons und Navigationspunkte bieten mindestens **`44×44px`** Touch-Fläche.
-- Modals docken auf Smartphones vollbreit am unteren Rand (`max-h-[92dvh]`, `rounded-none`, `border-t border-seam`) und zentrieren ab `sm`.
-- Mobile Bottom Navigation fixiert am unteren Bildschirmrand mit `env(safe-area-inset-bottom)` und voller `1px border-t border-seam`-Trennung.
+- Alle interaktiven Buttons, Hotspots, Slider und Links bieten mindestens **`44×44px`** Touch-Fläche.
+- Mobile Sticky Bottom Navigation (`< md`) mit den 4 Facetten + zentriertem `+ Neu`-Button (`env(safe-area-inset-bottom)`).
 
 ---
 
 ## 9. Token-First Iteration
-Jede Komponente nutzt ausschließlich die Tokens aus [src/app/globals.css](file:///Users/levinrohde/Desktop/_projects/Manaverse/src/app/globals.css), [src/lib/design-system.ts](file:///Users/levinrohde/Desktop/_projects/Manaverse/src/lib/design-system.ts) und [src/components/brand/manaforge-brand.tsx](file:///Users/levinrohde/Desktop/_projects/Manaverse/src/components/brand/manaforge-brand.tsx).
+Alle Komponenten beziehen Farben, Radien, Verläufe und Typografie über [src/app/globals.css](file:///Users/levinrohde/Desktop/_projects/Manaverse/src/app/globals.css), [src/lib/design-system.ts](file:///Users/levinrohde/Desktop/_projects/Manaverse/src/lib/design-system.ts) und [src/components/brand/manaforge-brand.tsx](file:///Users/levinrohde/Desktop/_projects/Manaverse/src/components/brand/manaforge-brand.tsx).
