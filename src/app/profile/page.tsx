@@ -160,7 +160,7 @@ export default function ProfilePage() {
   return (
     <div className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto space-y-8">
       {/* 1. PROFILE HEADER */}
-      <section className="p-6 sm:p-8 bg-anvil border border-seam space-y-6">
+      <section className="p-6 sm:p-8 rounded-[32px] bg-anvil border border-seam/70 space-y-6">
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
           <button
             type="button"
@@ -245,14 +245,14 @@ export default function ProfilePage() {
         </div>
 
         {/* Hairline Profile Metrics */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-seam border border-seam">
-          <div className="bg-night p-4">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="rounded-[20px] bg-night border border-seam/70 p-4">
             <span className="font-mono text-[10px] uppercase text-subtle block">MANA-PUNKTE</span>
             <span className="font-mono text-lg font-medium text-bone tabular-nums">
               {manaPoints.toLocaleString("de-DE")}
             </span>
           </div>
-          <div className="bg-night p-4">
+          <div className="rounded-[20px] bg-night border border-seam/70 p-4">
             <span className="font-mono text-[10px] uppercase text-subtle block">BESTÄTIGTE DEALS</span>
             <span className="font-mono text-lg font-medium text-bone tabular-nums">
               {currentUser.dealsCount}
@@ -264,7 +264,7 @@ export default function ProfilePage() {
               setCardTab("active");
               document.getElementById("profile-cards-section")?.scrollIntoView({ behavior: "smooth" });
             }}
-            className="bg-night hover:bg-anvil-hover p-4 text-left transition-colors cursor-pointer"
+            className="rounded-[20px] bg-night hover:bg-anvil-hover border border-seam/70 p-4 text-left transition-colors cursor-pointer"
           >
             <span className="font-mono text-[10px] uppercase text-subtle block">AKTIVE INSERATE</span>
             <span className="font-mono text-lg font-medium text-bone tabular-nums">{myActive.length}</span>
@@ -275,7 +275,7 @@ export default function ProfilePage() {
               setCardTab("draft");
               document.getElementById("profile-cards-section")?.scrollIntoView({ behavior: "smooth" });
             }}
-            className="bg-night hover:bg-anvil-hover p-4 text-left transition-colors cursor-pointer"
+            className="rounded-[20px] bg-night hover:bg-anvil-hover border border-seam/70 p-4 text-left transition-colors cursor-pointer"
           >
             <span className="font-mono text-[10px] uppercase text-subtle block">ENTWÜRFE</span>
             <span className="font-mono text-lg font-medium text-bone tabular-nums">{myDrafts.length}</span>
@@ -284,7 +284,7 @@ export default function ProfilePage() {
       </section>
 
       {/* 2. MY CARDS & DRAFTS */}
-      <section id="profile-cards-section" className="p-6 sm:p-8 bg-anvil border border-seam space-y-6">
+      <section id="profile-cards-section" className="p-6 sm:p-8 rounded-[32px] bg-anvil border border-seam/70 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-seam">
           <div>
             <span className="mf-label text-subtle block">SAMMLUNG</span>
@@ -362,7 +362,7 @@ export default function ProfilePage() {
       </section>
 
       {/* 3. MANAFORGE BOOSTER ARENA */}
-      <section className="p-6 sm:p-8 bg-anvil border border-seam space-y-6">
+      <section className="p-6 sm:p-8 rounded-[32px] bg-anvil border border-seam/70 space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-seam">
           <div>
             <span className="mf-label text-sell block">COMMUNITY-BONUS</span>
@@ -501,9 +501,9 @@ export default function ProfilePage() {
       </section>
 
       {/* 4. EDIT PROFILE & DEALS */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-px bg-seam border border-seam">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Edit Profile */}
-        <section className="p-6 bg-anvil space-y-5">
+        <section className="p-6 sm:p-8 rounded-[32px] bg-anvil border border-seam/70 space-y-5">
           <div className="pb-3 border-b border-seam">
             <span className="mf-label text-subtle block">EINSTELLUNGEN</span>
             <h2 className="mf-h2 text-xl text-bone mt-0.5">Profil &amp; Rahmen bearbeiten</h2>
@@ -628,7 +628,7 @@ export default function ProfilePage() {
         </section>
 
         {/* Deals & Mutual Confirmation */}
-        <section className="p-6 bg-anvil space-y-4">
+        <section className="p-6 sm:p-8 rounded-[32px] bg-anvil border border-seam/70 space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-seam">
             <div>
               <span className="mf-label text-subtle block">TRANSAKTIONEN</span>

@@ -224,11 +224,11 @@ export function MarketListingCard({
     <>
       <article
         className={cn(
-          "group relative rounded-[24px] bg-anvil border border-seam/70 hover:border-seam-strong p-3.5 sm:p-4 flex flex-col transition-colors",
+          "mf-lift group relative rounded-[32px] bg-anvil border border-seam/70 hover:border-seam-strong p-4 flex flex-col",
           className
         )}
       >
-        {/* Card Stage */}
+        {/* Card Stage — 4:5 mit farbigem radialem Verlauf & 24 px Radius */}
         <button
           type="button"
           onClick={() => {
@@ -237,7 +237,14 @@ export function MarketListingCard({
             setDetailOpen(true);
           }}
           aria-label={`Details für ${slabTitle.cleanName} öffnen`}
-          className="relative w-full rounded-[18px] bg-night/95 aspect-[4/4.55] flex items-center justify-center p-4 overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-gold"
+          style={{
+            background: isSlab
+              ? "radial-gradient(circle at 50% 44%, rgba(244,198,103,0.22) 0%, rgba(122,42,85,0.22) 48%, #1D1426 88%)"
+              : mode === "trade"
+              ? "radial-gradient(circle at 50% 44%, rgba(122,211,184,0.24) 0%, rgba(56,112,126,0.20) 48%, #1D1426 88%)"
+              : "radial-gradient(circle at 50% 44%, rgba(142,160,255,0.26) 0%, rgba(75,58,154,0.24) 48%, #1D1426 88%)",
+          }}
+          className="relative w-full rounded-[24px] aspect-[4/5] flex items-center justify-center p-4 overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-gold"
         >
           {/* Top-Left Circular Flag */}
           <CircularFlagBadge

@@ -12,11 +12,24 @@ import {
   isRingFrameUnlocked,
   resolveDefaultFrame,
 } from "@/components/frames/ring-frames";
-import { ForgeCta, GoldCheckBadge } from "@/components/brand/manaforge-brand";
+import {
+  ForgeCta,
+  GoldCheckBadge,
+  SectionBackdrop,
+} from "@/components/brand/manaforge-brand";
 import { toast } from "@/components/ui/toast";
 import { Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+/**
+ * Screen „Profil einrichten“ — exakt nach Übergabe (Zeilen 203–211) & Seite 35:
+ * - Voreinstellung: Glutkopf mit Glutring
+ * - 8 offizielle .webp Profilbilder (role="radio", 4 px goldener Auswahlring)
+ * - 6 animierte 3-Ebenen-PNG-Rahmen in 3 Spalten (120 px, gewählte Karte: 3 px Gold-Rand,
+ *   gesperrte Karten: opacity 0.5, Schloss-Symbol, aria-disabled)
+ * - Live-Vorschau rechts auf licht-hero: 240 px Profil, Name, Gold-Chip,
+ *   „So sehen dich andere“ mit 44 px Profil und Glut-Button „Profil speichern“
+ */
 export default function ProfileSetupPage() {
   const router = useRouter();
   const { currentUser, updateProfile, openAuthModal } = useStore();
@@ -28,7 +41,7 @@ export default function ProfileSetupPage() {
     currentUser?.avatarUrl || PROFILE_AVATAR_PRESETS[0].url
   );
   const [selectedFrame, setSelectedFrame] = useState<AvatarFrameId>(
-    resolveDefaultFrame(currentUser) || "frost"
+    currentUser ? resolveDefaultFrame(currentUser) : "ember"
   );
   const [isSaving, setIsSaving] = useState(false);
 
@@ -38,12 +51,11 @@ export default function ProfileSetupPage() {
       if (currentUser.avatarUrl) {
         setSelectedAvatar(currentUser.avatarUrl);
       }
-      const resolved = resolveDefaultFrame(currentUser);
-      if (resolved) setSelectedFrame(resolved);
+      setSelectedFrame(resolveDefaultFrame(currentUser));
     }
   }, [currentUser]);
 
-  const activeFrameSpec = RING_FRAMES[selectedFrame] || RING_FRAMES.frost;
+  const activeFrameSpec = RING_FRAMES[selectedFrame] || RING_FRAMES.ember;
 
   const handleSave = async () => {
     if (!currentUser) {
@@ -97,10 +109,10 @@ export default function ProfileSetupPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Main Card: Name + 8 Avatars + 6 Frames (Page 35) */}
+        {/* Linke Karte: Name + 8 Profilbilder + 6 Rahmen (120 px) */}
         <section
           aria-labelledby="profile-setup-heading"
-          className="lg:col-span-8 rounded-[28px] bg-anvil border border-seam/70 p-6 sm:p-8 lg:p-10 space-y-7"
+          className="lg:col-span-8 rounded-[32px] bg-anvil border border-seam/70 p-6 sm:p-8 lg:p-10 space-y-7"
         >
           <div className="space-y-2">
             <h1
@@ -135,15 +147,15 @@ export default function ProfileSetupPage() {
             />
           </div>
 
-          {/* 8 Profilbilder */}
+          {/* 8 offizielle Profilbilder (4 px goldener Auswahlring) */}
           <div className="space-y-3">
-            <h2 className="font-display font-extrabold text-[17px] text-bone">
+            <h2 className="font-display font-extrabold text-[18px] text-bone">
               Profilbild
             </h2>
             <div
               role="radiogroup"
               aria-label="Profilbild auswählen"
-              className="flex flex-wrap items-center gap-3 sm:gap-3.5"
+              className="flex flex-wrap items-center gap-3.5"
             >
               {PROFILE_AVATAR_PRESETS.map((preset) => {
                 const active = selectedAvatar === preset.url;
@@ -156,9 +168,9 @@ export default function ProfileSetupPage() {
                     aria-label={preset.name}
                     onClick={() => setSelectedAvatar(preset.url)}
                     className={cn(
-                      "w-14 h-14 sm:w-[62px] sm:h-[62px] rounded-full overflow-hidden p-0.5 transition-transform cursor-pointer shrink-0",
+                      "w-14 h-14 sm:w-[64px] sm:h-[64px] rounded-full overflow-hidden transition-transform cursor-pointer shrink-0",
                       active
-                        ? "ring-[3px] ring-gold ring-offset-2 ring-offset-anvil scale-105"
+                        ? "ring-[4px] ring-gold ring-offset-2 ring-offset-anvil scale-105"
                         : "opacity-85 hover:opacity-100 hover:scale-105"
                     )}
                   >
@@ -173,13 +185,13 @@ export default function ProfileSetupPage() {
             </div>
           </div>
 
-          {/* 6 Rahmen */}
+          {/* 6 animierte 3-Ebenen-Rahmen (120 px) */}
           <div className="space-y-3">
             <div>
-              <h2 className="font-display font-extrabold text-[17px] text-bone">
+              <h2 className="font-display font-extrabold text-[18px] text-bone">
                 Rahmen
               </h2>
-              <p className="text-xs sm:text-[13px] text-muted mt-0.5">
+              <p className="text-xs sm:text-[13.5px] text-muted mt-0.5">
                 Dein Status schaltet neue Rahmen frei.
               </p>
             </div>
@@ -187,7 +199,7 @@ export default function ProfileSetupPage() {
             <div
               role="radiogroup"
               aria-label="Profilrahmen auswählen"
-              className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-3.5"
+              className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 gap-3.5"
             >
               {RING_FRAME_LIST.map((frame) => {
                 const unlocked = isRingFrameUnlocked(frame.id, currentUser);
@@ -199,15 +211,15 @@ export default function ProfileSetupPage() {
                     type="button"
                     role="radio"
                     aria-checked={selected}
-                    disabled={!unlocked}
+                    aria-disabled={!unlocked}
                     onClick={() => unlocked && setSelectedFrame(frame.id)}
                     className={cn(
-                      "rounded-[20px] p-4 sm:p-5 flex flex-col items-center text-center gap-3 border transition-all min-h-[156px]",
+                      "rounded-[24px] p-4 sm:p-5 flex flex-col items-center text-center gap-2 transition-all",
                       selected
-                        ? "bg-[#2C1F3C] border-2 border-gold shadow-[0_0_24px_rgba(241,195,103,0.16)]"
+                        ? "bg-[#312242] border-[3px] border-gold shadow-[0_0_26px_rgba(244,198,103,0.18)]"
                         : unlocked
-                        ? "bg-night/55 border-seam/70 hover:border-seam-strong cursor-pointer"
-                        : "bg-night/35 border-seam/50 opacity-55 cursor-not-allowed"
+                        ? "bg-night/60 border border-seam/70 hover:border-seam-strong cursor-pointer"
+                        : "bg-night/40 border border-seam/50 opacity-50 cursor-not-allowed"
                     )}
                   >
                     <HoloAvatarFrame
@@ -219,11 +231,11 @@ export default function ProfileSetupPage() {
                       size="lg"
                     />
 
-                    <div className="space-y-0.5">
+                    <div className="space-y-0.5 pt-1">
                       <p className="text-sm font-extrabold text-bone leading-tight">
                         {frame.label}
                       </p>
-                      <p className="text-[11px] text-muted inline-flex items-center justify-center gap-1 leading-snug">
+                      <p className="text-[11.5px] text-muted inline-flex items-center justify-center gap-1 leading-snug">
                         {!unlocked && (
                           <Lock className="w-3 h-3 shrink-0 text-subtle" />
                         )}
@@ -237,16 +249,18 @@ export default function ProfileSetupPage() {
           </div>
         </section>
 
-        {/* Right Live Preview Card (Page 35 Right) */}
+        {/* Rechte Live-Vorschaukarte auf licht-hero (240 px Profil + 44 px Verkäuferzeile) */}
         <aside
           aria-label="Profil-Vorschau"
-          className="lg:col-span-4 lg:sticky lg:top-24 mf-card-hero mf-grain rounded-[28px] p-6 sm:p-8 flex flex-col items-center text-center space-y-5"
+          className="lg:col-span-4 lg:sticky lg:top-24 mf-card-hero mf-grain rounded-[32px] p-6 sm:p-8 flex flex-col items-center text-center space-y-5"
         >
-          <div className="pt-2">
+          <SectionBackdrop variant="hero" />
+
+          <div className="pt-1">
             <HoloAvatarFrame
               avatarUrl={selectedAvatar}
               username={displayName || "Mia_TCG"}
-              role={currentUser?.role || "member"}
+              role={currentUser?.role || "founder"}
               frame={selectedFrame}
               verified={Boolean(currentUser?.verified)}
               size="2xl"
@@ -254,16 +268,16 @@ export default function ProfileSetupPage() {
           </div>
 
           <div className="space-y-2">
-            <p className="font-display font-extrabold text-2xl text-bone tracking-[-0.02em]">
+            <p className="font-display font-extrabold text-2xl sm:text-[26px] text-bone tracking-[-0.02em]">
               {displayName.trim() || "Mia_TCG"}
             </p>
-            <span className="inline-flex px-3.5 py-1 rounded-full bg-gold text-night text-xs font-extrabold">
+            <span className="inline-flex px-4 py-1 rounded-full bg-gold text-night text-xs font-extrabold">
               {activeFrameSpec.label}
             </span>
           </div>
 
-          {/* "So sehen dich andere" Preview Strip */}
-          <div className="w-full rounded-[20px] bg-night/80 backdrop-blur-xs border border-white/10 p-4 text-left space-y-2.5">
+          {/* „So sehen dich andere“ mit 44 px Profil */}
+          <div className="w-full rounded-[24px] bg-night/82 backdrop-blur-xs border border-white/10 p-4 text-left space-y-2.5">
             <p className="text-xs font-bold text-bone/85">
               So sehen dich andere
             </p>
@@ -271,19 +285,19 @@ export default function ProfileSetupPage() {
               <HoloAvatarFrame
                 avatarUrl={selectedAvatar}
                 username={displayName || "Mia_TCG"}
-                role={currentUser?.role || "member"}
+                role={currentUser?.role || "founder"}
                 frame={selectedFrame}
                 verified={Boolean(currentUser?.verified)}
                 size="sm"
               />
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-xs font-extrabold text-bone truncate">
+                  <span className="text-sm font-extrabold text-bone truncate">
                     {displayName.trim() || "Mia_TCG"}
                   </span>
-                  <GoldCheckBadge size={14} />
+                  <GoldCheckBadge size={15} />
                 </div>
-                <p className="text-[11.5px] text-bone/75 truncate mt-0.5">
+                <p className="text-xs text-bone/78 truncate mt-0.5">
                   Verkauft Pikachu ex für 189 €
                 </p>
               </div>
@@ -293,7 +307,7 @@ export default function ProfileSetupPage() {
           <ForgeCta
             onClick={handleSave}
             disabled={isSaving}
-            className="w-full min-h-[48px]"
+            className="w-full"
           >
             {isSaving ? "Speichert …" : "Profil speichern"}
           </ForgeCta>

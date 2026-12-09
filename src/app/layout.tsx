@@ -1,14 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Gabarito, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { StoreProvider } from "@/lib/store";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { GlobalModals } from "@/components/modals/global-modals";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const gabarito = Gabarito({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-jakarta",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-gabarito",
   display: "swap",
 });
 
@@ -20,7 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#1D1425",
+  themeColor: "#1D1426",
   colorScheme: "dark",
   viewportFit: "cover",
 };
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
     "Verkaufen, kaufen, tauschen und suchen: die Plattform für die Community von Manacards, direkt mit Discord verbunden.",
   icons: {
     icon: [
-      { url: "/brand/logo/favicon.svg", type: "image/svg+xml" },
+      { url: "/redesign/grafiken/glutkranz-klein-hell.svg", type: "image/svg+xml" },
       { url: "/icon.png", type: "image/png" },
     ],
     apple: "/apple-icon.png",
@@ -49,7 +50,7 @@ export default function RootLayout({
   return (
     <html
       lang="de"
-      className={`dark h-full antialiased ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={`dark h-full antialiased ${gabarito.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-full flex flex-col bg-night text-bone font-sans selection:bg-gold selection:text-night">
         <a href="#main-content" className="skip-link">

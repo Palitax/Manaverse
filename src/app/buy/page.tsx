@@ -114,8 +114,14 @@ export default function BuyPage() {
       <CollapsibleHeroBanner
         storageKey="mf-hero:buy"
         surfaceClass="mf-card-buy mf-grain"
+        backdrop="buy"
         title="Karten kaufen"
         collapsedHint={activeCountLabel}
+        collapsedCta={
+          <ForgeCta compact onClick={handleOpenCreate}>
+            Karte anbieten
+          </ForgeCta>
+        }
         eyebrow={
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-night/55 text-bone text-xs font-bold">
             <span aria-hidden="true" className="w-2 h-2 rounded-full bg-gold" />
@@ -196,7 +202,7 @@ export default function BuyPage() {
       {/* Unified Rounded Filter Bar (Page 24) */}
       <section
         aria-label="Filter und Sortierung"
-        className="rounded-[22px] bg-anvil border border-seam/70 p-4 sm:p-5 space-y-3.5"
+        className="rounded-[32px] bg-anvil border border-seam/70 p-4 sm:p-6 space-y-4"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
           {/* Search */}

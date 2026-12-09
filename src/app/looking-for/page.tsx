@@ -449,8 +449,14 @@ export default function LookingForPage() {
       <CollapsibleHeroBanner
         storageKey="mf-hero:seek"
         surfaceClass="mf-card-seek mf-grain"
+        backdrop="seek"
         title="Gesuchte Karten"
         collapsedHint={activeCountLabel}
+        collapsedCta={
+          <ForgeCta compact onClick={handleHeroCta}>
+            Gesuch aufgeben
+          </ForgeCta>
+        }
         eyebrow={
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-night/55 text-bone text-xs font-bold">
             <span aria-hidden="true" className="w-2 h-2 rounded-full bg-gold" />
@@ -623,7 +629,7 @@ export default function LookingForPage() {
                 return (
                   <li
                     key={card.id}
-                    className="rounded-[20px] bg-anvil border border-seam/70 hover:border-seam-strong p-4 transition-colors"
+                    className="mf-lift rounded-[28px] bg-anvil border border-seam/70 hover:border-seam-strong p-4"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       {/* Card Thumb + Title + Flag + Condition */}
@@ -712,7 +718,7 @@ export default function LookingForPage() {
           <aside
             id="want-form-aside"
             aria-labelledby="want-form-heading"
-            className="lg:col-span-4 lg:sticky lg:top-24 rounded-[24px] bg-anvil border border-seam/70 p-6 space-y-5"
+            className="lg:col-span-4 lg:sticky lg:top-24 rounded-[32px] bg-anvil border border-seam/70 p-6 space-y-5"
           >
             <h2
               id="want-form-heading"

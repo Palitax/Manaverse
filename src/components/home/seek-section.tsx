@@ -1,11 +1,12 @@
-import { SwirlMark, ForgeCta } from "@/components/brand/manaforge-brand";
+import { SwirlMark, ForgeCta, SectionBackdrop } from "@/components/brand/manaforge-brand";
 
 export function SeekSection() {
   return (
     <section
       aria-labelledby="seek-heading"
-      className="mf-card-seek mf-grain rounded-[28px] sm:rounded-[34px] px-6 py-10 sm:px-10 sm:py-12 lg:px-16 lg:py-14 text-bone"
+      className="mf-card-seek mf-grain mf-section-radius px-6 py-10 sm:px-10 sm:py-12 lg:px-16 lg:py-14 text-bone"
     >
+      <SectionBackdrop variant="seek" />
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
         {/* Left Visual: Wanted Card -> Curved Arrow -> Discord #gesucht Mockup */}
         <div className="lg:col-span-7 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
@@ -132,12 +133,7 @@ export function SeekSection() {
           </p>
 
           <div className="pt-1">
-            <ForgeCta
-              href="/looking-for"
-              className="min-h-[50px] px-7 text-[15px]"
-            >
-              Wunschkarte posten
-            </ForgeCta>
+            <ForgeCta href="/looking-for">Wunschkarte posten</ForgeCta>
           </div>
         </div>
       </div>

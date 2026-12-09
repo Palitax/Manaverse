@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ForgeCta } from "@/components/brand/manaforge-brand";
+import { ForgeCta, SectionBackdrop } from "@/components/brand/manaforge-brand";
 import { cn } from "@/lib/utils";
 
 const YOUR_VALUE = 85;
@@ -20,13 +20,13 @@ export function TradeSection() {
   const progressPct = (compensation / MAX_COMPENSATION) * 100;
 
   const statusText = isBalanced
-    ? "Perfekt ausgeglichen!"
+    ? "Ausgeglichen. Fairer Tausch!"
     : diff > 0
     ? `Noch ${diff} € Unterschied`
     : `${Math.abs(diff)} € Überschuss`;
 
   const ariaValueText = isBalanced
-    ? `Wertausgleich plus ${compensation} Euro, Tausch perfekt ausgeglichen`
+    ? `Wertausgleich plus ${compensation} Euro, Ausgeglichen. Fairer Tausch!`
     : diff > 0
     ? `Wertausgleich plus ${compensation} Euro, noch ${diff} Euro Unterschied`
     : `Wertausgleich plus ${compensation} Euro, ${Math.abs(diff)} Euro Überschuss`;
@@ -34,8 +34,9 @@ export function TradeSection() {
   return (
     <section
       aria-labelledby="trade-heading"
-      className="mf-card-trade mf-grain rounded-[28px] sm:rounded-[34px] px-6 py-10 sm:px-10 sm:py-12 lg:px-16 lg:py-16 text-night"
+      className="mf-card-trade mf-grain mf-section-radius px-6 py-10 sm:px-10 sm:py-12 lg:px-16 lg:py-16 text-night"
     >
+      <SectionBackdrop variant="trade" />
       {/* Centered Heading & Intro */}
       <div className="max-w-[660px] mx-auto text-center space-y-4">
         <h2
@@ -203,9 +204,7 @@ export function TradeSection() {
 
         {/* CTA Button */}
         <div className="mt-6 flex justify-center">
-          <ForgeCta href="/trade" className="min-h-[50px] px-8 text-[15px]">
-            Tauschbörse ansehen
-          </ForgeCta>
+          <ForgeCta href="/trade">Tauschbörse ansehen</ForgeCta>
         </div>
       </div>
     </section>

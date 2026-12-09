@@ -3,7 +3,6 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 import type { AvatarFrameId, UserRole } from "@/types";
-import { AdminMoltenFrame } from "./admin-molten-frame";
 import { RING_FRAMES } from "./ring-frames";
 
 interface HoloAvatarFrameProps {
@@ -12,7 +11,7 @@ interface HoloAvatarFrameProps {
   role: UserRole;
   verified: boolean;
   frame?: AvatarFrameId;
-  size?: "sm" | "md" | "lg" | "xl" | "2xl";
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
   showBadges?: boolean;
   className?: string;
   children?: React.ReactNode;
@@ -23,19 +22,28 @@ interface HoloAvatarFrameProps {
   };
 }
 
-const RING_DIMENSIONS: Record<
+/**
+ * Exakte Größen aus der Übergabe-Spezifikation:
+ * - sm:  44 px (Verkäuferzeile, "So sehen dich andere")
+ * - md:  56 px (Vitrine)
+ * - lg:  120 px (Auswahlkarte Profil einrichten)
+ * - xl:  160 px (Profil-Kopfbereich)
+ * - 2xl: 240 px (Große Live-Vorschau)
+ */
+const PROFIL_SIZES: Record<
   NonNullable<HoloAvatarFrameProps["size"]>,
-  { s: string; rw: string; text: string }
+  { px: number; text: string }
 > = {
-  sm: { s: "32px", rw: "2px", text: "text-[11px]" },
-  md: { s: "44px", rw: "2.5px", text: "text-xs" },
-  lg: { s: "68px", rw: "3px", text: "text-sm" },
-  xl: { s: "96px", rw: "4px", text: "text-lg" },
-  "2xl": { s: "148px", rw: "6px", text: "text-2xl" },
+  xs: { px: 38, text: "text-[11px]" },
+  sm: { px: 44, text: "text-xs" },
+  md: { px: 56, text: "text-sm" },
+  lg: { px: 120, text: "text-xl" },
+  xl: { px: 160, text: "text-2xl" },
+  "2xl": { px: 240, text: "text-4xl" },
 };
 
 const INITIAL_BG_COLORS = [
-  "bg-[#F1C367] text-night",
+  "bg-[#F4C667] text-night",
   "bg-[#5CC2B6] text-night",
   "bg-[#9A8BFF] text-night",
   "bg-[#E5806E] text-night",
@@ -52,121 +60,9 @@ export function getInitialColor(name: string): string {
 }
 
 /**
- * Leichte SVG-Akzente für große Profilrahmen (lg, xl, 2xl).
- * Keine schweren Filter und keine 4-Zacken-Sparkle-Sterne.
- */
-function RingDetailOverlay({
-  frameId,
-  size,
-}: {
-  frameId: AvatarFrameId;
-  size: NonNullable<HoloAvatarFrameProps["size"]>;
-}) {
-  if (size === "sm" || size === "md") return null;
-
-  if (frameId === "frost") {
-    return (
-      <svg
-        viewBox="0 0 100 100"
-        aria-hidden="true"
-        className="absolute -inset-[6%] w-[112%] h-[112%] pointer-events-none z-10"
-      >
-        {[
-          { cx: 18, cy: 16, r: 1.8, d: "0s" },
-          { cx: 82, cy: 18, r: 1.5, d: "0.7s" },
-          { cx: 92, cy: 52, r: 1.9, d: "1.4s" },
-          { cx: 80, cy: 86, r: 1.6, d: "0.3s" },
-          { cx: 20, cy: 84, r: 1.7, d: "1.1s" },
-          { cx: 8, cy: 48, r: 1.5, d: "1.8s" },
-          { cx: 50, cy: 4, r: 1.8, d: "0.5s" },
-          { cx: 52, cy: 96, r: 1.5, d: "1.3s" },
-        ].map((dot, idx) => (
-          <circle
-            key={idx}
-            cx={dot.cx}
-            cy={dot.cy}
-            r={dot.r}
-            fill="#E8F6FF"
-            style={{
-              animation: `mf-ring-twinkle 2.8s ease-in-out ${dot.d} infinite`,
-            }}
-          />
-        ))}
-      </svg>
-    );
-  }
-
-  if (frameId === "storm") {
-    return (
-      <svg
-        viewBox="0 0 100 100"
-        aria-hidden="true"
-        fill="none"
-        className="absolute -inset-[4%] w-[108%] h-[108%] pointer-events-none z-10"
-      >
-        <polyline
-          points="15,24 22,19 20,27 28,22"
-          stroke="#BFD3FF"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          style={{ animation: "mf-ring-twinkle 1.9s steps(3) infinite" }}
-        />
-        <polyline
-          points="77,16 83,22 79,26 87,32"
-          stroke="#9BB8FF"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          style={{ animation: "mf-ring-twinkle 2.3s steps(3) 0.6s infinite" }}
-        />
-        <polyline
-          points="73,83 80,79 78,86 86,81"
-          stroke="#BFD3FF"
-          strokeWidth="1.3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          style={{ animation: "mf-ring-twinkle 2.1s steps(3) 1.1s infinite" }}
-        />
-      </svg>
-    );
-  }
-
-  if (frameId === "ember" && size === "2xl") {
-    return (
-      <svg
-        viewBox="0 0 100 100"
-        aria-hidden="true"
-        className="absolute -inset-[6%] w-[112%] h-[112%] pointer-events-none z-10"
-      >
-        {[
-          { cx: 22, cy: 13, r: 1.9, c: "#FFC15A", d: "0s" },
-          { cx: 83, cy: 20, r: 1.7, c: "#FF9240", d: "0.8s" },
-          { cx: 89, cy: 76, r: 1.8, c: "#FFC15A", d: "1.4s" },
-          { cx: 14, cy: 72, r: 1.6, c: "#FF8438", d: "0.4s" },
-        ].map((dot, idx) => (
-          <circle
-            key={idx}
-            cx={dot.cx}
-            cy={dot.cy}
-            r={dot.r}
-            fill={dot.c}
-            style={{
-              animation: `mf-ring-twinkle 2.4s ease-in-out ${dot.d} infinite`,
-            }}
-          />
-        ))}
-      </svg>
-    );
-  }
-
-  return null;
-}
-
-/**
- * Manaforge Avatar-Rahmen (Redesign v2.1):
- * Unterstützt die 6 sammelbaren Profilrahmen (Frostfunken, Smaragdnebel, Sturmring,
- * Sonnenring, Strudel, Glutring) sowie abwärtskompatible Rollen-Rahmen.
+ * Manaforge Profilbild mit 3-Ebenen-PNG-Rahmen (exakt nach Übergabe & beispiele.html).
+ * Profilbild liegt bei left: 16%, top: 16%, width: 68%, height: 68%, border-radius: 50%;
+ * die drei transparenten PNG-Rahmenebenen (rg-<name>1–3.png) liegen bei inset: 0 darüber.
  */
 export function HoloAvatarFrame({
   avatarUrl,
@@ -174,111 +70,76 @@ export function HoloAvatarFrame({
   role,
   verified,
   frame,
-  size = "md",
-  showBadges = true,
+  size = "sm",
   className,
   children,
   imageTransform,
 }: HoloAvatarFrameProps) {
-  const effectiveFrame: AvatarFrameId | undefined =
+  const effectiveFrame: AvatarFrameId =
     frame && RING_FRAMES[frame]
       ? frame
-      : role === "founder"
+      : role === "founder" || role === "admin"
       ? "ember"
       : role === "beta"
       ? "vortex"
-      : undefined;
+      : verified
+      ? "storm"
+      : "frost";
 
-  if (!frame && role === "admin") {
-    return (
-      <AdminMoltenFrame
-        avatarUrl={avatarUrl}
-        username={username}
-        size={size}
-        verified={verified}
-        showBadges={showBadges}
-        className={className}
-        imageTransform={imageTransform}
-      >
-        {children}
-      </AdminMoltenFrame>
-    );
-  }
-
-  const dims = RING_DIMENSIONS[size];
-  const imgContent = avatarUrl ? (
-    <img
-      src={avatarUrl}
-      alt={username}
-      style={
-        imageTransform
-          ? {
-              position: "absolute",
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              transform: `translate(${imageTransform.pan.x}px, ${imageTransform.pan.y}px) rotate(${imageTransform.rotation}deg) scale(${imageTransform.zoom})`,
-              transformOrigin: "center center",
-              userSelect: "none",
-              pointerEvents: "none",
-            }
-          : undefined
-      }
-      className="w-full h-full object-cover"
-    />
-  ) : (
-    <span
-      className={cn(
-        "w-full h-full flex items-center justify-center font-extrabold uppercase",
-        getInitialColor(username || "M"),
-        dims.text
-      )}
-    >
-      {(username || "M").slice(0, 1)}
-    </span>
-  );
-
-  if (effectiveFrame) {
-    const spec = RING_FRAMES[effectiveFrame];
-    return (
-      <div
-        data-size={size}
-        data-frame={effectiveFrame}
-        className={cn("mf-ring select-none shrink-0", className)}
-        style={
-          {
-            "--s": dims.s,
-            "--rw": dims.rw,
-            "--r1": spec.r1,
-            "--r2": spec.r2,
-            "--r3": spec.r3,
-            "--r4": spec.r4,
-            "--glow": spec.glow,
-            "--spin": spec.spin,
-          } as React.CSSProperties
-        }
-      >
-        <div className="w-full h-full rounded-full overflow-hidden bg-night flex items-center justify-center relative">
-          {imgContent}
-          {children}
-        </div>
-        <RingDetailOverlay frameId={effectiveFrame} size={size} />
-      </div>
-    );
-  }
+  const spec = RING_FRAMES[effectiveFrame];
+  const dims = PROFIL_SIZES[size];
 
   return (
-    <div
-      data-size={size}
-      className={cn("relative inline-block select-none shrink-0", className)}
-      style={{ width: dims.s, height: dims.s }}
+    <span
+      className={cn("profil", className)}
+      style={{ width: dims.px, height: dims.px }}
     >
-      <div className="w-full h-full rounded-full border border-seam bg-night p-[1px]">
-        <div className="w-full h-full rounded-full overflow-hidden bg-anvil flex items-center justify-center relative">
-          {imgContent}
-          {children}
-        </div>
-      </div>
-    </div>
+      {/* Profilbild im inneren 68%-Kreis (16% Inset) */}
+      <span className="pb bg-night flex items-center justify-center">
+        {avatarUrl ? (
+          <img
+            src={avatarUrl}
+            alt={username}
+            style={
+              imageTransform
+                ? {
+                    position: "absolute",
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    transform: `translate(${imageTransform.pan.x}px, ${imageTransform.pan.y}px) rotate(${imageTransform.rotation}deg) scale(${imageTransform.zoom})`,
+                    transformOrigin: "center center",
+                    userSelect: "none",
+                    pointerEvents: "none",
+                  }
+                : undefined
+            }
+            className="w-full h-full object-cover rounded-full"
+          />
+        ) : (
+          <span
+            className={cn(
+              "w-full h-full flex items-center justify-center font-extrabold uppercase rounded-full",
+              getInitialColor(username || "M"),
+              dims.text
+            )}
+          >
+            {(username || "M").slice(0, 1)}
+          </span>
+        )}
+        {children}
+      </span>
+
+      {/* 3 unabhängige transparente PNG-Rahmenebenen */}
+      {spec.layers.map((layer) => (
+        <img
+          key={layer.src}
+          src={layer.src}
+          alt=""
+          aria-hidden="true"
+          className={layer.animClass}
+        />
+      ))}
+    </span>
   );
 }

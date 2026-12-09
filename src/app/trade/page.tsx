@@ -10,7 +10,7 @@ import { CardForgeStudio } from "@/components/forms/card-forge-studio";
 import { TradeBalanceDrawer } from "@/components/cards/trade-balance-drawer";
 import { HoloAvatarFrame } from "@/components/frames/holo-avatar-frame";
 import { MarketEmptyState } from "@/components/market/page-shell";
-import { ForgeCta } from "@/components/brand/manaforge-brand";
+import { ForgeCta, SectionBackdrop } from "@/components/brand/manaforge-brand";
 import { toast } from "@/components/ui/toast";
 import {
   isVerifiedCollector,
@@ -165,9 +165,15 @@ export default function TradePage() {
       <CollapsibleHeroBanner
         storageKey="mf-hero:trade"
         surfaceClass="mf-card-trade mf-grain"
+        backdrop="trade"
         darkInk
         title="Karten tauschen"
         collapsedHint={activeCountLabel}
+        collapsedCta={
+          <ForgeCta compact onClick={handleOpenCreate}>
+            Tausch anbieten
+          </ForgeCta>
+        }
         eyebrow={
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-night text-bone text-xs font-bold">
             <span aria-hidden="true" className="w-2 h-2 rounded-full bg-gold" />
@@ -293,7 +299,7 @@ export default function TradePage() {
       {featuredOffer && (
         <section
           aria-label="Neues Gegenangebot"
-          className="rounded-[24px] bg-anvil border border-gold/45 p-5 sm:p-7"
+          className="rounded-[32px] bg-anvil border-2 border-gold/60 p-5 sm:p-7"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-6 space-y-3.5">
@@ -332,7 +338,8 @@ export default function TradePage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="mf-card-trade mf-grain rounded-[20px] p-4 sm:p-5 text-night flex flex-col items-center">
+              <div className="mf-card-trade mf-grain rounded-[24px] p-4 sm:p-5 text-night flex flex-col items-center">
+                <SectionBackdrop variant="trade" />
                 <span className="px-3.5 py-1 rounded-full bg-night text-bone text-xs font-bold mb-3">
                   Ausgeglichen
                 </span>
@@ -475,7 +482,7 @@ export default function TradePage() {
       {activeTab === "browse" && (
         <section
           aria-label="Tauschkarten filtern"
-          className="rounded-[22px] bg-anvil border border-seam/70 p-4 sm:p-5"
+          className="rounded-[32px] bg-anvil border border-seam/70 p-4 sm:p-6"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
             <div className="sm:col-span-2 lg:col-span-3 space-y-1.5">

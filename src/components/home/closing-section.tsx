@@ -9,7 +9,7 @@ export function ClosingSection() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         {/* Left Community Photo */}
         <div className="lg:col-span-6">
-          <div className="overflow-hidden rounded-[26px] sm:rounded-[30px] shadow-[0_22px_44px_rgba(10,5,18,0.45)]">
+          <div className="overflow-hidden rounded-[clamp(24px,3vw,36px)] shadow-[0_22px_44px_rgba(10,5,18,0.45)]">
             <img
               src="/redesign/closing-community-trade.jpg"
               alt="Zwei Sammler tauschen geschützte Pokémon-Karten am Holztisch"
@@ -40,9 +40,7 @@ export function ClosingSection() {
           </p>
 
           <div className="pt-1">
-            <ForgeCta href="/buy" className="min-h-[50px] px-7 text-[15px]">
-              Zum Marktplatz
-            </ForgeCta>
+            <ForgeCta href="/buy">Zum Marktplatz</ForgeCta>
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ForgeCta } from "@/components/brand/manaforge-brand";
+import { ForgeCta, SectionBackdrop } from "@/components/brand/manaforge-brand";
 import { cn } from "@/lib/utils";
 
 type HotspotId = "ecken" | "oberflaeche" | "kanten" | "zentrierung";
@@ -56,8 +56,9 @@ export function BuySection() {
   return (
     <section
       aria-labelledby="buy-heading"
-      className="mf-card-buy mf-grain rounded-[28px] sm:rounded-[34px] px-6 py-10 sm:px-10 sm:py-12 lg:px-16 lg:py-14 text-bone"
+      className="mf-card-buy mf-grain mf-section-radius px-6 py-10 sm:px-10 sm:py-12 lg:px-16 lg:py-14 text-bone"
     >
+      <SectionBackdrop variant="buy" />
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
         {/* Left Copy */}
         <div className="lg:col-span-5 space-y-5">
@@ -79,9 +80,7 @@ export function BuySection() {
           </p>
 
           <div className="pt-1">
-            <ForgeCta href="/buy" className="min-h-[50px] px-7 text-[15px]">
-              Marktplatz durchstöbern
-            </ForgeCta>
+            <ForgeCta href="/buy">Marktplatz durchstöbern</ForgeCta>
           </div>
         </div>
 

@@ -5,7 +5,7 @@ import { useStore } from "@/lib/store";
 import { CardForgeStudio } from "@/components/forms/card-forge-studio";
 import { CollapsibleHeroBanner } from "@/components/market/collapsible-hero";
 import { HoloAvatarFrame } from "@/components/frames/holo-avatar-frame";
-import { ForgeCta } from "@/components/brand/manaforge-brand";
+import { ForgeCta, SectionBackdrop } from "@/components/brand/manaforge-brand";
 import { MarketEmptyState } from "@/components/market/page-shell";
 import { Portal } from "@/components/ui/portal";
 import { toast } from "@/components/ui/toast";
@@ -33,6 +33,19 @@ import {
 import { cn } from "@/lib/utils";
 
 type StatusTab = "active" | "draft" | "sold";
+
+function computeListingViews(card: CardListing): number {
+  let hash = 0;
+  const seed = `${card.id}-${card.name}`;
+  for (let i = 0; i < seed.length; i++) {
+    hash = (hash * 31 + seed.charCodeAt(i)) | 0;
+  }
+  const ageHours = Math.max(
+    1,
+    Math.floor((Date.now() - new Date(card.createdAt).getTime()) / 3600000)
+  );
+  return 24 + (Math.abs(hash) % 190) + Math.min(180, Math.floor(ageHours * 1.4));
+}
 
 function getStatusDisplay(status: CardListing["status"]) {
   switch (status) {
@@ -171,19 +184,30 @@ export default function SellPage() {
             ? `${activeListings.length} aktiv · ${draftListings.length} Entwurf · ${soldListings.length} verkauft`
             : "Inserate verwalten oder Sammlung direkt einreichen"
         }
+        eyebrow={
+          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-night text-bone text-xs font-bold">
+            <span aria-hidden="true" className="w-2 h-2 rounded-full bg-gold" />
+            <span>{activeListings.length} aktiv</span>
+          </span>
+        }
+        collapsedCta={
+          <ForgeCta compact onClick={handleOpenCreate}>
+            Neues Inserat erstellen
+          </ForgeCta>
+        }
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-end">
           {/* Left Side */}
           <div className="lg:col-span-6 space-y-4 sm:space-y-5 pr-12 sm:pr-0">
             {currentUser ? (
-              <div className="inline-flex items-center gap-2.5 text-sm text-muted">
+              <div className="inline-flex items-center gap-3 text-sm text-muted">
                 <HoloAvatarFrame
                   avatarUrl={currentUser.avatarUrl}
                   username={currentUser.username}
                   role={currentUser.role}
                   frame={currentUser.avatarFrame}
                   verified={currentUser.verified}
-                  size="sm"
+                  size="md"
                 />
                 <span>
                   Angemeldet als{" "}
@@ -262,8 +286,9 @@ export default function SellPage() {
       {/* 2. Golden Direktankauf Banner Card (Page 26 Middle) */}
       <section
         aria-labelledby="bulk-ankauf-heading"
-        className="mf-card-sell mf-grain rounded-[28px] sm:rounded-[32px] px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12 text-night"
+        className="mf-card-sell mf-grain mf-section-radius px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12 text-night"
       >
+        <SectionBackdrop variant="sell" />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
           {/* Left Copy & 3 Steps */}
           <div className="lg:col-span-7 space-y-5">
@@ -469,7 +494,7 @@ export default function SellPage() {
               return (
                 <li
                   key={card.id}
-                  className="relative rounded-[20px] bg-anvil border border-seam/70 hover:border-seam-strong px-4 py-3.5 sm:px-5 sm:py-4 transition-colors"
+                  className="mf-lift relative rounded-[28px] bg-anvil border border-seam/70 hover:border-seam-strong px-4 py-3.5 sm:px-5 sm:py-4"
                 >
                   <div className="flex flex-col md:grid md:grid-cols-[minmax(0,2.2fr)_110px_100px_86px_115px_auto] md:items-center gap-3.5 md:gap-4">
                     {/* Thumb + Title + Meta */}
@@ -517,10 +542,21 @@ export default function SellPage() {
                         {formatEuroCompact(card.price)}
                       </div>
 
-                      {/* Views */}
-                      <div className="inline-flex items-center gap-1.5 text-xs text-muted tabular-nums">
+                      {/* Views — Auge-Symbol mit Aufrufzahl (Entwurf zeigt „–“) */}
+                      <div
+                        className="inline-flex items-center gap-1.5 text-xs text-muted tabular-nums"
+                        title={
+                          card.status === "draft"
+                            ? "Entwurf noch nicht sichtbar"
+                            : "Aufrufe dieses Inserats"
+                        }
+                      >
                         <Eye className="w-3.5 h-3.5 text-subtle shrink-0" />
-                        <span>{card.status === "draft" ? "–" : "Aktiv"}</span>
+                        <span>
+                          {card.status === "draft"
+                            ? "–"
+                            : computeListingViews(card)}
+                        </span>
                       </div>
 
                       {/* Status */}

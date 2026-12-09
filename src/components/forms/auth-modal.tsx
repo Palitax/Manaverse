@@ -12,7 +12,12 @@ import {
   MODAL_PANEL,
 } from "@/lib/design-system";
 import { Portal } from "@/components/ui/portal";
-import { ForgeCta } from "@/components/brand/manaforge-brand";
+import {
+  ForgeCta,
+  DiscordIcon,
+  GoogleIcon,
+  AppleIcon,
+} from "@/components/brand/manaforge-brand";
 
 export function AuthModal() {
   const router = useRouter();
@@ -22,6 +27,7 @@ export function AuthModal() {
     closeAuthModal,
     loginWithDiscord,
     loginWithGoogle,
+    loginWithApple,
     loginWithEmail,
     registerWithEmail,
     resetPassword,
@@ -31,6 +37,7 @@ export function AuthModal() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [username, setUsername] = useState("");
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -73,6 +80,16 @@ export function AuthModal() {
     }
   };
 
+  const handleAppleClick = async () => {
+    setLoading(true);
+    setErrorMsg(null);
+    const result = await loginWithApple();
+    if (result?.error) {
+      setErrorMsg(result.error);
+      setLoading(false);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
@@ -88,6 +105,13 @@ export function AuthModal() {
         }
         if (password.length < 6) {
           setErrorMsg("Das Passwort muss mindestens 6 Zeichen lang sein.");
+          setLoading(false);
+          return;
+        }
+        if (!acceptedTerms) {
+          setErrorMsg(
+            "Bitte bestätige die Nutzungsbedingungen und den Datenschutz."
+          );
           setLoading(false);
           return;
         }
@@ -226,22 +250,39 @@ export function AuthModal() {
           {/* OAuth */}
           <div className="space-y-2.5">
             <ForgeCta
+              compact
               onClick={handleDiscordClick}
               disabled={loading}
-              className="w-full min-h-[46px]"
+              className="w-full"
             >
-              {tab === "register"
-                ? "Mit Discord registrieren"
-                : "Mit Discord anmelden"}
+              <span className="inline-flex items-center gap-2">
+                <DiscordIcon className="w-4 h-4 text-[#9DA7FF]" />
+                <span>
+                  {tab === "register"
+                    ? "Mit Discord registrieren"
+                    : "Mit Discord anmelden"}
+                </span>
+              </span>
             </ForgeCta>
+
+            <button
+              type="button"
+              onClick={handleAppleClick}
+              disabled={loading}
+              className="md:hidden w-full min-h-[46px] px-5 rounded-full bg-transparent hover:bg-anvil border border-seam-strong text-bone text-sm font-bold inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer disabled:opacity-45"
+            >
+              <AppleIcon className="w-5 h-5 text-bone" />
+              <span>Mit Apple anmelden</span>
+            </button>
 
             <button
               type="button"
               onClick={handleGoogleClick}
               disabled={loading}
-              className="w-full min-h-[44px] px-5 rounded-full bg-transparent hover:bg-anvil border border-seam-strong text-bone text-sm font-bold transition-colors cursor-pointer disabled:opacity-45"
+              className="w-full min-h-[46px] px-5 rounded-full bg-transparent hover:bg-anvil border border-seam-strong text-bone text-sm font-bold inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer disabled:opacity-45"
             >
-              Mit Google anmelden
+              <GoogleIcon className="w-5 h-5" />
+              <span>Mit Google anmelden</span>
             </button>
           </div>
 
@@ -344,6 +385,28 @@ export function AuthModal() {
                 </div>
               )}
             </div>
+
+            {tab === "register" && (
+              <label className="flex items-start gap-2.5 min-h-[44px] pt-1 text-xs text-muted leading-relaxed cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={acceptedTerms}
+                  onChange={(e) => setAcceptedTerms(e.target.checked)}
+                  className="mf-checkbox mt-0.5"
+                />
+                <span>
+                  Ich akzeptiere die{" "}
+                  <strong className="text-bone font-semibold">
+                    Nutzungsbedingungen
+                  </strong>{" "}
+                  und den{" "}
+                  <strong className="text-bone font-semibold">
+                    Datenschutz
+                  </strong>
+                  .
+                </span>
+              </label>
+            )}
 
             <button
               type="submit"

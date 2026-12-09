@@ -7,101 +7,97 @@ export interface ProfileAvatarPreset {
 }
 
 /**
- * 8 maßgeschneiderte Manaforge Profilbilder aus dem Redesign (Seite 35).
+ * 8 offizielle Manaforge-Profilbilder aus manaforge-uebergabe.zip (400 × 400 px .webp).
  */
 export const PROFILE_AVATAR_PRESETS: ProfileAvatarPreset[] = [
-  { id: "glutgeist", name: "Glutgeist", url: "/redesign/avatars/glutgeist.png" },
-  { id: "sternlicht", name: "Sternlicht", url: "/redesign/avatars/sternlicht.png" },
-  { id: "nachtkatze", name: "Nachtkatze", url: "/redesign/avatars/nachtkatze.png" },
-  { id: "mondkatze", name: "Mondkatze", url: "/redesign/avatars/mondkatze.png" },
-  { id: "schatten", name: "Schatten", url: "/redesign/avatars/schatten.png" },
-  { id: "krone", name: "Krone", url: "/redesign/avatars/krone.png" },
-  { id: "geist", name: "Geist", url: "/redesign/avatars/geist.png" },
-  { id: "irrlicht", name: "Irrlicht", url: "/redesign/avatars/irrlicht.png" },
+  { id: "glutkopf", name: "Glutkopf", url: "/redesign/grafiken/av-glutkopf.webp" },
+  { id: "prisma", name: "Prisma", url: "/redesign/grafiken/av-prisma.webp" },
+  { id: "nachtkatze", name: "Nachtkatze", url: "/redesign/grafiken/av-nachtkatze.webp" },
+  { id: "neonkatze", name: "Neonkatze", url: "/redesign/grafiken/av-neonkatze.webp" },
+  { id: "kapuze", name: "Kapuze", url: "/redesign/grafiken/av-kapuze.webp" },
+  { id: "kristallkopf", name: "Kristallkopf", url: "/redesign/grafiken/av-kristallkopf.webp" },
+  { id: "schaedel", name: "Schädel", url: "/redesign/grafiken/av-schaedel.webp" },
+  { id: "funkengeist", name: "Funkengeist", url: "/redesign/grafiken/av-funkengeist.webp" },
 ];
+
+export type FrameAnimClass = "fa" | "fs" | "fb" | "fp" | "fk" | "fk2";
+
+export interface RingFrameLayer {
+  src: string;
+  animClass: FrameAnimClass;
+}
 
 export interface RingFrameSpec {
   id: AvatarFrameId;
   label: string;
   requirement: string;
-  r1: string;
-  r2: string;
-  r3: string;
-  r4: string;
-  glow: string;
-  spin: string;
+  layers: [RingFrameLayer, RingFrameLayer, RingFrameLayer];
 }
 
 /**
- * 6 sammelbare Profilrahmen aus dem Redesign (Seite 35):
- * Frostfunken, Smaragdnebel, Sturmring, Sonnenring, Strudel, Glutring.
+ * 6 animierte 3-Ebenen-Profilrahmen (exakt nach manaforge-uebergabe.zip & beispiele.html).
+ * Jeder Rahmen besteht aus drei transparenten PNG-Ebenen mit unabhängigen Bewegungsklassen.
  */
 export const RING_FRAMES: Record<AvatarFrameId, RingFrameSpec> = {
   frost: {
     id: "frost",
     label: "Frostfunken",
     requirement: "Für alle",
-    r1: "#E8F6FF",
-    r2: "#9FD8FF",
-    r3: "#4FA8E8",
-    r4: "#C9ECFF",
-    glow: "rgb(140 205 255 / 0.5)",
-    spin: "18s",
+    layers: [
+      { src: "/redesign/grafiken/rg-frost1.png", animClass: "fa" },
+      { src: "/redesign/grafiken/rg-frost2.png", animClass: "fb" },
+      { src: "/redesign/grafiken/rg-frost3.png", animClass: "fp" },
+    ],
   },
   emerald: {
     id: "emerald",
     label: "Smaragdnebel",
     requirement: "Ab 5 Abschlüssen",
-    r1: "#0F6B4F",
-    r2: "#2FBF85",
-    r3: "#9BF0C8",
-    r4: "#1E8F66",
-    glow: "rgb(47 191 133 / 0.55)",
-    spin: "22s",
+    layers: [
+      { src: "/redesign/grafiken/rg-smaragd1.png", animClass: "fa" },
+      { src: "/redesign/grafiken/rg-smaragd2.png", animClass: "fb" },
+      { src: "/redesign/grafiken/rg-smaragd3.png", animClass: "fp" },
+    ],
   },
   storm: {
     id: "storm",
     label: "Sturmring",
     requirement: "Für verifizierte Verkäufer",
-    r1: "#1B2C8F",
-    r2: "#3D6BFF",
-    r3: "#BFD3FF",
-    r4: "#2747D6",
-    glow: "rgb(61 107 255 / 0.55)",
-    spin: "10s",
+    layers: [
+      { src: "/redesign/grafiken/rg-sturm1.png", animClass: "fk" },
+      { src: "/redesign/grafiken/rg-sturm2.png", animClass: "fk2" },
+      { src: "/redesign/grafiken/rg-sturm3.png", animClass: "fa" },
+    ],
   },
   sun: {
     id: "sun",
     label: "Sonnenring",
     requirement: "Ab 50 Abschlüssen",
-    r1: "#FFF3C4",
-    r2: "#F1C367",
-    r3: "#E89A2C",
-    r4: "#FFE08A",
-    glow: "rgb(241 195 103 / 0.55)",
-    spin: "30s",
+    layers: [
+      { src: "/redesign/grafiken/rg-sonne1.png", animClass: "fa" },
+      { src: "/redesign/grafiken/rg-sonne2.png", animClass: "fb" },
+      { src: "/redesign/grafiken/rg-sonne3.png", animClass: "fp" },
+    ],
   },
   vortex: {
     id: "vortex",
     label: "Strudel",
     requirement: "Saison-Belohnung",
-    r1: "#0E5E6F",
-    r2: "#2BB3B1",
-    r3: "#7FE3E0",
-    r4: "#2A6FD6",
-    glow: "rgb(43 179 177 / 0.5)",
-    spin: "7s",
+    layers: [
+      { src: "/redesign/grafiken/rg-strudel1.png", animClass: "fs" },
+      { src: "/redesign/grafiken/rg-strudel2.png", animClass: "fb" },
+      { src: "/redesign/grafiken/rg-strudel3.png", animClass: "fp" },
+    ],
   },
   ember: {
     id: "ember",
     label: "Glutring",
     requirement: "Nur für Gründungsmitglieder",
-    r1: "#8E2F4E",
-    r2: "#C8361A",
-    r3: "#E8692F",
-    r4: "#FFC15A",
-    glow: "rgb(232 105 47 / 0.62)",
-    spin: "12s",
+    layers: [
+      { src: "/redesign/grafiken/rg-glut1.png", animClass: "fa" },
+      { src: "/redesign/grafiken/rg-glut2.png", animClass: "fb" },
+      { src: "/redesign/grafiken/rg-glut3.png", animClass: "fp" },
+    ],
   },
 };
 
@@ -119,7 +115,7 @@ export function isRingFrameUnlocked(
   frameId: AvatarFrameId,
   user?: Pick<PublicUserProfile, "role" | "verified" | "dealsCount"> | null
 ): boolean {
-  if (!user) return frameId === "frost";
+  if (!user) return frameId === "frost" || frameId === "ember";
   if (user.role === "admin" || user.role === "founder") return true;
   const deals = user.dealsCount || 0;
   switch (frameId) {
@@ -140,13 +136,14 @@ export function isRingFrameUnlocked(
   }
 }
 
-/** Leitet einen passenden Standard-Rahmen aus Rolle & Deals ab, falls kein individueller Rahmen gesetzt ist. */
+/** Leitet einen passenden Standard-Rahmen aus Rolle & gespeicherter Auswahl ab. */
 export function resolveDefaultFrame(
   user?: Pick<PublicUserProfile, "role" | "verified" | "dealsCount" | "avatarFrame"> | null
-): AvatarFrameId | undefined {
-  if (!user) return undefined;
+): AvatarFrameId {
+  if (!user) return "ember";
   if (user.avatarFrame && RING_FRAMES[user.avatarFrame]) return user.avatarFrame;
   if (user.role === "founder" || user.role === "admin") return "ember";
   if (user.role === "beta") return "vortex";
-  return undefined;
+  if (user.verified || (user.dealsCount || 0) >= 3) return "storm";
+  return "frost";
 }

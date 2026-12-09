@@ -1,13 +1,19 @@
-import { ForgeCta } from "@/components/brand/manaforge-brand";
+import {
+  ForgeCta,
+  GlutkranzMuehle,
+  SectionBackdrop,
+} from "@/components/brand/manaforge-brand";
 
 export function HeroSection() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="mf-card-hero mf-grain rounded-[28px] sm:rounded-[34px] px-6 py-10 sm:px-10 sm:py-12 lg:px-16 lg:py-16"
+      className="mf-card-hero mf-grain mf-section-radius px-6 py-10 sm:px-10 sm:py-12 lg:px-16 lg:py-16"
     >
+      <SectionBackdrop variant="hero" priority />
+
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-        {/* Left Copy + Primary Forge CTA */}
+        {/* Left Copy + Primary Glut-Button */}
         <div className="lg:col-span-6 space-y-5 sm:space-y-6">
           <h1
             id="hero-heading"
@@ -20,58 +26,48 @@ export function HeroSection() {
             Community.
           </h1>
 
-          <p className="text-[16px] sm:text-[18px] text-bone/85 max-w-[440px] leading-[1.52]">
+          <p className="text-[16px] sm:text-[18px] text-bone/88 max-w-[440px] leading-[1.52]">
             Verkaufen, kaufen, tauschen und suchen: die Plattform für die
             Community von Manacards, direkt mit Discord verbunden.
           </p>
 
           <div className="pt-1">
-            <ForgeCta href="/buy" className="min-h-[50px] px-7 text-[15px]">
-              Zum Marktplatz
-            </ForgeCta>
+            <ForgeCta href="/buy">Zum Marktplatz</ForgeCta>
           </div>
         </div>
 
-        {/* Right Visual: 3D Obsidian-Lava Swirl + 3 Fanned Pokémon Cards */}
+        {/* Right Visual: 6-Layer Animated Glutkranz-Mühlrad + 3 Fanned Cards (±15°) */}
         <div className="lg:col-span-6 flex items-center justify-center">
-          <div className="relative w-full max-w-[360px] sm:max-w-[440px] lg:max-w-[490px] aspect-square flex items-center justify-center select-none">
-            {/* 3D Obsidian-Lava Swirl Emblem */}
-            <img
-              src="/redesign/hero-swirl-3d.png"
-              alt=""
-              aria-hidden="true"
-              fetchPriority="high"
-              width={1100}
-              height={1088}
-              className="absolute inset-0 w-full h-full object-contain pointer-events-none drop-shadow-[0_14px_34px_rgba(20,10,32,0.45)]"
-            />
+          <div className="relative w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[460px] aspect-square flex items-center justify-center select-none">
+            {/* 6-Ebenen Logo-Mühlrad hinter den Karten */}
+            <GlutkranzMuehle variant="hero" />
 
-            {/* Back-Left Card: Mew */}
+            {/* Back-Left Card: Mew (-15°) */}
             <img
               src="/redesign/card-mew.png"
               alt="Mew Sammelkarte"
               width={434}
               height={618}
-              className="relative z-10 w-[34%] -mr-[14%] translate-y-[4%] -rotate-[12deg] drop-shadow-[0_18px_28px_rgba(14,8,24,0.52)] transition-transform duration-300 motion-reduce:transition-none hover:-translate-y-1"
+              className="relative z-10 w-[34%] -mr-[14%] translate-y-[4%] -rotate-[15deg] drop-shadow-[0_18px_28px_rgba(14,8,24,0.56)] transition-transform duration-300 motion-reduce:transition-none hover:-translate-y-1.5"
             />
 
-            {/* Center Front Hero Card: Pikachu ex */}
+            {/* Center Front Hero Card: Pikachu ex (straight) */}
             <img
               src="/redesign/card-pikachu-ex.png"
               alt="Pikachu ex Illustration Rare Sammelkarte"
               fetchPriority="high"
               width={733}
               height={1024}
-              className="relative z-20 w-[43%] drop-shadow-[0_26px_42px_rgba(14,8,24,0.62)] transition-transform duration-300 motion-reduce:transition-none hover:scale-[1.03]"
+              className="relative z-20 w-[43%] drop-shadow-[0_26px_42px_rgba(14,8,24,0.68)] transition-transform duration-300 motion-reduce:transition-none hover:scale-[1.03]"
             />
 
-            {/* Back-Right Card: Gardevoir ex */}
+            {/* Back-Right Card: Gardevoir ex (+15°) */}
             <img
               src="/redesign/card-gardevoir.png"
               alt="Guardevoir ex Sammelkarte"
               width={434}
               height={618}
-              className="relative z-10 w-[34%] -ml-[14%] translate-y-[5%] rotate-[11deg] drop-shadow-[0_18px_28px_rgba(14,8,24,0.52)] transition-transform duration-300 motion-reduce:transition-none hover:-translate-y-1"
+              className="relative z-10 w-[34%] -ml-[14%] translate-y-[4%] rotate-[15deg] drop-shadow-[0_18px_28px_rgba(14,8,24,0.56)] transition-transform duration-300 motion-reduce:transition-none hover:-translate-y-1.5"
             />
           </div>
         </div>

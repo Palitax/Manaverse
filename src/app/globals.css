@@ -1,59 +1,60 @@
 @import "tailwindcss";
 
 /* ==============================================================================
-   MANAFORGE REDESIGN v2.0 — SINGLE SOURCE OF TRUTH TOKENS (siehe DESIGN.md)
-   Canvas / Night #1D1425 · Anvil #261B31 · Seam #3C2E4C · Cream/Bone #F7EBDD
-   Gold #F1C367 · Muted #CFC1CC · Subtle #9B8CA3 · Error #E85D66
-   Facets: Sell #F1C367 · Buy #8EA0FF · Trade #7AD3B8 · Seek #E5806E
+   MANAFORGE REDESIGN — ÜBERGABE-SPEZIFIKATION (Gabarito · #1D1426 · #2B1F38)
+   Hintergrund #1D1426 · Kartenfläche #2B1F38 · Creme #F7EBDD · Gold #F4C667
+   Gedämpft #CDBECB · Schrift: Gabarito 400–800 (überall eine Familie)
    ============================================================================== */
 @theme {
-  /* Core Palette (keeps semantic aliases compatible across all subpages) */
-  --color-night: #1D1425;
-  --color-anvil: #261B31;
-  --color-anvil-hover: #312340;
-  --color-seam: #3C2E4C;
-  --color-seam-strong: #56426B;
+  /* Core Palette (exact handoff tokens) */
+  --color-night: #1D1426;
+  --color-anvil: #2B1F38;
+  --color-anvil-hover: #372847;
+  --color-seam: #413252;
+  --color-seam-strong: #5B4870;
   --color-bone: #F7EBDD;
   --color-cream: #F7EBDD;
-  --color-muted: #CFC1CC;
-  --color-subtle: #9B8CA3;
-  --color-gold: #F1C367;
-  --color-gold-hover: #F6CF7E;
-  --color-ember: #F1C367;
-  --color-ember-hover: #F6CF7E;
-  --color-forge-plum: #8E2F4E;
-  --color-forge-orange: #E8692F;
-  --color-forge-gold: #F1C367;
+  --color-muted: #CDBECB;
+  --color-subtle: #A291AA;
+  --color-gold: #F4C667;
+  --color-gold-hover: #F8D280;
+  --color-ember: #F4C667;
+  --color-ember-hover: #F8D280;
+  --color-forge-plum: #7A2A55;
+  --color-forge-orange: #E2551B;
+  --color-forge-gold: #F4C667;
   --color-error: #E85D66;
 
-  /* 4 Pillar Facet Colors (aligned to the 4 Redesign Gradient Worlds) */
-  --color-sell: #F1C367;
+  /* 4 Pillar Facet Colors */
+  --color-sell: #F4C667;
   --color-buy: #8EA0FF;
   --color-trade: #7AD3B8;
   --color-seek: #E5806E;
 
-  /* Consistent Semantic Surface & Ink Aliases */
-  --color-canvas: #1D1425;
-  --color-surface-1: #261B31;
-  --color-surface-2: #312340;
-  --color-surface-3: #3B2B4D;
-  --color-surface-4: #47355C;
-  --color-hairline: #3C2E4C;
-  --color-hairline-strong: #56426B;
+  /* Semantic Surface & Ink Aliases */
+  --color-canvas: #1D1426;
+  --color-surface-1: #2B1F38;
+  --color-surface-2: #372847;
+  --color-surface-3: #433256;
+  --color-surface-4: #513D66;
+  --color-hairline: #413252;
+  --color-hairline-strong: #5B4870;
   --color-ink: #F7EBDD;
-  --color-ink-muted: #CFC1CC;
-  --color-ink-subtle: #9B8CA3;
+  --color-ink-muted: #CDBECB;
+  --color-ink-subtle: #A291AA;
   --color-discord: #5865F2;
 
   /* Radius Scale */
-  --radius-card: 28px;
-  --radius-panel: 20px;
-  --radius-pill: 9999px;
+  --radius-section: clamp(32px, 4vw, 56px);
+  --radius-card: 32px;
+  --radius-stage: 24px;
+  --radius-panel: 24px;
+  --radius-pill: 999px;
 
-  /* Typography Families */
-  --font-display: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+  /* Typography Families (Gabarito everywhere) */
+  --font-display: var(--font-gabarito), "Gabarito", system-ui, sans-serif;
+  --font-sans: var(--font-gabarito), "Gabarito", system-ui, sans-serif;
+  --font-mono: var(--font-gabarito), "Gabarito", system-ui, sans-serif;
 }
 
 @layer base {
@@ -182,9 +183,7 @@
   }
 
   /* ============================================================================
-     5 REDESIGN GRADIENT WORLDS + PERFORMANT STATIC FILM-GRAIN OVERLAY
-     Static 128x128 tileable noise PNG avoids expensive live SVG feTurbulence
-     on iOS Safari scroll while matching the tactile editorial print grain.
+     5 ORIGINAL GRAINY GRADIENT WORLDS (from manaforge-uebergabe.zip)
      ============================================================================ */
   .mf-grain {
     position: relative;
@@ -192,171 +191,337 @@
     overflow: hidden;
   }
 
-  .mf-grain::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background-image: url("/redesign/grain-tile.png");
-    background-repeat: repeat;
-    background-size: 148px 148px;
-    opacity: 0.14;
-    mix-blend-mode: overlay;
-  }
-
   .mf-grain > * {
     position: relative;
     z-index: 2;
   }
 
-  @media (forced-colors: active) {
-    .mf-grain::after {
-      display: none;
-    }
+  .mf-section-radius {
+    border-radius: clamp(32px, 4vw, 56px);
   }
 
-  /* Hero: Deep Indigo -> Plum -> Warm Forge Ember */
+  /* Hero: licht-hero.webp */
   .mf-card-hero {
     background-color: #462A65;
-    background-image:
-      radial-gradient(95% 95% at 8% 10%, #44338A 0%, transparent 62%),
-      radial-gradient(85% 95% at 96% 96%, #DF8640 0%, #B85134 38%, transparent 72%),
-      radial-gradient(80% 80% at 82% 16%, #742D54 0%, transparent 62%),
-      linear-gradient(135deg, #3C2C78 0%, #5F294D 52%, #C97139 100%);
+    background-image: url("/redesign/grafiken/licht-hero.webp");
+    background-size: cover;
+    background-position: center;
   }
 
-  /* Verkaufen: Butter Cream -> Warm Honey -> Tangerine Amber */
+  /* Verkaufen: licht-verkaufen.webp */
   .mf-card-sell {
     background-color: #F3C46A;
-    background-image:
-      radial-gradient(90% 90% at 6% 8%, #FAF0C8 0%, transparent 60%),
-      radial-gradient(85% 90% at 96% 96%, #F28B3F 0%, transparent 64%),
-      radial-gradient(75% 75% at 70% 18%, #F6CA6C 0%, transparent 58%),
-      linear-gradient(135deg, #F8E5B5 0%, #F3C468 55%, #F29545 100%);
+    background-image: url("/redesign/grafiken/licht-verkaufen.webp");
+    background-size: cover;
+    background-position: center;
   }
 
-  /* Kaufen: Deep Royal Indigo -> Soft Periwinkle Highlight -> Cobalt Blue */
+  /* Kaufen: licht-kaufen.webp */
   .mf-card-buy {
     background-color: #443B9F;
-    background-image:
-      radial-gradient(80% 75% at 92% 6%, #BCB1D5 0%, #7C73C8 35%, transparent 68%),
-      radial-gradient(90% 90% at 8% 14%, #312570 0%, transparent 64%),
-      radial-gradient(85% 85% at 92% 96%, #4568C6 0%, transparent 64%),
-      linear-gradient(135deg, #332673 0%, #4B40A6 54%, #4562BE 100%);
+    background-image: url("/redesign/grafiken/licht-kaufen.webp");
+    background-size: cover;
+    background-position: center;
   }
 
-  /* Tauschen: Seafoam Mint -> Soft Pistachio Cream -> Teal & Spring Green */
+  /* Tauschen: licht-tauschen.webp */
   .mf-card-trade {
     background-color: #7AC9B2;
-    background-image:
-      radial-gradient(85% 85% at 92% 8%, #EFF2D3 0%, transparent 62%),
-      radial-gradient(85% 85% at 8% 92%, #48AEAF 0%, transparent 62%),
-      radial-gradient(80% 80% at 90% 94%, #9BD997 0%, transparent 62%),
-      linear-gradient(135deg, #74C4B0 0%, #B7E0BF 52%, #86CF9D 100%);
+    background-image: url("/redesign/grafiken/licht-tauschen.webp");
+    background-size: cover;
+    background-position: center;
   }
 
-  /* Gesucht: Deep Midnight Plum -> Indigo Twilight -> Terracotta Coral */
+  /* Gesucht: licht-gesucht.webp */
   .mf-card-seek {
     background-color: #4A2346;
-    background-image:
-      radial-gradient(82% 88% at 96% 8%, #CF6C55 0%, #8E3A4A 42%, transparent 72%),
-      radial-gradient(85% 85% at 8% 92%, #39296B 0%, transparent 62%),
-      radial-gradient(75% 75% at 10% 10%, #2B1836 0%, transparent 58%),
-      linear-gradient(135deg, #2D1938 0%, #5B2848 56%, #AD534B 100%);
+    background-image: url("/redesign/grafiken/licht-gesucht.webp");
+    background-size: cover;
+    background-position: center;
   }
 
   /* ============================================================================
-     SIGNATURE FORGE CTA BUTTON (.mf-btn-forge)
-     Dark obsidian pill + luminous gradient border (padding-box/border-box)
-     + separate ::after glow layer (opacity-only transition, zero shadow repaint)
+     GLUT-BUTTON (.cta / .mf-btn-forge) — EXAKT NACH BEISPIELE.HTML & ÜBERGABE
+     Umlaufender conic-gradient Rand (3s), Atem-Glow (2.8s), 216° Logo-Drehung
      ============================================================================ */
   .mf-btn-forge {
-    --forge-halo: rgb(232 105 47 / 0.42);
-    --forge-contact: rgb(10 6 14 / 0.45);
     position: relative;
     isolation: isolate;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.625rem;
-    min-height: 46px;
-    padding: 0.72rem 1.45rem 0.72rem 1.05rem;
-    border-radius: 9999px;
-    border: 1.5px solid transparent;
-    color: var(--color-bone);
+    gap: 12px;
+    min-height: 60px;
+    box-sizing: border-box;
+    padding: 0 30px 0 13px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: #F7EBDD;
+    font-family: inherit;
+    font-size: 18px;
     font-weight: 700;
-    font-size: 14.5px;
     letter-spacing: -0.01em;
     line-height: 1.1;
+    text-decoration: none;
+    white-space: nowrap;
     cursor: pointer;
-    background:
-      linear-gradient(var(--color-night), var(--color-night)) padding-box,
-      linear-gradient(
-        102deg,
-        var(--color-forge-plum) 0%,
-        var(--color-forge-orange) 52%,
-        var(--color-forge-gold) 100%
-      ) border-box;
-    box-shadow: 0 2px 6px var(--forge-contact);
-    transition: transform 0.15s ease, filter 0.15s ease;
+    box-shadow: 0 0 20px 2px rgba(242, 122, 51, 0.35);
+    animation: atem 2.8s ease-in-out infinite;
+    transition: transform 0.25s ease;
+  }
+
+  .mf-btn-forge::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--a),
+      #F4C667,
+      #E2551B 25%,
+      #7A2A55 50%,
+      #E2551B 75%,
+      #F4C667
+    );
+    animation: glut 3s linear infinite;
   }
 
   .mf-btn-forge::after {
     content: "";
     position: absolute;
-    inset: -2px;
+    inset: 3px;
     z-index: -1;
     border-radius: inherit;
-    box-shadow: 0 0 20px 2px var(--forge-halo), 0 0 5px var(--forge-halo);
-    opacity: 0.74;
-    transition: opacity 0.2s ease;
-    pointer-events: none;
+    background: #1D1426;
+  }
+
+  .mf-btn-forge .mf-cta-logo {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .mf-btn-forge.mf-btn-forge-compact {
+    min-height: 48px;
+    padding: 0 22px 0 10px;
+    font-size: 15px;
+    gap: 9px;
+  }
+
+  .mf-btn-forge.mf-btn-forge-compact .mf-cta-logo {
+    width: 26px;
+    height: 26px;
   }
 
   @media (hover: hover) {
-    .mf-btn-forge:hover::after {
-      opacity: 1;
-    }
     .mf-btn-forge:hover {
-      filter: brightness(1.07);
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+    .mf-btn-forge:hover .mf-cta-logo {
+      transform: rotate(216deg);
     }
   }
 
   .mf-btn-forge:active {
-    transform: translateY(1px) scale(0.985);
+    transform: translateY(0) scale(0.985);
   }
 
   .mf-btn-forge:focus-visible {
-    outline: 2px solid var(--color-gold);
-    outline-offset: 4px;
+    outline: 3px solid #F4C667;
+    outline-offset: 5px;
   }
 
   .mf-btn-forge:disabled {
     opacity: 0.45;
     cursor: not-allowed;
-  }
-
-  /* High-contrast shadow & focus ring on bright Gold/Mint sections */
-  :where(.mf-card-sell, .mf-card-trade) .mf-btn-forge {
-    --forge-halo: rgb(242 139 63 / 0.56);
-    --forge-contact: rgb(29 20 37 / 0.34);
-    box-shadow: 0 8px 20px -6px rgb(29 20 37 / 0.52), 0 1px 3px var(--forge-contact);
+    animation: none;
   }
 
   :where(.mf-card-sell, .mf-card-trade) :focus-visible {
-    outline-color: var(--color-night);
+    outline-color: #1D1426;
   }
 
   @media (forced-colors: active) {
     .mf-btn-forge {
-      border-color: ButtonText;
+      border: 2px solid ButtonText;
       background: ButtonFace;
       color: ButtonText;
+      animation: none;
+      box-shadow: none;
     }
+    .mf-btn-forge::before,
     .mf-btn-forge::after {
       display: none;
     }
+  }
+
+  /* ============================================================================
+     MARKTPLATZ-KACHELN (.mk) — EXAKT NACH BEISPIELE.HTML & ÜBERGABE
+     Desktop >=900px: flex-grow: 1.8, Nachbarn entsättigt, Karte hebt sich -14px
+     Mobile <=640px: 2x2 Raster, Kurztext (.ds) ausgeblendet
+     ============================================================================ */
+  .mk {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(10px, 1.2vw, 16px);
+  }
+
+  .mk > a {
+    position: relative;
+    overflow: hidden;
+    flex: 1 1 150px;
+    min-height: clamp(190px, 21vw, 290px);
+    border-radius: clamp(28px, 3vw, 44px);
+    text-decoration: none;
+    transition: flex-grow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.4s ease;
+  }
+
+  .mk > a:focus-visible {
+    outline: 3px solid #F4C667;
+    outline-offset: 3px;
+  }
+
+  .mk .kt {
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .mk > a:hover .kt,
+  .mk > a:focus-visible .kt {
+    transform: translateY(-14px) scale(1.07);
+  }
+
+  .mk .go {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .mk > a:hover .go,
+  .mk > a:focus-visible .go {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 6px rgba(244, 198, 103, 0.4), 0 0 28px 4px rgba(242, 122, 51, 0.7);
+  }
+
+  @media (min-width: 900px) {
+    .mk > a:hover,
+    .mk > a:focus-visible {
+      flex-grow: 1.8;
+    }
+    .mk:hover > a:not(:hover) {
+      filter: saturate(0.7) brightness(0.88);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .mk > a {
+      flex: 1 1 calc(50% - 8px);
+      min-height: 170px;
+    }
+    .mk .ds {
+      display: none;
+    }
+  }
+
+  .mf-lift {
+    transition: transform 0.3s ease, border-color 0.2s ease;
+  }
+
+  @media (hover: hover) {
+    .mf-lift:hover {
+      transform: translateY(-4px);
+    }
+  }
+
+  /* ============================================================================
+     6-EBENEN LOGO-MÜHLRAD (.muehle) — EXAKT NACH BEISPIELE.HTML & ÜBERGABE
+     ============================================================================ */
+  .muehle img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .rad {
+    animation: muehle 80s linear infinite;
+  }
+
+  .glimm {
+    animation: glimm 5s ease-in-out infinite;
+  }
+
+  .rauch {
+    animation: rauch 11s ease-out infinite;
+  }
+
+  .r2 {
+    animation-delay: -5.5s;
+  }
+
+  .funken {
+    animation: funken 7s linear infinite;
+  }
+
+  .f2 {
+    animation-delay: -3.5s;
+  }
+
+  /* ============================================================================
+     3-EBENEN ANIMIERTE PROFILRAHMEN (.profil) — EXAKT NACH BEISPIELE.HTML
+     ============================================================================ */
+  .profil {
+    position: relative;
+    display: block;
+    flex-shrink: 0;
+    user-select: none;
+  }
+
+  .profil > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .profil > .pb {
+    position: absolute;
+    left: 16%;
+    top: 16%;
+    width: 68%;
+    height: 68%;
+    border-radius: 50%;
+    object-fit: cover;
+    overflow: hidden;
+  }
+
+  .fa {
+    animation: muehle 24s linear infinite;
+  }
+
+  .fs {
+    animation: muehle 9s linear infinite;
+  }
+
+  .fb {
+    animation: muehle 16s linear infinite reverse;
+  }
+
+  .fp {
+    animation: glimm 3s ease-in-out infinite;
+  }
+
+  .fk {
+    animation: flack 1.7s steps(1) infinite;
+  }
+
+  .fk2 {
+    animation: flack 2.3s steps(1) -1s infinite;
   }
 
   /* ============================================================================
@@ -372,7 +537,7 @@
     block-size: 1.15rem;
     flex-shrink: 0;
     margin: 0;
-    border-radius: 5px;
+    border-radius: 6px;
     border: 1.5px solid var(--color-seam-strong);
     background-color: var(--color-night);
     cursor: pointer;
@@ -407,92 +572,6 @@
   @media (forced-colors: active) {
     .mf-checkbox:checked::before {
       background-color: CanvasText;
-    }
-  }
-
-  /* ============================================================================
-     6 COLLECTIBLE PROFILE AVATAR RING FRAMES (Page 35)
-     GPU-friendly transform-only rotation + radial-masked conic-gradient ring.
-     ============================================================================ */
-  .mf-ring {
-    --s: 44px;
-    --rw: 3px;
-    --r1: #E8F6FF;
-    --r2: #9FD8FF;
-    --r3: #4FA8E8;
-    --r4: #C9ECFF;
-    --glow: rgb(140 205 255 / 0.45);
-    --spin: 16s;
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: var(--s);
-    height: var(--s);
-    border-radius: 9999px;
-    padding: calc(var(--rw) + 2px);
-    isolation: isolate;
-    contain: layout style;
-  }
-
-  .mf-ring::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 9999px;
-    background: conic-gradient(
-      from 0deg,
-      var(--r1) 0%,
-      var(--r2) 25%,
-      var(--r3) 50%,
-      var(--r4) 75%,
-      var(--r1) 100%
-    );
-    -webkit-mask: radial-gradient(
-      farthest-side,
-      transparent calc(100% - var(--rw)),
-      #000 calc(100% - var(--rw) + 0.75px)
-    );
-    mask: radial-gradient(
-      farthest-side,
-      transparent calc(100% - var(--rw)),
-      #000 calc(100% - var(--rw) + 0.75px)
-    );
-    animation: mf-ring-spin var(--spin) linear infinite;
-    pointer-events: none;
-  }
-
-  .mf-ring::after {
-    content: "";
-    position: absolute;
-    inset: 1px;
-    border-radius: 9999px;
-    z-index: -1;
-    box-shadow: 0 0 calc(var(--s) * 0.14) calc(var(--s) * 0.025) var(--glow);
-    opacity: 0.88;
-    pointer-events: none;
-  }
-
-  .mf-ring[data-frame="ember"]::after {
-    animation: mf-ring-flicker 3.2s ease-in-out infinite;
-  }
-
-  /* Keep tiny list avatars static for 60fps scroll performance */
-  .mf-ring[data-size="sm"]::before,
-  .mf-ring[data-size="md"]::before,
-  .mf-ring[data-size="sm"]::after,
-  .mf-ring[data-size="md"]::after {
-    animation: none;
-  }
-
-  @media (forced-colors: active) {
-    .mf-ring::before,
-    .mf-ring::after,
-    .mf-ring svg {
-      display: none;
-    }
-    .mf-ring {
-      outline: 2px solid CanvasText;
     }
   }
 
@@ -983,28 +1062,83 @@
   z-index: 25;
 }
 
-@keyframes mf-ring-spin {
+@property --a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes glut {
   to {
-    transform: rotate(1turn);
+    --a: 360deg;
   }
 }
 
-@keyframes mf-ring-flicker {
+@keyframes atem {
+  50% {
+    box-shadow: 0 0 38px 8px rgba(242, 122, 51, 0.5);
+  }
+}
+
+@keyframes muehle {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes glimm {
   0%,
   100% {
-    opacity: 0.82;
-  }
-  50% {
     opacity: 1;
   }
+  50% {
+    opacity: 0.4;
+  }
 }
 
-@keyframes mf-ring-twinkle {
+@keyframes rauch {
+  0% {
+    transform: translateY(10%) scale(0.9);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-18%) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes funken {
+  0% {
+    transform: translateY(6%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-26%);
+    opacity: 0;
+  }
+}
+
+@keyframes flack {
   0%,
   100% {
-    opacity: 0.45;
+    opacity: 1;
   }
-  50% {
+  12% {
+    opacity: 0.15;
+  }
+  20% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.3;
+  }
+  62% {
     opacity: 1;
   }
 }
@@ -1015,18 +1149,31 @@
     scroll-behavior: auto;
   }
   .mf-btn-forge,
-  .mf-btn-forge::after,
+  .mf-btn-forge::before,
+  .rad,
+  .glimm,
+  .rauch,
+  .funken,
+  .fa,
+  .fs,
+  .fb,
+  .fp,
+  .fk,
+  .fk2 {
+    animation: none !important;
+  }
+  .mf-btn-forge,
+  .mf-btn-forge .mf-cta-logo,
+  .mk > a,
+  .mk .kt,
+  .mk .go,
+  .mf-lift,
   .mf-checkbox,
   .mf-checkbox::before {
     transition: none;
   }
   .mf-btn-forge:active {
     transform: none;
-  }
-  .mf-ring::before,
-  .mf-ring::after,
-  .mf-ring svg * {
-    animation: none !important;
   }
   .toast-enter,
   .overlay-fade,

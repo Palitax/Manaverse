@@ -21,7 +21,7 @@ export function Footer() {
             aria-label="Manaforge Startseite"
             className="inline-flex items-center self-start rounded-full"
           >
-            <ManaforgeLockup markSize={24} textClassName="text-[18px] sm:text-[19px]" />
+            <ManaforgeLockup markSize={34} textClassName="text-[19px] sm:text-[21px]" />
           </Link>
 
           {/* 4 Pillar Links */}

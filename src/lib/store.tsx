@@ -151,6 +151,7 @@ interface StoreContextType {
   assignUserRole: (userId: string, newRole: UserRole) => Promise<{ success: boolean; error?: string }>;
   loginWithDiscord: () => Promise<{ error?: string }>;
   loginWithGoogle: () => Promise<{ error?: string }>;
+  loginWithApple: () => Promise<{ error?: string }>;
   loginWithEmail: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
   registerWithEmail: (email: string, password: string, username: string) => Promise<{ success: boolean; error?: string; requiresEmailConfirmation?: boolean }>;
   resetPassword: (email: string) => Promise<{ success: boolean; error?: string }>;
@@ -646,6 +647,28 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     if (error) {
       console.error("Google login error:", error);
       toast.error("Google-Anmeldung fehlgeschlagen", error.message);
+      return { error: error.message };
+    }
+    return {};
+  };
+
+  const loginWithApple = async (): Promise<{ error?: string }> => {
+    if (!isSupabaseConfigured || !supabase) {
+      const err = "Supabase ist nicht konfiguriert.";
+      toast.error(err);
+      return { error: err };
+    }
+
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "apple",
+      options: {
+        redirectTo: `${window.location.origin}/auth/callback`,
+      },
+    });
+
+    if (error) {
+      console.error("Apple login error:", error);
+      toast.error("Apple-Anmeldung fehlgeschlagen", error.message);
       return { error: error.message };
     }
     return {};
@@ -1895,6 +1918,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         assignUserRole,
         loginWithDiscord,
         loginWithGoogle,
+        loginWithApple,
         loginWithEmail,
         registerWithEmail,
         resetPassword,
