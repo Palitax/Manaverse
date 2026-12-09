@@ -1,41 +1,33 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { useStore } from "@/lib/store";
-import {
-  X,
-  Mail,
-  Lock,
-  User,
-  ArrowRight,
-  Loader2,
-  AlertCircle,
-  CheckCircle2,
-} from "lucide-react";
+import { X, Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   BTN_PRIMARY,
-  BTN_SECONDARY,
   BTN_CLOSE,
-  INPUT_BASE,
   MODAL_OVERLAY,
   MODAL_PANEL,
 } from "@/lib/design-system";
 import { Portal } from "@/components/ui/portal";
-import { CrystalMark, DiscordIcon } from "@/components/brand/manaforge-brand";
+import { ForgeCta } from "@/components/brand/manaforge-brand";
 
 export function AuthModal() {
+  const router = useRouter();
   const {
     authModalOpen,
     authModalMode,
     closeAuthModal,
     loginWithDiscord,
+    loginWithGoogle,
     loginWithEmail,
     registerWithEmail,
     resetPassword,
   } = useStore();
 
-  const [tab, setTab] = useState<"login" | "register">("register");
+  const [tab, setTab] = useState<"login" | "register">("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [username, setUsername] = useState("");
@@ -71,6 +63,16 @@ export function AuthModal() {
     }
   };
 
+  const handleGoogleClick = async () => {
+    setLoading(true);
+    setErrorMsg(null);
+    const result = await loginWithGoogle();
+    if (result?.error) {
+      setErrorMsg(result.error);
+      setLoading(false);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
@@ -80,7 +82,7 @@ export function AuthModal() {
     try {
       if (tab === "register") {
         if (!username.trim()) {
-          setErrorMsg("Bitte gib deinen gewünschten Trainer-Namen ein.");
+          setErrorMsg("Bitte gib deinen gewünschten Anzeigenamen ein.");
           setLoading(false);
           return;
         }
@@ -96,11 +98,11 @@ export function AuthModal() {
         } else if (res.requiresEmailConfirmation) {
           setTab("login");
           setSuccessMsg(
-            "Bestätigungs-E-Mail gesendet. Klicke auf den Link in deinem Postfach und melde dich danach hier an — oder nutze oben die sofortige Discord-Anmeldung."
+            "Bestätigungs-E-Mail gesendet. Bestätige den Link in deinem Postfach oder nutze oben die Discord-Anmeldung."
           );
         } else {
-          setSuccessMsg("Konto erstellt. Du bist jetzt angemeldet.");
-          setTimeout(() => closeAuthModal(), 1000);
+          closeAuthModal();
+          router.push("/profile/setup");
         }
       } else {
         const res = await loginWithEmail(email, password);
@@ -108,11 +110,15 @@ export function AuthModal() {
           setErrorMsg(res.error || "Anmeldung fehlgeschlagen.");
         } else {
           setSuccessMsg("Erfolgreich angemeldet.");
-          setTimeout(() => closeAuthModal(), 900);
+          setTimeout(() => closeAuthModal(), 600);
         }
       }
-    } catch (err: any) {
-      setErrorMsg(err?.message || "Ein unerwarteter Fehler ist aufgetreten.");
+    } catch (err: unknown) {
+      setErrorMsg(
+        err instanceof Error
+          ? err.message
+          : "Ein unerwarteter Fehler ist aufgetreten."
+      );
     } finally {
       setLoading(false);
     }
@@ -131,7 +137,9 @@ export function AuthModal() {
       setErrorMsg(res.error || "Reset-Link konnte nicht gesendet werden.");
     } else {
       setResetSent(true);
-      setSuccessMsg("Link zum Zurücksetzen wurde an deine E-Mail-Adresse gesendet.");
+      setSuccessMsg(
+        "Link zum Zurücksetzen wurde an deine E-Mail-Adresse gesendet."
+      );
     }
   };
 
@@ -146,7 +154,10 @@ export function AuthModal() {
       >
         <div
           onClick={(e) => e.stopPropagation()}
-          className={cn(MODAL_PANEL, "max-w-md p-6 sm:p-7 panel-rise")}
+          className={cn(
+            MODAL_PANEL,
+            "max-w-[460px] bg-night p-6 sm:p-8 panel-rise space-y-5"
+          )}
         >
           <button
             type="button"
@@ -157,94 +168,101 @@ export function AuthModal() {
             <X className="w-4 h-4" />
           </button>
 
-          {/* Header */}
-          <div className="space-y-2 mb-6 pr-12">
-            <div className="flex items-center gap-2.5">
-              <CrystalMark size={32} variant="facets" />
-              <span className="mf-label text-muted">MANAFORGE // KONTO</span>
+          {/* Pill Tab Switcher */}
+          <div className="pr-12">
+            <div
+              role="tablist"
+              aria-label="Anmelden oder Registrieren"
+              className="rounded-full bg-anvil border border-seam/70 p-1 grid grid-cols-2 gap-1"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={tab === "login"}
+                onClick={() => {
+                  setTab("login");
+                  setErrorMsg(null);
+                }}
+                className={cn(
+                  "min-h-[40px] rounded-full text-sm font-extrabold transition-colors cursor-pointer",
+                  tab === "login"
+                    ? "bg-bone text-night"
+                    : "text-bone/80 hover:text-bone"
+                )}
+              >
+                Anmelden
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={tab === "register"}
+                onClick={() => {
+                  setTab("register");
+                  setErrorMsg(null);
+                }}
+                className={cn(
+                  "min-h-[40px] rounded-full text-sm font-extrabold transition-colors cursor-pointer",
+                  tab === "register"
+                    ? "bg-bone text-night"
+                    : "text-bone/80 hover:text-bone"
+                )}
+              >
+                Registrieren
+              </button>
             </div>
-            <h2 className="mf-h2 text-2xl text-bone">
-              {tab === "register" ? "Konto erstellen" : "Willkommen zurück"}
+          </div>
+
+          <div className="space-y-1.5">
+            <h2 className="mf-h2 text-2xl sm:text-[28px] text-bone">
+              {tab === "login" ? "Willkommen zurück" : "Konto erstellen"}
             </h2>
-            <p className="text-xs text-muted">
-              {tab === "register"
-                ? "Karten einstellen, 1:1 tauschen und direkt mit Discord synchronisieren."
-                : "Melde dich an, um deine Vitrine, Deals und Angebote zu verwalten."}
+            <p className="text-sm text-bone/78 leading-relaxed">
+              {tab === "login"
+                ? "Melde dich an, um zu verkaufen, zu tauschen und Gesuche zu posten."
+                : "Karten einstellen, 1:1 tauschen und direkt mit Discord synchronisieren."}
             </p>
           </div>
 
-          {/* Sharp Segmented Tab Switcher */}
-          <div className="grid grid-cols-2 border border-seam divide-x divide-seam bg-night mb-5">
-            <button
-              type="button"
-              onClick={() => {
-                setTab("register");
-                setErrorMsg(null);
-              }}
-              className={cn(
-                "relative py-2.5 font-mono text-xs uppercase tracking-[0.06em] transition-colors min-h-[44px] cursor-pointer",
-                tab === "register" ? "bg-anvil-hover text-bone font-bold" : "text-muted hover:text-bone"
-              )}
-            >
-              Registrieren
-              {tab === "register" && (
-                <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[2px] bg-bone" />
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setTab("login");
-                setErrorMsg(null);
-              }}
-              className={cn(
-                "relative py-2.5 font-mono text-xs uppercase tracking-[0.06em] transition-colors min-h-[44px] cursor-pointer",
-                tab === "login" ? "bg-anvil-hover text-bone font-bold" : "text-muted hover:text-bone"
-              )}
-            >
-              Anmelden
-              {tab === "login" && (
-                <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[2px] bg-bone" />
-              )}
-            </button>
-          </div>
-
-          {/* 1-Click Discord OAuth */}
-          <div className="space-y-2 mb-5">
-            <button
-              type="button"
+          {/* OAuth */}
+          <div className="space-y-2.5">
+            <ForgeCta
               onClick={handleDiscordClick}
               disabled={loading}
-              className={cn(
-                BTN_SECONDARY,
-                "w-full bg-night flex items-center justify-center gap-2.5 py-3 px-4 text-xs sm:text-sm min-h-[46px]"
-              )}
+              className="w-full min-h-[46px]"
             >
-              <DiscordIcon className="w-5 h-5 text-bone shrink-0" />
-              <span>{tab === "register" ? "Mit Discord registrieren" : "Mit Discord anmelden"}</span>
+              {tab === "register"
+                ? "Mit Discord registrieren"
+                : "Mit Discord anmelden"}
+            </ForgeCta>
+
+            <button
+              type="button"
+              onClick={handleGoogleClick}
+              disabled={loading}
+              className="w-full min-h-[44px] px-5 rounded-full bg-transparent hover:bg-anvil border border-seam-strong text-bone text-sm font-bold transition-colors cursor-pointer disabled:opacity-45"
+            >
+              Mit Google anmelden
             </button>
-            <p className="font-mono text-[10px] text-center text-subtle uppercase tracking-[0.06em]">
-              Übernimmt Avatar und Discord-Tag direkt
-            </p>
           </div>
 
-          {/* Hairline Divider */}
-          <div className="relative flex items-center justify-center my-5">
+          {/* Divider */}
+          <div className="relative flex items-center justify-center">
             <div className="border-t border-seam w-full" />
-            <span className="bg-anvil px-3 font-mono text-[10px] uppercase tracking-[0.08em] text-subtle absolute">
-              oder per E-Mail
+            <span className="bg-night px-3 text-xs text-subtle whitespace-nowrap">
+              oder mit E-Mail
             </span>
+            <div className="border-t border-seam w-full" />
           </div>
 
           {errorMsg && (
-            <div className="mb-4 p-3 bg-night border border-error/60 text-error text-xs flex items-start gap-2 toast-enter">
+            <div className="p-3 rounded-2xl bg-anvil border border-error/60 text-error text-xs flex items-start gap-2 toast-enter">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{errorMsg}</span>
             </div>
           )}
 
           {successMsg && (
-            <div className="mb-4 p-3 bg-night border border-seek/60 text-seek text-xs flex items-start gap-2 toast-enter">
+            <div className="p-3 rounded-2xl bg-anvil border border-trade/60 text-trade text-xs flex items-start gap-2 toast-enter">
               <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{successMsg}</span>
             </div>
@@ -252,76 +270,79 @@ export function AuthModal() {
 
           <form onSubmit={handleSubmit} className="space-y-3.5">
             {tab === "register" && (
-              <div>
-                <label htmlFor="auth-username" className="mf-label text-muted block mb-1.5">
-                  Trainer-Name
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="auth-username"
+                  className="block text-xs font-bold text-bone/90"
+                >
+                  Anzeigename
                 </label>
-                <div className="relative">
-                  <User className="w-4 h-4 text-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    id="auth-username"
-                    type="text"
-                    required
-                    autoComplete="username"
-                    placeholder="Ash_Ketchum"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value.replace(/\s+/g, "_"))}
-                    className={cn(INPUT_BASE, "pl-9 pr-3 py-2.5 text-xs min-h-[44px]")}
-                  />
-                </div>
-                <p className="text-[11px] text-subtle mt-1">
-                  Keine Leerzeichen — längere Namen mit Unterstrich trennen.
-                </p>
+                <input
+                  id="auth-username"
+                  type="text"
+                  required
+                  autoComplete="username"
+                  placeholder="Mia_TCG"
+                  value={username}
+                  onChange={(e) =>
+                    setUsername(e.target.value.replace(/\s+/g, "_"))
+                  }
+                  className="w-full min-h-[44px] px-4 rounded-[14px] bg-anvil border border-seam focus:border-bone text-sm text-bone placeholder:text-subtle outline-none transition-colors"
+                />
               </div>
             )}
 
-            <div>
-              <label htmlFor="auth-email" className="mf-label text-muted block mb-1.5">
-                E-Mail-Adresse
+            <div className="space-y-1.5">
+              <label
+                htmlFor="auth-email"
+                className="block text-xs font-bold text-bone/90"
+              >
+                E-Mail
               </label>
-              <div className="relative">
-                <Mail className="w-4 h-4 text-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  id="auth-email"
-                  type="email"
-                  required
-                  autoComplete="email"
-                  placeholder="trainer@beispiel.de"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className={cn(INPUT_BASE, "pl-9 pr-3 py-2.5 text-xs min-h-[44px]")}
-                />
-              </div>
+              <input
+                id="auth-email"
+                type="email"
+                required
+                autoComplete="email"
+                placeholder="name@beispiel.de"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full min-h-[44px] px-4 rounded-[14px] bg-anvil border border-seam focus:border-bone text-sm text-bone placeholder:text-subtle outline-none transition-colors"
+              />
             </div>
 
-            <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label htmlFor="auth-password" className="mf-label text-muted">
-                  Passwort
-                </label>
-                {tab === "login" && !resetSent && (
+            <div className="space-y-1.5">
+              <label
+                htmlFor="auth-password"
+                className="block text-xs font-bold text-bone/90"
+              >
+                Passwort
+              </label>
+              <input
+                id="auth-password"
+                type="password"
+                required
+                autoComplete={
+                  tab === "register" ? "new-password" : "current-password"
+                }
+                placeholder={
+                  tab === "register" ? "Mindestens 6 Zeichen" : "Dein Passwort"
+                }
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full min-h-[44px] px-4 rounded-[14px] bg-anvil border border-seam focus:border-bone text-sm text-bone placeholder:text-subtle outline-none transition-colors"
+              />
+              {tab === "login" && !resetSent && (
+                <div className="flex justify-end pt-0.5">
                   <button
                     type="button"
                     onClick={handleForgotPassword}
-                    className="font-mono text-[10px] uppercase tracking-[0.06em] text-muted hover:text-bone underline underline-offset-4 cursor-pointer"
+                    className="text-xs font-semibold text-bone/80 hover:text-bone underline underline-offset-4 cursor-pointer min-h-[32px]"
                   >
                     Passwort vergessen?
                   </button>
-                )}
-              </div>
-              <div className="relative">
-                <Lock className="w-4 h-4 text-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  id="auth-password"
-                  type="password"
-                  required
-                  autoComplete={tab === "register" ? "new-password" : "current-password"}
-                  placeholder={tab === "register" ? "Mindestens 6 Zeichen" : "••••••••"}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className={cn(INPUT_BASE, "pl-9 pr-3 py-2.5 text-xs min-h-[44px]")}
-                />
-              </div>
+                </div>
+              )}
             </div>
 
             <button
@@ -329,51 +350,18 @@ export function AuthModal() {
               disabled={loading}
               className={cn(
                 BTN_PRIMARY,
-                "w-full py-3 px-4 text-xs sm:text-sm uppercase tracking-[0.06em] min-h-[46px] flex items-center justify-center gap-2 mt-2"
+                "w-full min-h-[46px] text-sm font-extrabold inline-flex items-center justify-center gap-2 mt-1"
               )}
             >
               {loading ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
-                <>
-                  <span>{tab === "register" ? "Konto erstellen" : "Anmelden"}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </>
+                <span>
+                  {tab === "register" ? "Konto erstellen" : "Anmelden"}
+                </span>
               )}
             </button>
           </form>
-
-          <div className="mt-5 pt-4 border-t border-seam text-center text-xs text-muted">
-            {tab === "register" ? (
-              <p>
-                Bereits registriert?{" "}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setTab("login");
-                    setErrorMsg(null);
-                  }}
-                  className="text-bone hover:underline font-bold cursor-pointer"
-                >
-                  Hier anmelden
-                </button>
-              </p>
-            ) : (
-              <p>
-                Noch kein Konto?{" "}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setTab("register");
-                    setErrorMsg(null);
-                  }}
-                  className="text-bone hover:underline font-bold cursor-pointer"
-                >
-                  Jetzt registrieren
-                </button>
-              </p>
-            )}
-          </div>
         </div>
       </div>
     </Portal>

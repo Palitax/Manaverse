@@ -176,6 +176,9 @@ export function listingTypeLabel(type: string): string {
    REDESIGN v2.0 COMPONENT PRIMITIVES (Soft Pills · Rounded Cards · High Contrast)
    ============================================================================== */
 
+/** Primärer Forge-CTA — Dunkle Obsidian-Pill mit glühendem Verlauf-Rahmen & Swirl */
+export const BTN_FORGE = "mf-btn-forge";
+
 /** Primärer Call-to-Action — Warmes Creme (#F7EBDD) mit Night (#1D1425) Text */
 export const BTN_PRIMARY =
   "bg-bone hover:bg-white text-night font-bold rounded-full border border-bone/90 transition-all duration-150 cursor-pointer active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed";
@@ -242,12 +245,25 @@ const EURO_FORMATTER = new Intl.NumberFormat("de-DE", {
   maximumFractionDigits: 2,
 });
 
+const EURO_COMPACT_FORMATTER = new Intl.NumberFormat("de-DE", {
+  style: "currency",
+  currency: "EUR",
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2,
+});
+
 export function formatEuro(value: number | undefined | null): string {
   if (value === undefined || value === null || Number.isNaN(value)) return "VB";
   return EURO_FORMATTER.format(value);
 }
 
-/** Formatiert Such-Budgets sauber mit €-Einheit (z. B. "129" -> "129,00 €", "80-120" -> "80-120 €"). */
+/** Kompakte Preis-Darstellung wie im Redesign (z. B. 189 €, 1.450 €, 12,50 €). */
+export function formatEuroCompact(value: number | undefined | null): string {
+  if (value === undefined || value === null || Number.isNaN(value)) return "VB";
+  return EURO_COMPACT_FORMATTER.format(value);
+}
+
+/** Formatiert Such-Budgets sauber mit €-Einheit (z. B. "60" -> "60 €", "80-120" -> "80-120 €"). */
 export function formatBudget(
   priceRange: string | undefined | null,
   price: number | undefined | null
@@ -256,7 +272,7 @@ export function formatBudget(
   if (raw) {
     const normalized = raw.replace(/\s+/g, "").replace(",", ".");
     if (/^\d+(\.\d{1,2})?$/.test(normalized)) {
-      return formatEuro(Number(normalized));
+      return formatEuroCompact(Number(normalized));
     }
     if (/\d/.test(raw) && !/[€$]|eur/i.test(raw)) {
       return `${raw} €`;
@@ -264,7 +280,7 @@ export function formatBudget(
     return raw;
   }
   if (price !== undefined && price !== null && !Number.isNaN(price)) {
-    return formatEuro(price);
+    return formatEuroCompact(price);
   }
   return "VB";
 }

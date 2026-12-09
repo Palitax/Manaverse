@@ -1,5 +1,7 @@
 export type UserRole = 'founder' | 'beta' | 'member' | 'admin';
 
+export type AvatarFrameId = 'frost' | 'emerald' | 'storm' | 'sun' | 'vortex' | 'ember';
+
 export type CardCondition = 'Graded' | 'NM' | 'EX' | 'GD' | 'LP' | 'PL' | 'PO' | 'Egal';
 
 export type CardLanguage = 'DE' | 'EN' | 'JP' | 'KR' | 'CN' | 'OTHER' | 'Egal';
@@ -13,6 +15,7 @@ export interface PublicUserProfile {
   id: string;
   username: string;
   avatarUrl: string;
+  avatarFrame?: AvatarFrameId;
   role: UserRole;
   verified: boolean;
   dealsCount: number;

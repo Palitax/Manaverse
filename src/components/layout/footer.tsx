@@ -5,7 +5,7 @@ import { ManaforgeLockup } from "@/components/brand/manaforge-brand";
 
 const FOOTER_LINKS = [
   { label: "Verkaufen", href: "/sell" },
-  { label: "Kaufen", href: "/buy" },
+  { label: "Kaufen", href: "/buy", badge: "Neu" },
   { label: "Tauschen", href: "/trade" },
   { label: "Gesucht", href: "/looking-for" },
 ];
@@ -33,9 +33,14 @@ export function Footer() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="inline-flex items-center min-h-[44px] md:min-h-0 text-[15px] md:text-[13px] font-semibold text-bone/90 hover:text-bone transition-colors"
+                className="inline-flex items-center gap-1.5 min-h-[44px] md:min-h-0 text-[15px] md:text-[13px] font-semibold text-bone/90 hover:text-bone transition-colors"
               >
-                {item.label}
+                <span>{item.label}</span>
+                {item.badge && (
+                  <span className="px-2 py-0.5 rounded-full bg-gold text-night text-[10px] font-extrabold leading-none">
+                    {item.badge}
+                  </span>
+                )}
               </Link>
             ))}
           </nav>

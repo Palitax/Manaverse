@@ -1,7 +1,4 @@
-import Link from "next/link";
-import { SwirlMark } from "@/components/brand/manaforge-brand";
-import { BTN_PRIMARY } from "@/lib/design-system";
-import { cn } from "@/lib/utils";
+import { SwirlMark, ForgeCta } from "@/components/brand/manaforge-brand";
 
 export function SeekSection() {
   return (
@@ -135,15 +132,12 @@ export function SeekSection() {
           </p>
 
           <div className="pt-1">
-            <Link
+            <ForgeCta
               href="/looking-for"
-              className={cn(
-                BTN_PRIMARY,
-                "inline-flex items-center justify-center px-7 min-h-[50px] text-[15px]"
-              )}
+              className="min-h-[50px] px-7 text-[15px]"
             >
               Wunschkarte posten
-            </Link>
+            </ForgeCta>
           </div>
         </div>
       </div>

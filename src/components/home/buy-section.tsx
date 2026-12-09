@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { BTN_PRIMARY } from "@/lib/design-system";
+import { ForgeCta } from "@/components/brand/manaforge-brand";
 import { cn } from "@/lib/utils";
 
 type HotspotId = "ecken" | "oberflaeche" | "kanten" | "zentrierung";
@@ -80,15 +79,9 @@ export function BuySection() {
           </p>
 
           <div className="pt-1">
-            <Link
-              href="/buy"
-              className={cn(
-                BTN_PRIMARY,
-                "inline-flex items-center justify-center px-7 min-h-[50px] text-[15px]"
-              )}
-            >
+            <ForgeCta href="/buy" className="min-h-[50px] px-7 text-[15px]">
               Marktplatz durchstöbern
-            </Link>
+            </ForgeCta>
           </div>
         </div>
 

@@ -21,6 +21,9 @@
   --color-gold-hover: #F6CF7E;
   --color-ember: #F1C367;
   --color-ember-hover: #F6CF7E;
+  --color-forge-plum: #8E2F4E;
+  --color-forge-orange: #E8692F;
+  --color-forge-gold: #F1C367;
   --color-error: #E85D66;
 
   /* 4 Pillar Facet Colors (aligned to the 4 Redesign Gradient Worlds) */
@@ -261,6 +264,236 @@
       radial-gradient(85% 85% at 8% 92%, #39296B 0%, transparent 62%),
       radial-gradient(75% 75% at 10% 10%, #2B1836 0%, transparent 58%),
       linear-gradient(135deg, #2D1938 0%, #5B2848 56%, #AD534B 100%);
+  }
+
+  /* ============================================================================
+     SIGNATURE FORGE CTA BUTTON (.mf-btn-forge)
+     Dark obsidian pill + luminous gradient border (padding-box/border-box)
+     + separate ::after glow layer (opacity-only transition, zero shadow repaint)
+     ============================================================================ */
+  .mf-btn-forge {
+    --forge-halo: rgb(232 105 47 / 0.42);
+    --forge-contact: rgb(10 6 14 / 0.45);
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 46px;
+    padding: 0.72rem 1.45rem 0.72rem 1.05rem;
+    border-radius: 9999px;
+    border: 1.5px solid transparent;
+    color: var(--color-bone);
+    font-weight: 700;
+    font-size: 14.5px;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    cursor: pointer;
+    background:
+      linear-gradient(var(--color-night), var(--color-night)) padding-box,
+      linear-gradient(
+        102deg,
+        var(--color-forge-plum) 0%,
+        var(--color-forge-orange) 52%,
+        var(--color-forge-gold) 100%
+      ) border-box;
+    box-shadow: 0 2px 6px var(--forge-contact);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+
+  .mf-btn-forge::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: 0 0 20px 2px var(--forge-halo), 0 0 5px var(--forge-halo);
+    opacity: 0.74;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+  }
+
+  @media (hover: hover) {
+    .mf-btn-forge:hover::after {
+      opacity: 1;
+    }
+    .mf-btn-forge:hover {
+      filter: brightness(1.07);
+    }
+  }
+
+  .mf-btn-forge:active {
+    transform: translateY(1px) scale(0.985);
+  }
+
+  .mf-btn-forge:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 4px;
+  }
+
+  .mf-btn-forge:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* High-contrast shadow & focus ring on bright Gold/Mint sections */
+  :where(.mf-card-sell, .mf-card-trade) .mf-btn-forge {
+    --forge-halo: rgb(242 139 63 / 0.56);
+    --forge-contact: rgb(29 20 37 / 0.34);
+    box-shadow: 0 8px 20px -6px rgb(29 20 37 / 0.52), 0 1px 3px var(--forge-contact);
+  }
+
+  :where(.mf-card-sell, .mf-card-trade) :focus-visible {
+    outline-color: var(--color-night);
+  }
+
+  @media (forced-colors: active) {
+    .mf-btn-forge {
+      border-color: ButtonText;
+      background: ButtonFace;
+      color: ButtonText;
+    }
+    .mf-btn-forge::after {
+      display: none;
+    }
+  }
+
+  /* ============================================================================
+     CUSTOM ACCESSIBLE CHECKBOX (.mf-checkbox) — Modern Web Guidance
+     ============================================================================ */
+  .mf-checkbox {
+    --icon-check: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'/></svg>");
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-grid;
+    place-content: center;
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+    flex-shrink: 0;
+    margin: 0;
+    border-radius: 5px;
+    border: 1.5px solid var(--color-seam-strong);
+    background-color: var(--color-night);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .mf-checkbox::before {
+    content: "";
+    inline-size: 0.72rem;
+    block-size: 0.72rem;
+    background-color: var(--color-night);
+    -webkit-mask: var(--icon-check) no-repeat center / contain;
+    mask: var(--icon-check) no-repeat center / contain;
+    transform: scale(0);
+    transition: transform 0.14s ease;
+  }
+
+  .mf-checkbox:checked {
+    background-color: var(--color-gold);
+    border-color: var(--color-gold);
+  }
+
+  .mf-checkbox:checked::before {
+    transform: scale(1);
+  }
+
+  .mf-checkbox:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+
+  @media (forced-colors: active) {
+    .mf-checkbox:checked::before {
+      background-color: CanvasText;
+    }
+  }
+
+  /* ============================================================================
+     6 COLLECTIBLE PROFILE AVATAR RING FRAMES (Page 35)
+     GPU-friendly transform-only rotation + radial-masked conic-gradient ring.
+     ============================================================================ */
+  .mf-ring {
+    --s: 44px;
+    --rw: 3px;
+    --r1: #E8F6FF;
+    --r2: #9FD8FF;
+    --r3: #4FA8E8;
+    --r4: #C9ECFF;
+    --glow: rgb(140 205 255 / 0.45);
+    --spin: 16s;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--s);
+    height: var(--s);
+    border-radius: 9999px;
+    padding: calc(var(--rw) + 2px);
+    isolation: isolate;
+    contain: layout style;
+  }
+
+  .mf-ring::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: conic-gradient(
+      from 0deg,
+      var(--r1) 0%,
+      var(--r2) 25%,
+      var(--r3) 50%,
+      var(--r4) 75%,
+      var(--r1) 100%
+    );
+    -webkit-mask: radial-gradient(
+      farthest-side,
+      transparent calc(100% - var(--rw)),
+      #000 calc(100% - var(--rw) + 0.75px)
+    );
+    mask: radial-gradient(
+      farthest-side,
+      transparent calc(100% - var(--rw)),
+      #000 calc(100% - var(--rw) + 0.75px)
+    );
+    animation: mf-ring-spin var(--spin) linear infinite;
+    pointer-events: none;
+  }
+
+  .mf-ring::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: 9999px;
+    z-index: -1;
+    box-shadow: 0 0 calc(var(--s) * 0.14) calc(var(--s) * 0.025) var(--glow);
+    opacity: 0.88;
+    pointer-events: none;
+  }
+
+  .mf-ring[data-frame="ember"]::after {
+    animation: mf-ring-flicker 3.2s ease-in-out infinite;
+  }
+
+  /* Keep tiny list avatars static for 60fps scroll performance */
+  .mf-ring[data-size="sm"]::before,
+  .mf-ring[data-size="md"]::before,
+  .mf-ring[data-size="sm"]::after,
+  .mf-ring[data-size="md"]::after {
+    animation: none;
+  }
+
+  @media (forced-colors: active) {
+    .mf-ring::before,
+    .mf-ring::after,
+    .mf-ring svg {
+      display: none;
+    }
+    .mf-ring {
+      outline: 2px solid CanvasText;
+    }
   }
 
   /* ============================================================================
@@ -750,10 +983,50 @@
   z-index: 25;
 }
 
+@keyframes mf-ring-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes mf-ring-flicker {
+  0%,
+  100% {
+    opacity: 0.82;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes mf-ring-twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 /* Respect prefers-reduced-motion across all animations */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .mf-btn-forge,
+  .mf-btn-forge::after,
+  .mf-checkbox,
+  .mf-checkbox::before {
+    transition: none;
+  }
+  .mf-btn-forge:active {
+    transform: none;
+  }
+  .mf-ring::before,
+  .mf-ring::after,
+  .mf-ring svg * {
+    animation: none !important;
   }
   .toast-enter,
   .overlay-fade,

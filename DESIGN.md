@@ -51,10 +51,13 @@ Geladen über `next/font/google`: **Plus Jakarta Sans** (`400–800`) und **JetB
 ## 4. Component Stylings & Primitives
 - **Radien:** Große Sektionskarten `28px–34px`, Panels & Inputs `20px–24px`, Buttons & Badges `9999px` (Full Pills).
 - **CTAs:**
-  - `BTN_PRIMARY`: Creme-Pill (`bg-bone text-night rounded-full`) auf dunklen Flächen & dunklen Verläufen.
+  - `BTN_FORGE` / `<ForgeCta>`: Dunkle Obsidian-Pill (`#1D1425`) mit 1.5px Verlauf-Rahmen (`#8E2F4E` → `#E8692F` → `#F1C367`), weichem Ember-Halo (`::after`, nur `opacity`-Transition) und 5-armigem Creme-Swirl.
+  - `BTN_PRIMARY`: Creme-Pill (`bg-bone text-night rounded-full`) auf dunklen Flächen & Karten-Aktionen (`Kaufen`, `Tausch vorschlagen`, `Ich hab sie`, `Anmelden`).
   - `BTN_DARK`: Dunkle Pill (`bg-night text-bone rounded-full`) auf hellen Gold-/Mint-Verläufen.
-  - `BTN_GOLD`: Gold-Pill (`bg-gold text-night rounded-full`) in der Abschluss-Sektion.
+  - `BTN_GOLD`: Gold-Pill (`bg-gold text-night rounded-full`) für Status-Highlights (`Neu`, `Slab`, `ETV`, `Glutring`).
   - `BTN_SECONDARY`: Transluzente Anvil-Pill (`bg-anvil/60 border border-seam text-bone rounded-full`).
+- **6 Sammelbare Profilrahmen (`.mf-ring`):** `Frostfunken`, `Smaragdnebel`, `Sturmring`, `Sonnenring`, `Strudel`, `Glutring` — GPU-schonende `conic-gradient`-Ringe mit `transform`-Rotation (statisch bei `sm`/`md`) und 8 illustrierten Profilbildern unter `/redesign/avatars/`.
+- **Einklappbare Subpage-Heroes (`CollapsibleHeroBanner`):** Persistenter `Einklappen ^` / `Ausklappen v` Zustand per `sessionStorage` mit CSS-`grid-rows`-Animation und `inert`.
 - **Zustands-Hotspots & ETV-Waage:** Interaktive, barrierefreie Komponenten (echte `<button>`-Hotspots mit `aria-pressed`, nativer `<input type="range">` Slider mit `aria-valuetext` und `aria-live="polite"`).
 
 ---

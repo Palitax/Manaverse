@@ -20,8 +20,8 @@ import { cn } from "@/lib/utils";
 interface NavItem {
   label: string;
   href: string;
+  badge?: string;
   icon: ComponentType<BrandIconProps>;
-  activeDot: string;
   activeIcon: string;
 }
 
@@ -30,28 +30,25 @@ const NAV_ITEMS: NavItem[] = [
     label: "Verkaufen",
     href: "/sell",
     icon: SellPillarIcon,
-    activeDot: "bg-sell",
     activeIcon: "text-sell",
   },
   {
     label: "Kaufen",
     href: "/buy",
+    badge: "Neu",
     icon: BuyPillarIcon,
-    activeDot: "bg-buy",
     activeIcon: "text-buy",
   },
   {
     label: "Tauschen",
     href: "/trade",
     icon: TradePillarIcon,
-    activeDot: "bg-trade",
     activeIcon: "text-trade",
   },
   {
     label: "Gesucht",
     href: "/looking-for",
     icon: SeekPillarIcon,
-    activeDot: "bg-seek",
     activeIcon: "text-seek",
   },
 ];
@@ -66,6 +63,9 @@ export function Navbar() {
     openBoosterModal,
   } = useStore();
 
+  const isAuthPage = pathname === "/auth";
+  const isProfileSetupPage = pathname === "/profile/setup";
+
   return (
     <header className="sticky top-0 z-40 w-full bg-night/95 backdrop-blur-md">
       <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
@@ -78,51 +78,92 @@ export function Navbar() {
           <ManaforgeLockup markSize={28} />
         </Link>
 
-        {/* Center Desktop Navigation — Clean minimal links matching PDF */}
-        <nav
-          aria-label="Hauptnavigation"
-          className="hidden md:flex items-center gap-1 lg:gap-2"
-        >
-          {NAV_ITEMS.map((item) => {
-            const isActive =
-              pathname === item.href || pathname.startsWith(`${item.href}/`);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={isActive ? "page" : undefined}
-                className={cn(
-                  "relative inline-flex items-center gap-2 px-4 min-h-[44px] rounded-full text-[14px] font-semibold transition-colors whitespace-nowrap",
-                  isActive
-                    ? "bg-anvil text-bone"
-                    : "text-bone/80 hover:text-bone hover:bg-anvil/60"
-                )}
-              >
-                {isActive && (
-                  <span
-                    aria-hidden="true"
-                    className={cn("w-1.5 h-1.5 rounded-full", item.activeDot)}
-                  />
-                )}
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
-        </nav>
+        {/* Center Navigation or Profile Setup Stepper (Page 35) */}
+        {isProfileSetupPage ? (
+          <nav
+            aria-label="Einrichtungs-Schritte"
+            className="hidden sm:flex items-center gap-5 text-[13px] font-semibold"
+          >
+            <span className="inline-flex items-center gap-2 text-bone">
+              <span className="w-6 h-6 rounded-full bg-gold text-night text-xs font-extrabold inline-flex items-center justify-center">
+                1
+              </span>
+              <span>Konto</span>
+            </span>
+            <span className="inline-flex items-center gap-2 text-bone">
+              <span className="w-6 h-6 rounded-full bg-bone text-night text-xs font-extrabold inline-flex items-center justify-center">
+                2
+              </span>
+              <span>Profil</span>
+            </span>
+            <span className="inline-flex items-center gap-2 text-subtle">
+              <span className="w-6 h-6 rounded-full bg-anvil border border-seam text-subtle text-xs font-bold inline-flex items-center justify-center">
+                3
+              </span>
+              <span>Fertig</span>
+            </span>
+          </nav>
+        ) : (
+          <nav
+            aria-label="Hauptnavigation"
+            className="hidden md:flex items-center gap-1 lg:gap-1.5"
+          >
+            {NAV_ITEMS.map((item) => {
+              const isActive =
+                pathname === item.href || pathname.startsWith(`${item.href}/`);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={cn(
+                    "relative inline-flex items-center gap-1.5 px-4 min-h-[42px] rounded-full text-[14px] font-semibold transition-colors whitespace-nowrap",
+                    isActive
+                      ? "bg-[#332444] text-bone"
+                      : "text-bone/85 hover:text-bone hover:bg-anvil/70"
+                  )}
+                >
+                  <span>{item.label}</span>
+                  {item.badge && (
+                    <span className="px-2 py-0.5 rounded-full bg-gold text-night text-[10px] font-extrabold leading-none">
+                      {item.badge}
+                    </span>
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+        )}
 
-        {/* Right Side: Cream Pill CTA "Discord Anmelden" or Logged-in Controls */}
+        {/* Right Side Controls */}
         <div className="flex items-center gap-2 shrink-0">
-          {!currentUser ? (
-            <button
-              type="button"
-              onClick={() => openAuthModal("login")}
+          {isProfileSetupPage ? (
+            <Link
+              href="/profile"
+              className="inline-flex items-center min-h-[44px] px-2 text-sm font-semibold text-bone/85 hover:text-bone underline underline-offset-4 transition-colors"
+            >
+              Später erledigen
+            </Link>
+          ) : isAuthPage ? (
+            <Link
+              href="/"
+              className={cn(
+                BTN_SECONDARY,
+                "inline-flex items-center justify-center px-4 sm:px-5 min-h-[44px] bg-transparent border-seam-strong text-[13px] sm:text-sm"
+              )}
+            >
+              Zurück zur Startseite
+            </Link>
+          ) : !currentUser ? (
+            <Link
+              href="/auth"
               className={cn(
                 BTN_PRIMARY,
                 "inline-flex items-center justify-center px-4 sm:px-5 min-h-[44px] text-[13px] sm:text-sm tracking-[-0.01em]"
               )}
             >
               Discord Anmelden
-            </button>
+            </Link>
           ) : (
             <>
               {availableBoosters > 0 ? (
@@ -177,6 +218,7 @@ export function Navbar() {
                   avatarUrl={currentUser.avatarUrl}
                   username={currentUser.username}
                   role={currentUser.role}
+                  frame={currentUser.avatarFrame}
                   verified={currentUser.verified}
                   size="sm"
                 />
@@ -189,93 +231,95 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Sticky Bottom Bar — 4 Facets + Center "+ Inserieren" Action */}
-      <nav
-        aria-label="Mobile Navigation"
-        className="md:hidden fixed inset-x-0 bottom-0 z-50 bg-anvil/95 backdrop-blur-md border-t border-seam pb-[env(safe-area-inset-bottom)]"
-      >
-        <div className="grid grid-cols-5 items-center px-1.5 py-1.5 gap-1">
-          {NAV_ITEMS.slice(0, 2).map((item) => {
-            const isActive =
-              pathname === item.href || pathname.startsWith(`${item.href}/`);
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={isActive ? "page" : undefined}
-                className={cn(
-                  "flex flex-col items-center justify-center min-h-[48px] rounded-2xl px-1 transition-colors",
-                  isActive
-                    ? "bg-night text-bone font-semibold"
-                    : "text-subtle hover:text-bone"
-                )}
-              >
-                <Icon
+      {/* Mobile Sticky Bottom Bar — 4 Facets + Center "+ Neu" Action */}
+      {!isAuthPage && !isProfileSetupPage && (
+        <nav
+          aria-label="Mobile Navigation"
+          className="md:hidden fixed inset-x-0 bottom-0 z-50 bg-anvil/95 backdrop-blur-md border-t border-seam pb-[env(safe-area-inset-bottom)]"
+        >
+          <div className="grid grid-cols-5 items-center px-1.5 py-1.5 gap-1">
+            {NAV_ITEMS.slice(0, 2).map((item) => {
+              const isActive =
+                pathname === item.href || pathname.startsWith(`${item.href}/`);
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "w-[18px] h-[18px] shrink-0",
-                    isActive ? item.activeIcon : "text-current"
+                    "flex flex-col items-center justify-center min-h-[48px] rounded-2xl px-1 transition-colors",
+                    isActive
+                      ? "bg-night text-bone font-semibold"
+                      : "text-subtle hover:text-bone"
                   )}
-                />
-                <span className="text-[10px] leading-tight mt-1 truncate max-w-full">
-                  {item.label}
-                </span>
-              </Link>
-            );
-          })}
+                >
+                  <Icon
+                    className={cn(
+                      "w-[18px] h-[18px] shrink-0",
+                      isActive ? item.activeIcon : "text-current"
+                    )}
+                  />
+                  <span className="text-[10px] leading-tight mt-1 truncate max-w-full">
+                    {item.label}
+                  </span>
+                </Link>
+              );
+            })}
 
-          {/* Center Thumb-Friendly Create Button */}
-          {currentUser ? (
-            <Link
-              href="/create"
-              aria-label="Karte inserieren"
-              className="flex flex-col items-center justify-center min-h-[48px] rounded-2xl bg-bone text-night font-bold transition-transform active:scale-95"
-            >
-              <Plus className="w-5 h-5 stroke-[2.5]" />
-              <span className="text-[10px] leading-tight mt-0.5">Neu</span>
-            </Link>
-          ) : (
-            <button
-              type="button"
-              onClick={() => openAuthModal("login")}
-              aria-label="Anmelden zum Inserieren"
-              className="flex flex-col items-center justify-center min-h-[48px] rounded-2xl bg-bone text-night font-bold transition-transform active:scale-95 cursor-pointer"
-            >
-              <Plus className="w-5 h-5 stroke-[2.5]" />
-              <span className="text-[10px] leading-tight mt-0.5">Neu</span>
-            </button>
-          )}
-
-          {NAV_ITEMS.slice(2, 4).map((item) => {
-            const isActive =
-              pathname === item.href || pathname.startsWith(`${item.href}/`);
-            const Icon = item.icon;
-            return (
+            {/* Center Thumb-Friendly Create Button */}
+            {currentUser ? (
               <Link
-                key={item.href}
-                href={item.href}
-                aria-current={isActive ? "page" : undefined}
-                className={cn(
-                  "flex flex-col items-center justify-center min-h-[48px] rounded-2xl px-1 transition-colors",
-                  isActive
-                    ? "bg-night text-bone font-semibold"
-                    : "text-subtle hover:text-bone"
-                )}
+                href="/create"
+                aria-label="Karte inserieren"
+                className="flex flex-col items-center justify-center min-h-[48px] rounded-2xl bg-bone text-night font-bold transition-transform active:scale-95"
               >
-                <Icon
-                  className={cn(
-                    "w-[18px] h-[18px] shrink-0",
-                    isActive ? item.activeIcon : "text-current"
-                  )}
-                />
-                <span className="text-[10px] leading-tight mt-1 truncate max-w-full">
-                  {item.label}
-                </span>
+                <Plus className="w-5 h-5 stroke-[2.5]" />
+                <span className="text-[10px] leading-tight mt-0.5">Neu</span>
               </Link>
-            );
-          })}
-        </div>
-      </nav>
+            ) : (
+              <button
+                type="button"
+                onClick={() => openAuthModal("login")}
+                aria-label="Anmelden zum Inserieren"
+                className="flex flex-col items-center justify-center min-h-[48px] rounded-2xl bg-bone text-night font-bold transition-transform active:scale-95 cursor-pointer"
+              >
+                <Plus className="w-5 h-5 stroke-[2.5]" />
+                <span className="text-[10px] leading-tight mt-0.5">Neu</span>
+              </button>
+            )}
+
+            {NAV_ITEMS.slice(2, 4).map((item) => {
+              const isActive =
+                pathname === item.href || pathname.startsWith(`${item.href}/`);
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={cn(
+                    "flex flex-col items-center justify-center min-h-[48px] rounded-2xl px-1 transition-colors",
+                    isActive
+                      ? "bg-night text-bone font-semibold"
+                      : "text-subtle hover:text-bone"
+                  )}
+                >
+                  <Icon
+                    className={cn(
+                      "w-[18px] h-[18px] shrink-0",
+                      isActive ? item.activeIcon : "text-current"
+                    )}
+                  />
+                  <span className="text-[10px] leading-tight mt-1 truncate max-w-full">
+                    {item.label}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+      )}
     </header>
   );
 }

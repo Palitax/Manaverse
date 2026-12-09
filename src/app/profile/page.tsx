@@ -173,6 +173,7 @@ export default function ProfilePage() {
               avatarUrl={avatarUrl}
               username={username}
               role={selectedRole}
+              frame={currentUser.avatarFrame}
               verified={currentUser.verified}
               size="xl"
             >
@@ -216,19 +217,31 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          {isAuthenticated && (
-            <button
-              type="button"
-              onClick={() => logout()}
+          <div className="flex flex-wrap items-center gap-2 self-center sm:self-start">
+            <Link
+              href="/profile/setup"
               className={cn(
-                BTN_DANGER,
-                "px-4 min-h-[44px] text-xs inline-flex items-center gap-1.5 self-center sm:self-start"
+                BTN_SECONDARY,
+                "px-4 min-h-[44px] text-xs inline-flex items-center gap-1.5"
               )}
             >
-              <LogOut className="w-3.5 h-3.5" />
-              <span>Abmelden</span>
-            </button>
-          )}
+              <Pencil className="w-3.5 h-3.5" />
+              <span>Profil &amp; Rahmen einrichten</span>
+            </Link>
+            {isAuthenticated && (
+              <button
+                type="button"
+                onClick={() => logout()}
+                className={cn(
+                  BTN_DANGER,
+                  "px-4 min-h-[44px] text-xs inline-flex items-center gap-1.5"
+                )}
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span>Abmelden</span>
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Hairline Profile Metrics */}
@@ -715,13 +728,19 @@ export default function ProfilePage() {
         onClose={() => setIsAvatarModalOpen(false)}
         currentAvatarUrl={avatarUrl}
         currentRole={selectedRole}
+        currentFrame={currentUser.avatarFrame}
+        dealsCount={currentUser.dealsCount}
         username={username}
         verified={currentUser.verified}
         userRole={currentUser.role}
-        onSave={({ avatarUrl: newAvatar, role: newRole }) => {
+        onSave={({ avatarUrl: newAvatar, role: newRole, avatarFrame: newFrame }) => {
           setAvatarUrl(newAvatar);
           setSelectedRole(newRole);
-          updateProfile({ avatarUrl: newAvatar, role: newRole });
+          updateProfile({
+            avatarUrl: newAvatar,
+            role: newRole,
+            avatarFrame: newFrame,
+          });
           setSavedSuccess(true);
           setTimeout(() => setSavedSuccess(false), 2500);
         }}

@@ -1,6 +1,4 @@
-import Link from "next/link";
-import { BTN_GOLD } from "@/lib/design-system";
-import { cn } from "@/lib/utils";
+import { ForgeCta } from "@/components/brand/manaforge-brand";
 
 export function ClosingSection() {
   return (
@@ -42,15 +40,9 @@ export function ClosingSection() {
           </p>
 
           <div className="pt-1">
-            <Link
-              href="/buy"
-              className={cn(
-                BTN_GOLD,
-                "inline-flex items-center justify-center px-7 min-h-[50px] text-[15px]"
-              )}
-            >
+            <ForgeCta href="/buy" className="min-h-[50px] px-7 text-[15px]">
               Zum Marktplatz
-            </Link>
+            </ForgeCta>
           </div>
         </div>
       </div>

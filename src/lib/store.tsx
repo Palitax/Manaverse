@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import {
   UserProfile,
   UserRole,
+  AvatarFrameId,
   CardListing,
   TradeOffer,
   BulkSubmission,
@@ -149,6 +150,7 @@ interface StoreContextType {
   updateProfile: (data: Partial<UserProfile>) => Promise<void>;
   assignUserRole: (userId: string, newRole: UserRole) => Promise<{ success: boolean; error?: string }>;
   loginWithDiscord: () => Promise<{ error?: string }>;
+  loginWithGoogle: () => Promise<{ error?: string }>;
   loginWithEmail: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
   registerWithEmail: (email: string, password: string, username: string) => Promise<{ success: boolean; error?: string; requiresEmailConfirmation?: boolean }>;
   resetPassword: (email: string) => Promise<{ success: boolean; error?: string }>;
@@ -627,6 +629,28 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     return {};
   };
 
+  const loginWithGoogle = async (): Promise<{ error?: string }> => {
+    if (!isSupabaseConfigured || !supabase) {
+      const err = "Supabase ist nicht konfiguriert.";
+      toast.error(err);
+      return { error: err };
+    }
+
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: `${window.location.origin}/auth/callback`,
+      },
+    });
+
+    if (error) {
+      console.error("Google login error:", error);
+      toast.error("Google-Anmeldung fehlgeschlagen", error.message);
+      return { error: error.message };
+    }
+    return {};
+  };
+
   const loginWithEmail = async (
     email: string,
     password: string
@@ -809,9 +833,18 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           openedBoostersCount,
         });
 
+        let savedFrame: AvatarFrameId | undefined;
+        if (typeof window !== "undefined") {
+          try {
+            const rawFrame = localStorage.getItem(`manaforge_avatar_frame_${profile.id}`);
+            if (rawFrame) savedFrame = rawFrame as AvatarFrameId;
+          } catch {}
+        }
+
         const authUser: UserProfile = {
           ...mapDBProfileToUserProfile(profile, user.email),
           role: effectiveRole,
+          avatarFrame: (profile.avatar_frame as AvatarFrameId | undefined) || savedFrame,
           manaPoints,
           boosterPacks,
           lastDailyBoosterClaimedAt,
@@ -1131,6 +1164,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
     if (data.username) {
       data.username = data.username.replace(/\s+/g, "_");
+    }
+
+    if (data.avatarFrame && typeof window !== "undefined") {
+      try {
+        localStorage.setItem(`manaforge_avatar_frame_${currentUser.id}`, data.avatarFrame);
+      } catch {}
     }
 
     setUsers((prev) =>
@@ -1855,6 +1894,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         updateProfile,
         assignUserRole,
         loginWithDiscord,
+        loginWithGoogle,
         loginWithEmail,
         registerWithEmail,
         resetPassword,

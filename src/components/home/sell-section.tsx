@@ -1,7 +1,5 @@
-import Link from "next/link";
 import { Check } from "lucide-react";
-import { BTN_DARK } from "@/lib/design-system";
-import { cn } from "@/lib/utils";
+import { ForgeCta } from "@/components/brand/manaforge-brand";
 
 export function SellSection() {
   return (
@@ -27,15 +25,9 @@ export function SellSection() {
             gleich die ganze Sammlung ein.
           </p>
           <div>
-            <Link
-              href="/sell"
-              className={cn(
-                BTN_DARK,
-                "inline-flex items-center justify-center px-7 min-h-[50px] text-[15px]"
-              )}
-            >
+            <ForgeCta href="/sell" className="min-h-[50px] px-7 text-[15px]">
               Jetzt Karten einreichen
-            </Link>
+            </ForgeCta>
           </div>
         </div>
       </div>

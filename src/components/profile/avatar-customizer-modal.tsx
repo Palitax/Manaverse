@@ -1,8 +1,13 @@
 "use client";
 
 import React, { useState, useRef } from "react";
-import { UserRole } from "@/types";
+import type { AvatarFrameId, UserRole } from "@/types";
 import { HoloAvatarFrame } from "@/components/frames/holo-avatar-frame";
+import {
+  PROFILE_AVATAR_PRESETS,
+  RING_FRAME_LIST,
+  isRingFrameUnlocked,
+} from "@/components/frames/ring-frames";
 import {
   X,
   Upload,
@@ -30,46 +35,15 @@ interface AvatarCustomizerModalProps {
   onClose: () => void;
   currentAvatarUrl: string;
   currentRole: UserRole;
+  currentFrame?: AvatarFrameId;
+  dealsCount?: number;
   username: string;
   verified: boolean;
   userRole: UserRole; // Real role from account to check lock permissions
-  onSave: (data: { avatarUrl: string; role: UserRole }) => void;
+  onSave: (data: { avatarUrl: string; role: UserRole; avatarFrame?: AvatarFrameId }) => void;
 }
 
-const AVATAR_PRESETS = [
-  {
-    name: "Glurak",
-    url: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png",
-  },
-  {
-    name: "Rayquaza",
-    url: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/384.png",
-  },
-  {
-    name: "Mewtu",
-    url: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png",
-  },
-  {
-    name: "Gengar",
-    url: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/94.png",
-  },
-  {
-    name: "Nachtara",
-    url: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/197.png",
-  },
-  {
-    name: "Pikachu",
-    url: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png",
-  },
-  {
-    name: "Evoli",
-    url: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png",
-  },
-  {
-    name: "Luffy Anime",
-    url: "https://images.unsplash.com/photo-1578632767115-351597cf2477?w=150&auto=format&fit=crop&q=80",
-  },
-];
+const AVATAR_PRESETS = PROFILE_AVATAR_PRESETS;
 
 /**
  * Renders the adjusted image (pan, zoom, rotation) onto a 512x512 canvas and exports PNG
@@ -152,13 +126,18 @@ export function AvatarCustomizerModal({
   onClose,
   currentAvatarUrl,
   currentRole,
+  currentFrame,
+  dealsCount = 0,
   username,
   verified,
   userRole,
   onSave,
 }: AvatarCustomizerModalProps) {
   const [selectedAvatarUrl, setSelectedAvatarUrl] = useState(currentAvatarUrl);
-  const [selectedRole, setSelectedRole] = useState<UserRole>(currentRole);
+  const [selectedRole] = useState<UserRole>(currentRole);
+  const [selectedFrame, setSelectedFrame] = useState<AvatarFrameId>(
+    currentFrame || (currentRole === "founder" || currentRole === "admin" ? "ember" : "frost")
+  );
   const [customUrlInput, setCustomUrlInput] = useState("");
   const [activeTab, setActiveTab] = useState<"presets" | "upload" | "url">("presets");
   const [isSaving, setIsSaving] = useState(false);
@@ -294,6 +273,7 @@ export function AvatarCustomizerModal({
       onSave({
         avatarUrl: finalAvatarUrl,
         role: selectedRole,
+        avatarFrame: selectedFrame,
       });
       onClose();
     } finally {
@@ -381,6 +361,7 @@ export function AvatarCustomizerModal({
                   avatarUrl={selectedAvatarUrl}
                   username={username}
                   role={selectedRole}
+                  frame={selectedFrame}
                   verified={verified}
                   size="2xl"
                   imageTransform={{ zoom, pan, rotation }}
@@ -553,36 +534,36 @@ export function AvatarCustomizerModal({
 
             <div className="space-y-3">
               <span className="mf-label text-bone block">02 // Rahmen wählen</span>
-              <div className="grid grid-cols-2 gap-2">
-                {frameOptions.map((opt) => {
-                  const isSelected = selectedRole === opt.id;
-                  if (opt.isLocked) {
-                    return (
-                      <div
-                        key={opt.id}
-                        className="p-3 border border-seam bg-night text-subtle flex flex-col items-center justify-center gap-0.5 opacity-50 min-h-[60px]"
-                      >
-                        <span className="flex items-center gap-1 text-xs font-bold">
-                          <Lock className="w-3 h-3" /> {opt.label}
-                        </span>
-                        <span className="font-mono text-[10px] uppercase">Gesperrt</span>
-                      </div>
-                    );
-                  }
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                {RING_FRAME_LIST.map((opt) => {
+                  const unlocked = isRingFrameUnlocked(opt.id, {
+                    role: userRole,
+                    verified,
+                    dealsCount,
+                  });
+                  const isSelected = selectedFrame === opt.id;
                   return (
                     <button
                       key={opt.id}
                       type="button"
-                      onClick={() => setSelectedRole(opt.id)}
+                      disabled={!unlocked}
+                      onClick={() => unlocked && setSelectedFrame(opt.id)}
                       className={cn(
-                        "p-3 border flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer min-h-[60px] relative",
+                        "p-3 rounded-[18px] border flex flex-col items-center justify-center gap-1.5 transition-colors min-h-[76px]",
                         isSelected
-                          ? "bg-anvil-hover border-bone text-bone"
-                          : "bg-night border-seam text-muted hover:text-bone"
+                          ? "bg-anvil-hover border-gold text-bone"
+                          : unlocked
+                          ? "bg-night border-seam text-muted hover:text-bone cursor-pointer"
+                          : "bg-night/50 border-seam/60 text-subtle opacity-50 cursor-not-allowed"
                       )}
                     >
-                      <span className="text-xs font-bold">{opt.label}</span>
-                      <span className="font-mono text-[10px] text-subtle uppercase">{opt.sublabel}</span>
+                      <span className="flex items-center gap-1 text-xs font-bold">
+                        {!unlocked && <Lock className="w-3 h-3" />}
+                        <span>{opt.label}</span>
+                      </span>
+                      <span className="text-[10px] text-subtle text-center leading-tight">
+                        {opt.requirement}
+                      </span>
                     </button>
                   );
                 })}

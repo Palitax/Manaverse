@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { BTN_DARK } from "@/lib/design-system";
+import { ForgeCta } from "@/components/brand/manaforge-brand";
 import { cn } from "@/lib/utils";
 
 const YOUR_VALUE = 85;
@@ -47,10 +46,51 @@ export function TradeSection() {
           <br />
           mit ETV-Wertausgleich
         </h2>
-        <p className="text-[15.5px] sm:text-[17px] text-night/80 max-w-[540px] mx-auto leading-[1.5]">
-          Sind zwei Karten nicht gleich viel wert, zeigt dir die ETV-Waage die
-          Differenz in Euro. Probier es aus.
+        <p className="text-[15.5px] sm:text-[17px] text-night/80 max-w-[560px] mx-auto leading-[1.5]">
+          Nicht jede Karte ist gleich viel wert. Damit trotzdem beide fair
+          rauskommen, gleicht der ETV-Wertausgleich die Differenz in Euro aus.
         </p>
+      </div>
+
+      {/* 3 Frosted ETV Explanation Cards (Page 4) */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 max-w-[820px] mx-auto mt-8">
+        {[
+          {
+            num: "1",
+            title: "Wert ermitteln",
+            desc: "Jede Karte bekommt einen ETV: ihren aktuellen Marktwert in Euro.",
+          },
+          {
+            num: "2",
+            title: "Differenz sehen",
+            desc: "Die Waage zeigt dir auf den Cent, wie weit beide Karten auseinanderliegen.",
+          },
+          {
+            num: "3",
+            title: "Fair ausgleichen",
+            desc: "Wer die günstigere Karte gibt, legt die Differenz in Euro drauf.",
+          },
+        ].map((step) => (
+          <div
+            key={step.num}
+            className="rounded-[20px] bg-white/45 backdrop-blur-xs border border-white/50 p-4 sm:p-5 flex items-start gap-3 text-left"
+          >
+            <span
+              aria-hidden="true"
+              className="w-6 h-6 rounded-full bg-night text-bone text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5"
+            >
+              {step.num}
+            </span>
+            <div>
+              <h3 className="font-extrabold text-[14.5px] text-night leading-snug">
+                {step.title}
+              </h3>
+              <p className="text-[12.5px] text-night/75 leading-[1.42] mt-1">
+                {step.desc}
+              </p>
+            </div>
+          </div>
+        ))}
       </div>
 
       {/* Interactive ETV Balance Scale */}
@@ -163,15 +203,9 @@ export function TradeSection() {
 
         {/* CTA Button */}
         <div className="mt-6 flex justify-center">
-          <Link
-            href="/trade"
-            className={cn(
-              BTN_DARK,
-              "inline-flex items-center justify-center px-8 min-h-[50px] text-[15px]"
-            )}
-          >
+          <ForgeCta href="/trade" className="min-h-[50px] px-8 text-[15px]">
             Tauschbörse ansehen
-          </Link>
+          </ForgeCta>
         </div>
       </div>
     </section>

@@ -61,7 +61,53 @@ export function FlagSwatch({
     <span
       aria-hidden="true"
       className={cn(
-        "inline-block w-[15px] h-[10px] rounded-none shrink-0 border border-seam",
+        "inline-block w-[15px] h-[10px] rounded-[2px] shrink-0 border border-seam",
+        className
+      )}
+      style={{ background: meta.flag }}
+    />
+  );
+}
+
+/**
+ * Kreisrunde Flaggen-Badge für Marktplatz-Karten & Gesuche (Redesign v2.1).
+ * Dekorativ (`aria-hidden`), Sprache wird semantisch im Kartentext mitgeführt.
+ */
+export function CircularFlagBadge({
+  lang,
+  size = "md",
+  className,
+}: {
+  lang?: string | null;
+  size?: "sm" | "md";
+  className?: string;
+}) {
+  const meta = getLanguageMeta(lang);
+  const dim = size === "sm" ? "w-5 h-5" : "w-6 h-6";
+
+  if (!meta.flag) {
+    return (
+      <span
+        aria-hidden="true"
+        title={meta.label}
+        className={cn(
+          dim,
+          "inline-flex items-center justify-center rounded-full bg-anvil border border-seam text-muted text-[9px] font-mono font-bold shrink-0",
+          className
+        )}
+      >
+        {meta.code.slice(0, 2)}
+      </span>
+    );
+  }
+
+  return (
+    <span
+      aria-hidden="true"
+      title={meta.label}
+      className={cn(
+        dim,
+        "inline-block rounded-full shrink-0 ring-1 ring-white/15 shadow-xs",
         className
       )}
       style={{ background: meta.flag }}

@@ -1,6 +1,4 @@
-import Link from "next/link";
-import { BTN_PRIMARY } from "@/lib/design-system";
-import { cn } from "@/lib/utils";
+import { ForgeCta } from "@/components/brand/manaforge-brand";
 
 export function HeroSection() {
   return (
@@ -9,7 +7,7 @@ export function HeroSection() {
       className="mf-card-hero mf-grain rounded-[28px] sm:rounded-[34px] px-6 py-10 sm:px-10 sm:py-12 lg:px-16 lg:py-16"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-        {/* Left Copy + Primary CTA */}
+        {/* Left Copy + Primary Forge CTA */}
         <div className="lg:col-span-6 space-y-5 sm:space-y-6">
           <h1
             id="hero-heading"
@@ -28,15 +26,9 @@ export function HeroSection() {
           </p>
 
           <div className="pt-1">
-            <Link
-              href="/buy"
-              className={cn(
-                BTN_PRIMARY,
-                "inline-flex items-center justify-center px-7 min-h-[50px] text-[15px] tracking-[-0.01em]"
-              )}
-            >
+            <ForgeCta href="/buy" className="min-h-[50px] px-7 text-[15px]">
               Zum Marktplatz
-            </Link>
+            </ForgeCta>
           </div>
         </div>
 
