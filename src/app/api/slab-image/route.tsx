@@ -13,7 +13,7 @@ export async function GET(request: NextRequest) {
     const type = searchParams.get("type") || "sell";
     const price = searchParams.get("price") || undefined;
     const photoUrl = searchParams.get("photo") || searchParams.get("photoUrl") || undefined;
-    const username = searchParams.get("user") || searchParams.get("username") || "ManaCards+ Trainer";
+    const username = searchParams.get("user") || searchParams.get("username") || "Manacards+ Trainer";
 
     const slabPng = await generateSlabImageBuffer({
       name,

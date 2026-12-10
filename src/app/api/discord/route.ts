@@ -15,35 +15,35 @@ const channelConfig: Record<
   }
 > = {
   sell: {
-    botName: "ManaCards+ · Kaufen",
+    botName: "Manacards+ · Kaufen",
     avatarUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png",
     color: 6079204, // #5CC2E4 (02 // Buy / Kaufen Facet)
     badge: "#KAUFEN · NEUES INSERAT",
     channelTag: "02 // KAUFEN",
   },
   trade: {
-    botName: "ManaCards+ · Tauschen",
+    botName: "Manacards+ · Tauschen",
     avatarUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/master-ball.png",
     color: 11969266, // #B6A2F2 (03 // Trade / Tauschen Facet)
     badge: "#TAUSCHEN · 1:1 TAUSCH",
     channelTag: "03 // TAUSCHEN",
   },
   looking_for: {
-    botName: "ManaCards+ · Gesucht",
+    botName: "Manacards+ · Gesucht",
     avatarUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/great-ball.png",
     color: 7656346, // #74D39A (04 // Seek / Gesucht Facet)
     badge: "#GESUCHT · GESUCH",
     channelTag: "04 // GESUCHT",
   },
   bulk: {
-    botName: "ManaCards+ · Ankauf",
+    botName: "Manacards+ · Ankauf",
     avatarUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/ultra-ball.png",
     color: 15249756, // #E8B15C (01 // Sell / Verkaufen Facet)
     badge: "#VERKAUFEN · ANKAUF",
     channelTag: "01 // VERKAUFEN",
   },
   test: {
-    botName: "ManaCards+ · System",
+    botName: "Manacards+ · System",
     avatarUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/safari-ball.png",
     color: 15298622, // #E9703E (Ember)
     badge: "SYSTEM · VERBINDUNGSTEST",
@@ -183,8 +183,8 @@ export async function POST(request: Request) {
             : undefined,
           footer: {
             text: slabBuffer
-              ? "ManaCards+ Collector Slab • Echtheitszertifiziert"
-              : "ManaCards+ Community • Pokémon TCG Hub",
+              ? "Manacards+ Collector Slab • Echtheitszertifiziert"
+              : "Manacards+ Community • Pokémon TCG Hub",
           },
           timestamp: new Date().toISOString(),
         }

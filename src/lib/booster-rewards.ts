@@ -39,7 +39,7 @@ export const BOOSTER_REWARDS: BoosterReward[] = [
     rarityLabel: "Mythisch",
     manaPoints: 1000,
     cardImage: "/mana-crystal-card.jpg",
-    flavorText: "Legendäre Ur-Energie aus dem Anbeginn von ManaCards+. Ein unvergleichlicher Schatz für wahre Sammler!",
+    flavorText: "Legendäre Ur-Energie aus dem Anbeginn von Manacards+. Ein unvergleichlicher Schatz für wahre Sammler!",
   },
 ];
 

@@ -110,7 +110,7 @@ export async function generateSlabImageBuffer(
     estimatedTradeValue,
     photoUrl,
     avatarUrl,
-    username = "Levin ManaCards",
+    username = "Levin Manacards",
     discordUsername,
     dealsCount = 18,
     allowOffers = true,

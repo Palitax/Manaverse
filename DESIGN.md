@@ -1,6 +1,6 @@
-# ManaCards+ Design System (`DESIGN.md`) — Übergabe-Standard
+# Manacards+ Design System (`DESIGN.md`) — Übergabe-Standard
 
-Verbindliche Design-Spezifikation für **ManaCards+** (Community- & TCG-Marktplatz von ManaCards) nach der offiziellen Redesign-Übergabe und dem Original-Grafikpaket (`public/redesign/grafiken/`).
+Verbindliche Design-Spezifikation für **Manacards+** (Community- & TCG-Marktplatz von Manacards) nach der offiziellen Redesign-Übergabe und dem Original-Grafikpaket (`public/redesign/grafiken/`).
 
 ---
 

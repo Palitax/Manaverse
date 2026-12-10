@@ -121,7 +121,7 @@ export function DiscordWelcomeModal() {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Willkommen bei ManaCards+"
+        aria-label="Willkommen bei Manacards+"
         onClick={handleClose}
         className={cn(MODAL_OVERLAY, "z-[9999] overlay-fade")}
       >
@@ -173,7 +173,7 @@ export function DiscordWelcomeModal() {
                 <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-sell block">
                   DISCORD-BONUS
                 </span>
-                <h3 className="text-sm font-bold text-bone">1x Gratis ManaCards+ Booster</h3>
+                <h3 className="text-sm font-bold text-bone">1x Gratis Manacards+ Booster</h3>
                 <p className="text-[11px] text-muted">Digital öffnen und Mana-Punkte sammeln.</p>
               </div>
             </div>

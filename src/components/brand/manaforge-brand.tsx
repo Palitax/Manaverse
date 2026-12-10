@@ -66,8 +66,8 @@ export function SwirlMark({
 export const CrystalMark = SwirlMark;
 
 /**
- * Wortmarke „ManaCards“ mit leuchtendem, pulsierend weißem Plus (+)
- * leicht schräg oben rechts über dem „s“.
+ * Wortmarke „Manacards“ mit leuchtendem, pulsierend weißem Plus (+)
+ * eng schräg oben rechts über dem „s“.
  */
 export function ManaCardsWordmark({
   variant = "light",
@@ -82,19 +82,19 @@ export function ManaCardsWordmark({
   return (
     <span
       className={cn(
-        "relative inline-flex items-baseline font-display font-extrabold tracking-[-0.025em] leading-none pr-[0.58em] select-none",
+        "relative inline-flex items-baseline font-display font-extrabold tracking-[-0.025em] leading-none pr-[0.36em] select-none",
         isDarkInk ? "text-night" : "text-bone",
         className
       )}
     >
-      <span>ManaCards</span>
+      <span>Manacards</span>
       <span className="sr-only">+</span>
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 16 16"
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute -top-[0.34em] right-[0.02em] w-[0.54em] h-[0.54em] shrink-0",
+          "pointer-events-none absolute -top-[0.21em] right-[0.01em] w-[0.46em] h-[0.46em] shrink-0",
           pulsing ? "mc-brand-plus" : "mc-brand-plus-static"
         )}
       >
@@ -111,7 +111,7 @@ export function ManaCardsWordmark({
 }
 
 /**
- * Horizontaler ManaCards+ Lockup (Kopf- & Fußzeile)
+ * Horizontaler Manacards+ Lockup (Kopf- & Fußzeile)
  * Offizieller Glutkranz klein (44 px im Header) + Gabarito Bold Wortmarke mit leuchtendem Plus.
  */
 export function ManaCardsLockup({

@@ -125,7 +125,7 @@ export function GlutkranzMuehle({
         )}
         style={boxStyle}
         role="img"
-        aria-label="Animiertes 3D ManaCards+ Glutkranz-Mühlrad"
+        aria-label="Animiertes 3D Manacards+ Glutkranz-Mühlrad"
       >
         <div className="mf-muehle-tilt">
           {/* Ebene 1 (hinten): Aufsteigender Rauch */}

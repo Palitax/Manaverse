@@ -64,7 +64,7 @@ export function SeekSection() {
               #gesucht
             </p>
 
-            {/* ManaCards+ Bot Post */}
+            {/* Manacards+ Bot Post */}
             <div className="flex items-start gap-3">
               <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5">
                 <SwirlMark size={26} variant="light" />
