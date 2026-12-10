@@ -82,7 +82,7 @@ export function ManaCardsWordmark({
   return (
     <span
       className={cn(
-        "relative inline-flex items-baseline font-display font-extrabold tracking-[-0.025em] leading-none pr-[0.36em] select-none",
+        "relative inline-flex items-baseline font-display font-extrabold tracking-[-0.025em] leading-none pr-[0.42em] select-none",
         isDarkInk ? "text-night" : "text-bone",
         className
       )}
@@ -94,12 +94,12 @@ export function ManaCardsWordmark({
         viewBox="0 0 16 16"
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute -top-[0.21em] right-[0.01em] w-[0.46em] h-[0.46em] shrink-0",
+          "pointer-events-none absolute -top-[0.04em] right-0 w-[0.44em] h-[0.44em] shrink-0",
           pulsing ? "mc-brand-plus" : "mc-brand-plus-static"
         )}
       >
         <path
-          d="M8 2.5V13.5M2.5 8H13.5"
+          d="M8 2V14M2 8H14"
           fill="none"
           stroke="currentColor"
           strokeWidth="3.2"
