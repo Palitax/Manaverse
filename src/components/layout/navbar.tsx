@@ -162,7 +162,7 @@ export function Navbar() {
                 "inline-flex items-center justify-center px-4 sm:px-5 min-h-[44px] text-[13px] sm:text-sm tracking-[-0.01em]"
               )}
             >
-              Discord Anmelden
+              Anmelden
             </Link>
           ) : (
             <>

@@ -311,6 +311,14 @@
     gap: 9px;
   }
 
+  .mf-btn-forge.mf-btn-forge-no-logo {
+    padding: 0 28px;
+  }
+
+  .mf-btn-forge.mf-btn-forge-compact.mf-btn-forge-no-logo {
+    padding: 0 22px;
+  }
+
   .mf-btn-forge.mf-btn-forge-compact .mf-cta-logo {
     width: 26px;
     height: 26px;

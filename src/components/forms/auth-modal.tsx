@@ -251,6 +251,7 @@ export function AuthModal() {
           <div className="space-y-2.5">
             <ForgeCta
               compact
+              showLogo={false}
               onClick={handleDiscordClick}
               disabled={loading}
               className="w-full"

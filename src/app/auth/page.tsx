@@ -165,20 +165,13 @@ export default function AuthPage() {
 
         {/* Mobil: Anmeldefeld oben, Vorteile unten (flex-col-reverse / wrap-reverse). Desktop: 2 Spalten. */}
         <div className="flex flex-col-reverse lg:grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          {/* Linke Spalte (Desktop) / Unten (Mobil): 6-Ebenen Mühlrad + Pikachu ex + 4 Vorteile */}
+          {/* Linke Spalte (Desktop) / Unten (Mobil): 6-Ebenen Mühlrad + 4 Vorteile */}
           <div className="w-full lg:col-span-6 flex flex-col items-center space-y-6">
             <div
               aria-hidden="true"
               className="hidden lg:flex relative w-full max-w-[380px] aspect-square items-center justify-center select-none"
             >
               <GlutkranzMuehle variant="auth" />
-              <img
-                src="/redesign/card-pikachu-ex.png"
-                alt=""
-                width={420}
-                height={588}
-                className="relative z-10 w-[44%] -rotate-[5deg] rounded-xl drop-shadow-[0_26px_42px_rgba(14,8,24,0.68)]"
-              />
             </div>
 
             {/* 4-Facetten-Vorteile */}
@@ -266,6 +259,7 @@ export default function AuthPage() {
                 <ForgeCta
                   onClick={handleDiscord}
                   disabled={loading}
+                  showLogo={false}
                   className="w-full"
                 >
                   <span className="inline-flex items-center gap-2">

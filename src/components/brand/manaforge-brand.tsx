@@ -168,10 +168,10 @@ export function GlutkranzMuehle({
       >
         <img className="rauch" src="/redesign/grafiken/rauch-1.webp" alt="" />
         <div className="rad" style={{ position: "absolute", inset: 0 }}>
-          <img src="/redesign/grafiken/rad-holz.webp" alt="" />
+          <img src="/redesign/grafiken/rad-holz.webp?v=2" alt="" />
           <img
             className="glimm"
-            src="/redesign/grafiken/rad-glut.webp"
+            src="/redesign/grafiken/rad-glut.webp?v=2"
             alt=""
             style={{ mixBlendMode: "screen" }}
           />
@@ -199,6 +199,7 @@ export function ForgeCta({
   type = "button",
   disabled = false,
   compact = false,
+  showLogo = true,
   className,
   children,
 }: {
@@ -207,22 +208,26 @@ export function ForgeCta({
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
   compact?: boolean;
+  showLogo?: boolean;
   className?: string;
   children: React.ReactNode;
 }) {
   const classes = cn(
     "mf-btn-forge",
     compact && "mf-btn-forge-compact",
+    !showLogo && "mf-btn-forge-no-logo",
     className
   );
   const content = (
     <>
-      <img
-        src="/redesign/grafiken/glutkranz-klein-hell.svg"
-        alt=""
-        aria-hidden="true"
-        className="mf-cta-logo"
-      />
+      {showLogo && (
+        <img
+          src="/redesign/grafiken/glutkranz-klein-hell.svg"
+          alt=""
+          aria-hidden="true"
+          className="mf-cta-logo"
+        />
+      )}
       <span>{children}</span>
     </>
   );
