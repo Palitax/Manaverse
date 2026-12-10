@@ -136,10 +136,10 @@ export function GlutkranzMuehle({
           {/* Ebene 2 (Zentrum): Kontinuierlich rotierendes 3D-Glutkranz-Rad + Glüh-Risse */}
           <div className="mf-muehle-plane mf-muehle-plane-wheel">
             <div className="rad" style={{ position: "absolute", inset: 0 }}>
-              <img src="/redesign/grafiken/rad-holz.webp?v=3" alt="" />
+              <img src="/redesign/grafiken/rad-holz.webp?v=4" alt="" />
               <img
                 className="glimm"
-                src="/redesign/grafiken/rad-glut.webp?v=3"
+                src="/redesign/grafiken/rad-glut.webp?v=4"
                 alt=""
                 style={{ mixBlendMode: "screen" }}
               />
