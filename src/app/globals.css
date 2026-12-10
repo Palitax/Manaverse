@@ -294,7 +294,7 @@
     inset: 3px;
     z-index: -1;
     border-radius: inherit;
-    background: #1D1426;
+    background: var(--mf-forge-btn-bg, #1D1426);
   }
 
   .mf-btn-forge .mf-cta-logo {

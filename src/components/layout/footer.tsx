@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ManaforgeLockup } from "@/components/brand/manaforge-brand";
+import { cn } from "@/lib/utils";
 
 const FOOTER_LINKS = [
   { label: "Verkaufen", href: "/sell" },
@@ -11,8 +13,16 @@ const FOOTER_LINKS = [
 ];
 
 export function Footer() {
+  const pathname = usePathname();
+  const isAuthPage = pathname === "/auth";
+
   return (
-    <footer className="bg-night mt-auto pt-10 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:py-12">
+    <footer
+      className={cn(
+        "mt-auto pt-10 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:py-12",
+        isAuthPage ? "bg-[#16171B]" : "bg-night"
+      )}
+    >
       <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           {/* Brand Lockup */}

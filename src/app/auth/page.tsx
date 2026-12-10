@@ -181,12 +181,12 @@ export default function AuthPage() {
   const isBusy = loading || oauthLoading !== null;
 
   return (
-    <div className="w-full min-h-[calc(100dvh-5rem)] bg-night flex items-center justify-center px-[clamp(1rem,4vw,4rem)] py-[clamp(1.25rem,3.5vh,3.25rem)] overflow-x-clip">
+    <div className="w-full min-h-[calc(100dvh-5rem)] bg-[#16171B] [--mf-forge-btn-bg:#16171B] flex items-center justify-center px-[clamp(1rem,4vw,4rem)] py-[clamp(1.25rem,3.5vh,3.25rem)] overflow-x-clip">
       <section
         aria-labelledby="auth-heading"
         className="w-full max-w-[1520px] mx-auto"
       >
-        {/* Vollflächig responsives 2-Spalten-Stage-Layout ohne Gradient-Box */}
+        {/* Vollflächig responsives 2-Spalten-Stage-Layout auf dunklem Anthrazitgrau */}
         <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1.18fr)_minmax(380px,0.82fr)] gap-[clamp(1.75rem,4vw,4.5rem)] items-center">
           {/* Bühne links (Desktop) / oben (Mobil & Tablet): Riesiger drehender Glutkranz im Vordergrund */}
           <div className="w-full flex flex-col items-center justify-center gap-[clamp(1.25rem,2.5vh,2.25rem)]">
@@ -195,7 +195,7 @@ export default function AuthPage() {
             </div>
 
             {/* 4-Facetten-Vorteile auf Desktop unterhalb des großen Logos */}
-            <div className="hidden lg:block w-full max-w-[min(560px,92%)] rounded-[28px] bg-anvil/60 border border-seam/70 p-5 xl:p-6">
+            <div className="hidden lg:block w-full max-w-[min(560px,92%)] rounded-[28px] bg-[#1F2127] border border-[#2F323B] p-5 xl:p-6">
               <div className="grid grid-cols-2 gap-x-6 gap-y-4">
                 {AUTH_FEATURES.map((feat) => (
                   <div key={feat.title} className="flex items-start gap-2.5">
@@ -216,12 +216,12 @@ export default function AuthPage() {
 
           {/* Rechte Spalte (Desktop) / Mitte (Mobil): Responsiv skalierendes Anmelde- & Registrierungs-Panel */}
           <div className="w-full flex flex-col items-center lg:items-end gap-5">
-            <div className="w-full max-w-[clamp(340px,94vw,520px)] lg:max-w-[clamp(420px,35vw,540px)] rounded-[clamp(24px,2.4vw,34px)] bg-anvil/90 border border-seam p-[clamp(1.25rem,2.5vw,2.5rem)] shadow-[0_24px_60px_rgba(8,4,16,0.55)] space-y-[clamp(1rem,1.8vh,1.4rem)]">
+            <div className="w-full max-w-[clamp(340px,94vw,520px)] lg:max-w-[clamp(420px,35vw,540px)] rounded-[clamp(24px,2.4vw,34px)] bg-[#1F2127] border border-[#2F323B] p-[clamp(1.25rem,2.5vw,2.5rem)] shadow-[0_24px_60px_rgba(0,0,0,0.48)] space-y-[clamp(1rem,1.8vh,1.4rem)]">
               {/* Pill-Segment Umschalter */}
               <div
                 role="tablist"
                 aria-label="Anmelden oder Registrieren"
-                className="rounded-full bg-night border border-seam/80 p-1 grid grid-cols-2 gap-1"
+                className="rounded-full bg-[#16171B] border border-[#2F323B] p-1 grid grid-cols-2 gap-1"
               >
                 <button
                   type="button"
@@ -296,7 +296,7 @@ export default function AuthPage() {
                   type="button"
                   onClick={handleApple}
                   disabled={isBusy}
-                  className="md:hidden w-full min-h-[48px] px-5 rounded-full bg-night/60 hover:bg-night border border-seam-strong text-bone text-sm font-bold inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer disabled:opacity-45"
+                  className="md:hidden w-full min-h-[48px] px-5 rounded-full bg-[#16171B]/80 hover:bg-[#272A32] border border-[#3B3F4A] text-bone text-sm font-bold inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer disabled:opacity-45"
                 >
                   {oauthLoading === "apple" ? (
                     <Loader2 className="w-5 h-5 animate-spin text-bone" />
@@ -310,7 +310,7 @@ export default function AuthPage() {
                   type="button"
                   onClick={handleGoogle}
                   disabled={isBusy}
-                  className="w-full min-h-[48px] px-5 rounded-full bg-night/60 hover:bg-night border border-seam-strong text-bone text-sm font-bold inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer disabled:opacity-45"
+                  className="w-full min-h-[48px] px-5 rounded-full bg-[#16171B]/80 hover:bg-[#272A32] border border-[#3B3F4A] text-bone text-sm font-bold inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer disabled:opacity-45"
                 >
                   {oauthLoading === "google" ? (
                     <Loader2 className="w-5 h-5 animate-spin text-bone" />
@@ -323,23 +323,23 @@ export default function AuthPage() {
 
               {/* Trenner */}
               <div className="relative flex items-center justify-center py-0.5">
-                <div className="border-t border-seam w-full" />
-                <span className="bg-anvil px-3 text-xs text-subtle whitespace-nowrap">
+                <div className="border-t border-[#2F323B] w-full" />
+                <span className="bg-[#1F2127] px-3 text-xs text-subtle whitespace-nowrap">
                   oder mit E-Mail
                 </span>
-                <div className="border-t border-seam w-full" />
+                <div className="border-t border-[#2F323B] w-full" />
               </div>
 
               <div aria-live="polite" className="space-y-2 empty:hidden">
                 {errorMsg && (
-                  <div className="p-3.5 rounded-2xl bg-night border border-error/60 text-error text-xs flex items-start gap-2 toast-enter">
+                  <div className="p-3.5 rounded-2xl bg-[#16171B] border border-error/60 text-error text-xs flex items-start gap-2 toast-enter">
                     <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                     <span>{errorMsg}</span>
                   </div>
                 )}
 
                 {successMsg && (
-                  <div className="p-3.5 rounded-2xl bg-night border border-trade/60 text-trade text-xs flex items-start gap-2 toast-enter">
+                  <div className="p-3.5 rounded-2xl bg-[#16171B] border border-trade/60 text-trade text-xs flex items-start gap-2 toast-enter">
                     <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
                     <span>{successMsg}</span>
                   </div>
@@ -371,7 +371,7 @@ export default function AuthPage() {
                         setUsername(e.target.value.replace(/\s+/g, "_"))
                       }
                       placeholder="Mia_TCG"
-                      className="w-full min-h-[48px] px-4 rounded-[16px] bg-night border border-seam focus:border-bone text-base sm:text-sm text-bone placeholder:text-subtle outline-none transition-colors"
+                      className="w-full min-h-[48px] px-4 rounded-[16px] bg-[#16171B] border border-[#2F323B] focus:border-bone text-base sm:text-sm text-bone placeholder:text-subtle outline-none transition-colors"
                     />
                   </div>
                 )}
@@ -396,7 +396,7 @@ export default function AuthPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@beispiel.de"
-                    className="w-full min-h-[48px] px-4 rounded-[16px] bg-night border border-seam focus:border-bone text-base sm:text-sm text-bone placeholder:text-subtle outline-none transition-colors"
+                    className="w-full min-h-[48px] px-4 rounded-[16px] bg-[#16171B] border border-[#2F323B] focus:border-bone text-base sm:text-sm text-bone placeholder:text-subtle outline-none transition-colors"
                   />
                 </div>
 
@@ -424,7 +424,7 @@ export default function AuthPage() {
                         ? "Mindestens 6 Zeichen"
                         : "Dein Passwort"
                     }
-                    className="w-full min-h-[48px] px-4 rounded-[16px] bg-night border border-seam focus:border-bone text-base sm:text-sm text-bone placeholder:text-subtle outline-none transition-colors"
+                    className="w-full min-h-[48px] px-4 rounded-[16px] bg-[#16171B] border border-[#2F323B] focus:border-bone text-base sm:text-sm text-bone placeholder:text-subtle outline-none transition-colors"
                   />
                   {tab === "login" && !resetSent && (
                     <div className="flex justify-end pt-0.5">
@@ -488,7 +488,7 @@ export default function AuthPage() {
             </div>
 
             {/* 4-Facetten-Vorteile auf Mobil & Tablet kompakt unterhalb des Formulars */}
-            <div className="lg:hidden w-full max-w-[clamp(340px,94vw,520px)] rounded-[24px] bg-anvil/55 border border-seam/70 p-4 sm:p-5">
+            <div className="lg:hidden w-full max-w-[clamp(340px,94vw,520px)] rounded-[24px] bg-[#1F2127] border border-[#2F323B] p-4 sm:p-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {AUTH_FEATURES.map((feat) => (
                   <div key={feat.title} className="flex items-start gap-2.5">

@@ -67,7 +67,12 @@ export function Navbar() {
   const isProfileSetupPage = pathname === "/profile/setup";
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-night/95 backdrop-blur-md">
+    <header
+      className={cn(
+        "sticky top-0 z-40 w-full backdrop-blur-md",
+        isAuthPage ? "bg-[#16171B]/95" : "bg-night/95"
+      )}
+    >
       <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
         {/* Brand Lockup — Offizieller Glutkranz klein (44 px) + Manaforge */}
         <Link
