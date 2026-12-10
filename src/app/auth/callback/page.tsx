@@ -20,9 +20,21 @@ export default function AuthCallbackPage() {
 
     const finalizeRedirect = (session: any) => {
       if (typeof window !== "undefined") {
+        const params = new URLSearchParams(window.location.search);
+        const nextParam = params.get("next");
+        const safeNext =
+          nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//")
+            ? nextParam
+            : null;
+
         if (session?.user?.app_metadata?.provider === "discord") {
           sessionStorage.setItem("manaforge_discord_welcome", "true");
-          router.replace("/?discord_welcome=1");
+          router.replace(safeNext || "/?discord_welcome=1");
+          return;
+        }
+
+        if (safeNext) {
+          router.replace(safeNext);
           return;
         }
       }

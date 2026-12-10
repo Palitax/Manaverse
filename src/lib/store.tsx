@@ -180,8 +180,7 @@ interface StoreContextType {
 
 const StoreContext = createContext<StoreContextType | undefined>(undefined);
 
-const DEFAULT_AVATAR =
-  "https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=150&auto=format&fit=crop&q=80";
+const DEFAULT_AVATAR = "/redesign/grafiken/av-glutkopf.webp";
 const LUFFY_AVATAR =
   "https://images.unsplash.com/photo-1578632767115-351597cf2477?w=150&auto=format&fit=crop&q=80";
 
@@ -216,6 +215,7 @@ function mapDBProfileToUserProfile(p: any, email?: string): UserProfile {
     id: p.id,
     username: p.username || (isLuffy ? "all_out_luffy" : "Sammler"),
     avatarUrl: p.avatar_url || (isLuffy ? LUFFY_AVATAR : DEFAULT_AVATAR),
+    avatarFrame: (p.avatar_frame as AvatarFrameId | undefined) || undefined,
     role,
     verified: isLuffy ? true : Boolean(p.verified),
     dealsCount: p.deals_count || (isLuffy ? 18 : 0),
@@ -773,7 +773,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       }
 
       const redirectUrl =
-        typeof window !== "undefined" ? `${window.location.origin}/auth/callback` : undefined;
+        typeof window !== "undefined"
+          ? `${window.location.origin}/auth/callback?next=/profile/setup`
+          : undefined;
 
       const { data, error } = await withAuthTimeout(
         supabase.auth.signUp({
@@ -1310,16 +1312,20 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
     if (isSupabaseConfigured && supabase) {
       try {
-        await supabase
-          .from("profiles")
-          .update({
-            username: data.username,
-            avatar_url: data.avatarUrl,
-            bio: data.bio,
-            whatnot_username: data.whatnotUsername,
-            discord_username: data.discordUsername,
-          })
-          .eq("id", currentUser.id);
+        const updatePayload: Record<string, unknown> = {};
+        if (data.username !== undefined) updatePayload.username = data.username;
+        if (data.avatarUrl !== undefined) updatePayload.avatar_url = data.avatarUrl;
+        if (data.avatarFrame !== undefined) updatePayload.avatar_frame = data.avatarFrame;
+        if (data.bio !== undefined) updatePayload.bio = data.bio;
+        if (data.whatnotUsername !== undefined) updatePayload.whatnot_username = data.whatnotUsername;
+        if (data.discordUsername !== undefined) updatePayload.discord_username = data.discordUsername;
+
+        if (Object.keys(updatePayload).length > 0) {
+          await supabase
+            .from("profiles")
+            .update(updatePayload)
+            .eq("id", currentUser.id);
+        }
       } catch (err) {
         console.error("Supabase updateProfile error:", err);
       }
