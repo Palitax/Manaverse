@@ -26,13 +26,50 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
+const SITE_URL = "https://manacardsplus.com";
+const SITE_TITLE = "Manacards+ — Von der Community. Für die Community.";
+const SITE_DESCRIPTION =
+  "Besser als jede WhatsApp-Gruppe: Verkaufen, kaufen, tauschen und suchen an einem Ort. Deine Anzeige bleibt auf Manacards+ dauerhaft aktuell — ganz ohne ständiges Reposten.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Manacards+ — Von der Community. Für die Community.",
+    default: SITE_TITLE,
     template: "%s | Manacards+",
   },
-  description:
-    "Besser als jede WhatsApp-Gruppe: Verkaufen, kaufen, tauschen und suchen an einem Ort. Deine Anzeige bleibt auf Manacards+ dauerhaft aktuell — ganz ohne ständiges Reposten.",
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "de_DE",
+    url: SITE_URL,
+    siteName: "Manacards+",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: "/og-image.jpg",
+        secureUrl: `${SITE_URL}/og-image.jpg`,
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: "Manacards+ — Glühendes Glutkranz-Holzrad",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: "/og-image.jpg",
+        alt: "Manacards+ — Glühendes Glutkranz-Holzrad",
+      },
+    ],
+  },
   icons: {
     icon: [
       { url: "/redesign/grafiken/glutkranz-klein-hell.svg", type: "image/svg+xml" },

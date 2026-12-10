@@ -112,7 +112,7 @@ export function ManaCardsWordmark({
 
 /**
  * Offizieller Manacards+ Lockup (Kopf- & Fußzeile)
- * Glutkranz-Symbol (44 px im Header, 34 px im Footer) + neues Manacards+ Wortmarken-Logo.
+ * Glutkranz-Symbol optisch passend zur Versalhöhe des Manacards+ Wortmarken-Logos skaliert.
  */
 export function ManaCardsLockup({
   size = "header",
@@ -134,8 +134,7 @@ export function ManaCardsLockup({
   return (
     <span
       className={cn(
-        "inline-flex items-center select-none",
-        isFooter ? "gap-2" : "gap-2 sm:gap-2.5",
+        "inline-flex items-center select-none gap-1.5 sm:gap-2",
         className
       )}
     >
@@ -143,13 +142,13 @@ export function ManaCardsLockup({
         src={swirlSrc}
         alt=""
         aria-hidden="true"
-        width={isFooter ? 34 : 44}
-        height={isFooter ? 34 : 44}
+        width={isFooter ? 22 : 27}
+        height={isFooter ? 22 : 27}
         className={cn(
           "shrink-0 select-none object-contain",
           isFooter
-            ? "w-[30px] h-[30px] sm:w-[34px] sm:h-[34px]"
-            : "w-[36px] h-[36px] sm:w-[44px] sm:h-[44px]"
+            ? "w-[20px] h-[20px] sm:w-[22px] sm:h-[22px]"
+            : "w-[22px] h-[22px] sm:w-[27px] sm:h-[27px]"
         )}
       />
       <img

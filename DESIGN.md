@@ -6,7 +6,7 @@ Verbindliche Design-Spezifikation für **Manacards+** (Community- & TCG-Marktpla
 
 ## 1. Visual Theme & Atmosphere
 - **Polarität:** Weicher, dunkler Look auf warmem Violett-Schwarz (**Hintergrund** `#1D1426`) und **Kartenfläche** `#2B1F38`, kombiniert mit den fünf körnigen Original-Verlaufsbildern (`licht-hero`, `licht-verkaufen`, `licht-kaufen`, `licht-tauschen`, `licht-gesucht`) mit `object-fit: cover`.
-- **Markenzeichen:** Der **Glutkranz** (`glutkranz-klein-hell.svg` in 44 px im Header und 34 px im Footer & Glut-Button, `glutkranz-hell.svg` für Großdarstellungen) kombiniert mit dem offiziellen **Manacards+ Wortmarken-Logo** (`manacards-plus-logo.webp`) sowie das **animierte 6-Ebenen-Mühlrad** (`GlutkranzMuehle`: `rauch-1/2`, 80 s drehendes `rad-holz` + atmendes `rad-glut`, aufsteigende `funken-1/2`) hinter dem Kartenfächer im Hero und auf `/auth`.
+- **Markenzeichen:** Der **Glutkranz** (`glutkranz-klein-hell.svg`, optisch passend zum Schriftzug in 22/27 px im Header und 20/22 px im Footer sowie im Glut-Button; `glutkranz-hell.svg` für Großdarstellungen) kombiniert mit dem offiziellen **Manacards+ Wortmarken-Logo** (`manacards-plus-logo.webp`), das Open-Graph-Vorschaubild (`/og-image.jpg`, `1200×630` JPEG mit glühendem Holzrad) sowie das **animierte 6-Ebenen-Mühlrad** (`GlutkranzMuehle`: `rauch-1/2`, 80 s drehendes `rad-holz` + atmendes `rad-glut`, aufsteigende `funken-1/2`) hinter dem Kartenfächer im Hero und auf `/auth`.
 
 ---
 
