@@ -210,7 +210,7 @@ export async function generateSlabImageBuffer(
 
   const displayDiscord = discordUsername
     ? `@${discordUsername.replace(/^@/, "")}`
-    : "@manaforge";
+    : "@manacards";
 
   // Exact 1:1 replica of the Acrylic Slab Card UI from the Manaforge app
   const slabElement = (

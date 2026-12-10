@@ -359,7 +359,7 @@ export function BoosterRipModal() {
       <div className="absolute top-4 sm:top-6 inset-x-0 mx-auto max-w-md text-center z-40 px-4 pointer-events-none">
         <div className="inline-flex items-center gap-2 px-3.5 py-2 bg-anvil border border-seam font-mono text-[11px] uppercase tracking-[0.06em] text-bone">
           <CrystalMark size={16} variant="solid-light" />
-          <span>Manaforge Booster</span>
+          <span>ManaCards+ Booster</span>
           <span className="text-subtle">·</span>
           {availableBoosters > 0 ? (
             <span className="text-buy">{availableBoosters} bereit</span>
@@ -387,7 +387,7 @@ export function BoosterRipModal() {
             <div className="space-y-2">
               <h3 className="mf-h2 text-lg text-bone">Mit Discord anmelden</h3>
               <p className="text-xs text-muted leading-relaxed">
-                Verbinde dein Discord-Konto und schalte deinen ersten Manaforge-Booster frei.
+                Verbinde dein Discord-Konto und schalte deinen ersten ManaCards+-Booster frei.
               </p>
             </div>
             <button
@@ -491,7 +491,7 @@ export function BoosterRipModal() {
                     <div className="absolute w-[210px] sm:w-[250px] h-[315px] sm:h-[375px] overflow-hidden border border-seam-strong bg-anvil animate-card-emerge-left z-20">
                       <img
                         src="/manaforge-card-back.png"
-                        alt="Manaforge Kartenstapel"
+                        alt="ManaCards+ Kartenstapel"
                         className="w-full h-full object-cover"
                       />
                     </div>
@@ -499,7 +499,7 @@ export function BoosterRipModal() {
                     <div className="absolute w-[210px] sm:w-[250px] h-[315px] sm:h-[375px] overflow-hidden border border-seam-strong bg-anvil animate-card-emerge-right z-20">
                       <img
                         src="/manaforge-card-back.png"
-                        alt="Manaforge Kartenstapel"
+                        alt="ManaCards+ Kartenstapel"
                         className="w-full h-full object-cover"
                       />
                     </div>
@@ -575,7 +575,7 @@ export function BoosterRipModal() {
                 >
                   <img
                     src="/manaforge-card-back.png"
-                    alt="Manaforge Rückseite"
+                    alt="ManaCards+ Rückseite"
                     className="w-full h-full object-cover"
                   />
                 </div>

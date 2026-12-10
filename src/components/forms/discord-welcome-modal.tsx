@@ -23,7 +23,7 @@ import {
   MODAL_PANEL,
 } from "@/lib/design-system";
 import { Portal } from "@/components/ui/portal";
-import { CrystalMark, DiscordIcon } from "@/components/brand/manaforge-brand";
+import { CrystalMark, DiscordIcon, ManaCardsWordmark } from "@/components/brand/manaforge-brand";
 import confetti from "canvas-confetti";
 
 const AVATAR_PRESETS = [
@@ -121,7 +121,7 @@ export function DiscordWelcomeModal() {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Willkommen bei Manaforge"
+        aria-label="Willkommen bei ManaCards+"
         onClick={handleClose}
         className={cn(MODAL_OVERLAY, "z-[9999] overlay-fade")}
       >
@@ -155,7 +155,9 @@ export function DiscordWelcomeModal() {
               <span>Mit Discord verbunden</span>
             </div>
 
-            <h2 className="mf-h2 text-2xl text-bone">Willkommen bei Manaforge</h2>
+            <h2 className="mf-h2 text-2xl text-bone">
+              Willkommen bei <ManaCardsWordmark className="text-2xl" />
+            </h2>
             <p className="text-xs text-muted leading-relaxed">
               Dein Discord-Konto ist verknüpft. Passe jetzt Trainer-Name, Bio und Profilbild an.
             </p>
@@ -171,7 +173,7 @@ export function DiscordWelcomeModal() {
                 <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-sell block">
                   DISCORD-BONUS
                 </span>
-                <h3 className="text-sm font-bold text-bone">1x Gratis Manaforge Booster</h3>
+                <h3 className="text-sm font-bold text-bone">1x Gratis ManaCards+ Booster</h3>
                 <p className="text-[11px] text-muted">Digital öffnen und Mana-Punkte sammeln.</p>
               </div>
             </div>

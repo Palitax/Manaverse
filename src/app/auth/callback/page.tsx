@@ -106,7 +106,7 @@ export default function AuthCallbackPage() {
             <div className="w-10 h-10 border-2 border-seam border-t-bone animate-spin mx-auto" />
             <h2 className="mf-h2 text-lg text-bone">Anmeldung läuft …</h2>
             <p className="text-xs text-muted leading-relaxed">
-              Dein Profil wird mit Manaforge synchronisiert. Du wirst gleich weitergeleitet.
+              Dein Profil wird mit ManaCards+ synchronisiert. Du wirst gleich weitergeleitet.
             </p>
           </>
         )}

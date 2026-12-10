@@ -28,7 +28,7 @@ export function Footer() {
           {/* Brand Lockup */}
           <Link
             href="/"
-            aria-label="Manaforge Startseite"
+            aria-label="ManaCards+ Startseite"
             className="inline-flex items-center self-start rounded-full"
           >
             <ManaforgeLockup markSize={34} textClassName="text-[19px] sm:text-[21px]" />
@@ -57,7 +57,7 @@ export function Footer() {
 
           {/* Byline */}
           <p className="text-[14px] md:text-[13px] text-bone/75 font-medium">
-            by Manacards, 2026
+            by ManaCards, 2026
           </p>
         </div>
       </div>

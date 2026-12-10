@@ -24,7 +24,7 @@ export function getVerificationTier(dealsCount: number): VerificationTierInfo {
     return {
       level: 5,
       title: "Legende",
-      subtitle: "Höchste Verifizierungsstufe auf Manaforge",
+      subtitle: "Höchste Verifizierungsstufe auf ManaCards+",
       badgeLabel: "STUFE 05 // LEGENDE",
       minDeals: 100,
       nextTierDeals: null,
@@ -98,7 +98,7 @@ export function getVerificationTier(dealsCount: number): VerificationTierInfo {
   return {
     level: 0,
     title: "Anwärter",
-    subtitle: "Ab 3 abgeschlossenen Deals erhältst du das Manaforge-Siegel",
+    subtitle: "Ab 3 abgeschlossenen Deals erhältst du das ManaCards+-Siegel",
     badgeLabel: "STUFE 00 // ANWÄRTER",
     minDeals: 0,
     nextTierDeals: 3,

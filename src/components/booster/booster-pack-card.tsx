@@ -137,7 +137,7 @@ export function BoosterPackCard({
           <div className="absolute inset-0 z-[5] pointer-events-none">
             <img
               src="/manaforge-booster.png"
-              alt="Manaforge Booster Pack"
+              alt="ManaCards+ Booster Pack"
               className="w-full h-full object-cover object-center pointer-events-none"
             />
           </div>
@@ -152,7 +152,7 @@ export function BoosterPackCard({
         >
           <img
             src="/manaforge-booster.png"
-            alt="Manaforge Booster Korpus"
+            alt="ManaCards+ Booster Korpus"
             className="w-full h-full object-cover object-center pointer-events-none"
           />
 
@@ -191,7 +191,7 @@ export function BoosterPackCard({
           <div className="w-full h-full overflow-hidden relative">
             <img
               src="/manaforge-booster.png"
-              alt="Manaforge Booster Deckel"
+              alt="ManaCards+ Booster Deckel"
               className="absolute top-0 left-0 w-full object-cover object-top pointer-events-none"
               style={{ height: "649.35%" }}
             />

@@ -1057,7 +1057,7 @@ export function CollectorSlabCard({
                       rows={4}
                       value={contactMessage}
                       onChange={(e) => setContactMessage(e.target.value)}
-                      placeholder={`Hallo ${seller.username}, ich interessiere mich für deine Karte „${slabTitle.cleanName}“ auf Manaforge. Ist sie noch verfügbar?`}
+                      placeholder={`Hallo ${seller.username}, ich interessiere mich für deine Karte „${slabTitle.cleanName}“ auf ManaCards+. Ist sie noch verfügbar?`}
                       className={cn(INPUT_BASE, "p-3 text-xs")}
                     />
                     <p className="text-[11px] text-subtle mt-1.5">
@@ -1080,7 +1080,7 @@ export function CollectorSlabCard({
                         setIsSendingContact(true);
                         const text =
                           contactMessage.trim() ||
-                          `Hallo ${seller.username}, ich interessiere mich für deine Karte „${slabTitle.cleanName}“ auf Manaforge. Ist sie noch verfügbar?`;
+                          `Hallo ${seller.username}, ich interessiere mich für deine Karte „${slabTitle.cleanName}“ auf ManaCards+. Ist sie noch verfügbar?`;
                         try {
                           await navigator.clipboard.writeText(text);
                         } catch {

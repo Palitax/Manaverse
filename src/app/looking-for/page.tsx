@@ -17,7 +17,7 @@ import {
   CircularFlagBadge,
   getLanguageCode,
 } from "@/components/ui/language-tag";
-import { ForgeCta, SwirlMark } from "@/components/brand/manaforge-brand";
+import { ForgeCta, SwirlMark, ManaCardsWordmark } from "@/components/brand/manaforge-brand";
 import { Portal } from "@/components/ui/portal";
 import { toast } from "@/components/ui/toast";
 import {
@@ -119,7 +119,7 @@ function WantFormFields({
     <div className="rounded-[18px] bg-night border border-seam/70 p-3.5 space-y-2.5">
       <div className="flex items-center gap-2">
         <SwirlMark size={20} variant="light" />
-        <span className="text-xs font-extrabold text-bone">Manaforge</span>
+        <ManaCardsWordmark className="text-xs font-extrabold text-bone" />
       </div>
       <div className="rounded-[14px] bg-anvil/90 p-2.5 flex items-center gap-3">
         <img

@@ -66,10 +66,55 @@ export function SwirlMark({
 export const CrystalMark = SwirlMark;
 
 /**
- * Horizontaler Manaforge Lockup (Kopf- & Fußzeile)
- * Offizieller Glutkranz klein (44 px im Header) + Gabarito Bold Wortmarke.
+ * Wortmarke „ManaCards“ mit leuchtendem, pulsierend weißem Plus (+)
+ * leicht schräg oben rechts über dem „s“.
  */
-export function ManaforgeLockup({
+export function ManaCardsWordmark({
+  variant = "light",
+  pulsing = true,
+  className,
+}: {
+  variant?: "light" | "facets" | "dark";
+  pulsing?: boolean;
+  className?: string;
+}) {
+  const isDarkInk = variant === "dark";
+  return (
+    <span
+      className={cn(
+        "relative inline-flex items-baseline font-display font-extrabold tracking-[-0.025em] leading-none pr-[0.58em] select-none",
+        isDarkInk ? "text-night" : "text-bone",
+        className
+      )}
+    >
+      <span>ManaCards</span>
+      <span className="sr-only">+</span>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 16 16"
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute -top-[0.34em] right-[0.02em] w-[0.54em] h-[0.54em] shrink-0",
+          pulsing ? "mc-brand-plus" : "mc-brand-plus-static"
+        )}
+      >
+        <path
+          d="M8 2.5V13.5M2.5 8H13.5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3.2"
+          strokeLinecap="round"
+        />
+      </svg>
+    </span>
+  );
+}
+
+/**
+ * Horizontaler ManaCards+ Lockup (Kopf- & Fußzeile)
+ * Offizieller Glutkranz klein (44 px im Header) + Gabarito Bold Wortmarke mit leuchtendem Plus.
+ */
+export function ManaCardsLockup({
   markSize = 44,
   variant = "light",
   className,
@@ -84,18 +129,16 @@ export function ManaforgeLockup({
   return (
     <span className={cn("inline-flex items-center gap-2.5 select-none", className)}>
       <SwirlMark size={markSize} variant={isDarkInk ? "dark" : "light"} />
-      <span
-        className={cn(
-          "font-display font-extrabold tracking-[-0.025em] leading-none text-[22px] sm:text-[24px]",
-          isDarkInk ? "text-night" : "text-bone",
-          textClassName
-        )}
-      >
-        Manaforge
-      </span>
+      <ManaCardsWordmark
+        variant={variant}
+        className={cn("text-[22px] sm:text-[24px]", textClassName)}
+      />
     </span>
   );
 }
+
+/** Abwärtskompatibler Alias */
+export const ManaforgeLockup = ManaCardsLockup;
 
 /**
  * Körniges Original-Verlaufsbild mit object-fit: cover absolut hinter dem Inhalt.

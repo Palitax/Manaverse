@@ -1,4 +1,4 @@
-import { SwirlMark, ForgeCta, SectionBackdrop } from "@/components/brand/manaforge-brand";
+import { SwirlMark, ForgeCta, SectionBackdrop, ManaCardsWordmark } from "@/components/brand/manaforge-brand";
 
 export function SeekSection() {
   return (
@@ -64,14 +64,14 @@ export function SeekSection() {
               #gesucht
             </p>
 
-            {/* Manaforge Bot Post */}
+            {/* ManaCards+ Bot Post */}
             <div className="flex items-start gap-3">
               <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5">
                 <SwirlMark size={26} variant="light" />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="font-bold text-[13.5px] text-bone leading-tight">
-                  Manaforge
+                  <ManaCardsWordmark className="text-[13.5px] font-bold" />
                 </p>
                 <div className="mt-1.5 rounded-2xl bg-[#2B1F38] p-2.5 flex items-center gap-3">
                   <img

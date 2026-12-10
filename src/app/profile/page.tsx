@@ -88,7 +88,7 @@ export default function ProfilePage() {
           </div>
 
           <div className="space-y-2">
-            <span className="mf-label text-muted block">MANAFORGE // PROFIL</span>
+            <span className="mf-label text-muted block">MANACARDS+ // PROFIL</span>
             <h1 className="mf-h2 text-2xl text-bone">Dein Sammler-Profil</h1>
             <p className="text-xs text-muted leading-relaxed">
               Melde dich an, um deine Inserate, bestätigten Deals und dein Discord-Profil zu
@@ -361,12 +361,12 @@ export default function ProfilePage() {
         )}
       </section>
 
-      {/* 3. MANAFORGE BOOSTER ARENA */}
+      {/* 3. MANACARDS+ BOOSTER ARENA */}
       <section className="p-6 sm:p-8 rounded-[32px] bg-anvil border border-seam/70 space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-seam">
           <div>
             <span className="mf-label text-sell block">COMMUNITY-BONUS</span>
-            <h2 className="mf-h2 text-2xl text-bone mt-0.5">Manaforge Booster</h2>
+            <h2 className="mf-h2 text-2xl text-bone mt-0.5">ManaCards+ Booster</h2>
             <p className="text-xs sm:text-sm text-muted max-w-xl mt-1 leading-relaxed">
               Alle 24 Stunden ein kostenloser digitaler Booster für dein Mana-Guthaben.
             </p>
@@ -641,7 +641,7 @@ export default function ProfilePage() {
 
           <p className="text-xs text-muted leading-relaxed">
             Sobald beide Parteien einen Deal als abgeschlossen bestätigen, steigt euer Zähler. Ab 3
-            Deals wird das Manaforge-Siegel vergeben.
+            Deals wird das ManaCards+-Siegel vergeben.
           </p>
 
           <div className="space-y-3 pt-1">

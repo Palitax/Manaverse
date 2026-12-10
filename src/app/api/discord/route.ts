@@ -15,35 +15,35 @@ const channelConfig: Record<
   }
 > = {
   sell: {
-    botName: "Manaforge · Kaufen",
+    botName: "ManaCards+ · Kaufen",
     avatarUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png",
     color: 6079204, // #5CC2E4 (02 // Buy / Kaufen Facet)
     badge: "#KAUFEN · NEUES INSERAT",
     channelTag: "02 // KAUFEN",
   },
   trade: {
-    botName: "Manaforge · Tauschen",
+    botName: "ManaCards+ · Tauschen",
     avatarUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/master-ball.png",
     color: 11969266, // #B6A2F2 (03 // Trade / Tauschen Facet)
     badge: "#TAUSCHEN · 1:1 TAUSCH",
     channelTag: "03 // TAUSCHEN",
   },
   looking_for: {
-    botName: "Manaforge · Gesucht",
+    botName: "ManaCards+ · Gesucht",
     avatarUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/great-ball.png",
     color: 7656346, // #74D39A (04 // Seek / Gesucht Facet)
     badge: "#GESUCHT · GESUCH",
     channelTag: "04 // GESUCHT",
   },
   bulk: {
-    botName: "Manaforge · Ankauf",
+    botName: "ManaCards+ · Ankauf",
     avatarUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/ultra-ball.png",
     color: 15249756, // #E8B15C (01 // Sell / Verkaufen Facet)
     badge: "#VERKAUFEN · ANKAUF",
     channelTag: "01 // VERKAUFEN",
   },
   test: {
-    botName: "Manaforge · System",
+    botName: "ManaCards+ · System",
     avatarUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/safari-ball.png",
     color: 15298622, // #E9703E (Ember)
     badge: "SYSTEM · VERBINDUNGSTEST",
@@ -183,8 +183,8 @@ export async function POST(request: Request) {
             : undefined,
           footer: {
             text: slabBuffer
-              ? "Manaforge Collector Slab • Echtheitszertifiziert"
-              : "Manaforge Community • Pokémon TCG Hub",
+              ? "ManaCards+ Collector Slab • Echtheitszertifiziert"
+              : "ManaCards+ Community • Pokémon TCG Hub",
           },
           timestamp: new Date().toISOString(),
         }

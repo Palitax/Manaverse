@@ -224,7 +224,7 @@ function mapDBProfileToUserProfile(p: any, email?: string): UserProfile {
     bio:
       p.bio ||
       (isLuffy
-        ? "Manaforge Administrator · Whatnot: all_out_luffy · Discord: @freakyfamous#0"
+        ? "ManaCards+ Administrator · Whatnot: all_out_luffy · Discord: @freakyfamous#0"
         : undefined),
     createdAt: p.created_at || new Date().toISOString(),
     email,
@@ -1438,7 +1438,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           channel,
           embed: {
             title: `[${typeLabel}] ${listing.name}`,
-            description: listing.description || "Neues Angebot auf Manaforge eingestellt.",
+            description: listing.description || "Neues Angebot auf ManaCards+ eingestellt.",
             color: embedColor,
             fields,
             image: firstHttpPhoto ? { url: firstHttpPhoto } : undefined,
@@ -1453,7 +1453,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             price: listing.price,
             estimatedTradeValue: listing.estimatedTradeValue,
             photoUrl: listing.photos[0],
-            username: listing.user?.username || "Manaforge Trainer",
+            username: listing.user?.username || "ManaCards+ Trainer",
             discordUsername:
               listing.showDiscordName === false ? undefined : listing.user?.discordUsername,
             avatarUrl: listing.user?.avatarUrl,

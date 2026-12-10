@@ -133,7 +133,7 @@ export default function AdminPage() {
     const sampleEmbeds: Record<string, any> = {
       sell: {
         title: "Nachtara VMAX #215/203 — Drachenwandel",
-        description: "Test-Inserat aus der Manaforge Admin-Zentrale.",
+        description: "Test-Inserat aus der ManaCards+ Admin-Zentrale.",
         photoUrl: "/background-slabs/pokemon-umbreon-moonbreon.png",
         fields: [
           { name: "Zustand", value: "NM", inline: true },

@@ -28,11 +28,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Manaforge — Vier Facetten, eine Community",
-    template: "%s | Manaforge",
+    default: "ManaCards+ — Vier Facetten, eine Community",
+    template: "%s | ManaCards+",
   },
   description:
-    "Verkaufen, kaufen, tauschen und suchen: die Plattform für die Community von Manacards, direkt mit Discord verbunden.",
+    "Verkaufen, kaufen, tauschen und suchen: die Plattform für die Community von ManaCards, direkt mit Discord verbunden.",
   icons: {
     icon: [
       { url: "/redesign/grafiken/glutkranz-klein-hell.svg", type: "image/svg+xml" },
