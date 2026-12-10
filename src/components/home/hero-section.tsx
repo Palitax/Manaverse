@@ -40,18 +40,17 @@ export function HeroSection() {
         <div className="lg:col-span-6 space-y-5 sm:space-y-6">
           <h1
             id="hero-heading"
-            className="mf-display text-[clamp(44px,6.4vw,78px)] text-bone leading-[0.98]"
+            className="mf-display text-[clamp(36px,4.8vw,64px)] text-bone leading-[1.01]"
           >
-            Vier Facetten,
+            Von der Community.
             <br />
-            eine
-            <br />
-            Community.
+            Für die Community.
           </h1>
 
-          <p className="text-[16px] sm:text-[18px] text-bone/88 max-w-[440px] leading-[1.52]">
-            Verkaufen, kaufen, tauschen und suchen: die Plattform für die
-            Community von Manacards, direkt mit Discord verbunden.
+          <p className="text-[16px] sm:text-[18px] text-bone/88 max-w-[490px] leading-[1.52]">
+            Besser als jede WhatsApp-Gruppe: Verkaufen, kaufen, tauschen und
+            suchen an einem Ort. Deine Anzeige bleibt auf Manacards+ dauerhaft
+            aktuell — ganz ohne ständiges Reposten.
           </p>
 
           <div className="pt-1">

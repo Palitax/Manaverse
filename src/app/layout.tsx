@@ -28,11 +28,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Manacards+ — Vier Facetten, eine Community",
+    default: "Manacards+ — Von der Community. Für die Community.",
     template: "%s | Manacards+",
   },
   description:
-    "Verkaufen, kaufen, tauschen und suchen: die Plattform für die Community von Manacards, direkt mit Discord verbunden.",
+    "Besser als jede WhatsApp-Gruppe: Verkaufen, kaufen, tauschen und suchen an einem Ort. Deine Anzeige bleibt auf Manacards+ dauerhaft aktuell — ganz ohne ständiges Reposten.",
   icons: {
     icon: [
       { url: "/redesign/grafiken/glutkranz-klein-hell.svg", type: "image/svg+xml" },
