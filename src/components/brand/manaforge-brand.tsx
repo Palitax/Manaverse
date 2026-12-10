@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+export { GlutkranzMuehle } from "./glutkranz-muehle";
 
 /**
  * ==============================================================================
@@ -124,69 +125,6 @@ export function SectionBackdrop({
       fetchPriority={priority ? "high" : undefined}
       className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none !z-0"
     />
-  );
-}
-
-/**
- * Animiertes 6-Ebenen-Logo-Mühlrad (exakt nach Übergabe & beispiele.html).
- * 1. rauch-1.webp (steigt auf)
- * 2. .rad Wrapper (80s linear): rad-holz.webp + rad-glut.webp (mix-blend-mode: screen, glimmt)
- * 3. rauch-2.webp (versetzt, Opacity 0.6)
- * 4. funken-1.webp (steigt auf)
- * 5. funken-2.webp (versetzt)
- */
-export function GlutkranzMuehle({
-  variant = "hero",
-  className,
-}: {
-  variant?: "hero" | "auth";
-  className?: string;
-}) {
-  const isHero = variant === "hero";
-  const boxStyle: React.CSSProperties = isHero
-    ? { position: "absolute", aspectRatio: "1 / 1", width: "124%", left: "-12%", top: "-9%" }
-    : { position: "absolute", aspectRatio: "1 / 1", width: "114%", left: "-7%", top: "-7%" };
-
-  return (
-    <>
-      {/* Dunkler radialer Schatten nur über hellem Verlauf (Hero), nicht auf reinem #1D1426 */}
-      {isHero && (
-        <div
-          aria-hidden="true"
-          className="absolute pointer-events-none select-none"
-          style={{
-            ...boxStyle,
-            background:
-              "radial-gradient(closest-side, rgba(29,20,38,0.78), rgba(29,20,38,0.55) 55%, transparent)",
-          }}
-        />
-      )}
-      <div
-        className={cn("muehle pointer-events-none select-none", className)}
-        style={boxStyle}
-        role="img"
-        aria-label="Animiertes Manaforge-Glutkranz-Mühlrad"
-      >
-        <img className="rauch" src="/redesign/grafiken/rauch-1.webp" alt="" />
-        <div className="rad" style={{ position: "absolute", inset: 0 }}>
-          <img src="/redesign/grafiken/rad-holz.webp?v=2" alt="" />
-          <img
-            className="glimm"
-            src="/redesign/grafiken/rad-glut.webp?v=2"
-            alt=""
-            style={{ mixBlendMode: "screen" }}
-          />
-        </div>
-        <img
-          className="rauch r2"
-          src="/redesign/grafiken/rauch-2.webp"
-          alt=""
-          style={{ opacity: 0.6 }}
-        />
-        <img className="funken" src="/redesign/grafiken/funken-1.webp" alt="" />
-        <img className="funken f2" src="/redesign/grafiken/funken-2.webp" alt="" />
-      </div>
-    </>
   );
 }
 

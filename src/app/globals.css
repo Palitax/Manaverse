@@ -489,6 +489,72 @@
   }
 
   /* ============================================================================
+     3D-HOVER-PARALLAX FÜR DAS GLUTKRANZ-MÜHLRAD (behält 80s-Rotation bei)
+     ============================================================================ */
+  .mf-muehle-3d {
+    --mx: 0;
+    --my: 0;
+    --hover: 0;
+    perspective: 950px;
+  }
+
+  .mf-muehle-tilt {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform:
+      rotateX(calc(var(--my) * -14deg))
+      rotateY(calc(var(--mx) * 14deg))
+      scale(calc(1 + var(--hover) * 0.035));
+    will-change: transform;
+  }
+
+  .mf-muehle-plane {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .mf-muehle-plane-back {
+    transform: translate3d(
+      calc(var(--mx) * -14px),
+      calc(var(--my) * -14px),
+      -26px
+    );
+  }
+
+  .mf-muehle-plane-wheel {
+    transform: translate3d(
+      calc(var(--mx) * 10px),
+      calc(var(--my) * 10px),
+      24px
+    );
+    filter: drop-shadow(
+      calc(var(--mx) * -14px)
+      calc(var(--my) * -14px + 18px)
+      26px
+      rgba(0, 0, 0, 0.58)
+    );
+  }
+
+  .mf-muehle-plane-smoke {
+    transform: translate3d(
+      calc(var(--mx) * 18px),
+      calc(var(--my) * 18px),
+      40px
+    );
+  }
+
+  .mf-muehle-plane-sparks {
+    transform: translate3d(
+      calc(var(--mx) * 28px),
+      calc(var(--my) * 28px),
+      62px
+    );
+  }
+
+  /* ============================================================================
      HERO 3-KARTEN-FÄCHER — SEQUENZIELLES REINWISCHEN NACH 10 SEKUNDEN
      ============================================================================ */
   .mf-hero-card-slot {
@@ -1289,5 +1355,12 @@
   }
   .mf-hero-card-slot.mf-hero-card-3 {
     transform: translate3d(0, 4%, 0) rotate(15deg);
+  }
+  .mf-muehle-tilt,
+  .mf-muehle-plane-back,
+  .mf-muehle-plane-wheel,
+  .mf-muehle-plane-smoke,
+  .mf-muehle-plane-sparks {
+    transform: none !important;
   }
 }
