@@ -383,9 +383,9 @@
   .mk > a {
     position: relative;
     overflow: hidden;
-    flex: 1 1 150px;
-    min-height: clamp(190px, 21vw, 290px);
-    border-radius: clamp(28px, 3vw, 44px);
+    flex: 1 1 200px;
+    min-height: clamp(340px, 33vw, 430px);
+    border-radius: clamp(28px, 3vw, 40px);
     text-decoration: none;
     transition: flex-grow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.4s ease;
   }
@@ -401,7 +401,7 @@
 
   .mk > a:hover .kt,
   .mk > a:focus-visible .kt {
-    transform: translateY(-14px) scale(1.07);
+    transform: translateY(-8px) scale(1.04);
   }
 
   .mk .go {
@@ -417,17 +417,24 @@
   @media (min-width: 900px) {
     .mk > a:hover,
     .mk > a:focus-visible {
-      flex-grow: 1.8;
+      flex-grow: 1.55;
     }
     .mk:hover > a:not(:hover) {
-      filter: saturate(0.7) brightness(0.88);
+      filter: saturate(0.75) brightness(0.9);
+    }
+  }
+
+  @media (max-width: 899px) {
+    .mk > a {
+      flex: 1 1 calc(50% - 10px);
+      min-height: 330px;
     }
   }
 
   @media (max-width: 640px) {
     .mk > a {
       flex: 1 1 calc(50% - 8px);
-      min-height: 170px;
+      min-height: 235px;
     }
     .mk .ds {
       display: none;
