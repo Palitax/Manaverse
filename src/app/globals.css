@@ -530,12 +530,6 @@
       calc(var(--my) * 10px),
       24px
     );
-    filter: drop-shadow(
-      calc(var(--mx) * -14px)
-      calc(var(--my) * -14px + 18px)
-      26px
-      rgba(0, 0, 0, 0.58)
-    );
   }
 
   .mf-muehle-plane-smoke {
