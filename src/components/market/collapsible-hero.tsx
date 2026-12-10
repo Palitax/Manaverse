@@ -43,16 +43,33 @@ export function CollapsibleHeroBanner({
   className,
 }: CollapsibleHeroBannerProps) {
   const [collapsed, setCollapsed] = useState(false);
+  const [clipBody, setClipBody] = useState(false);
   const [ready, setReady] = useState(false);
   const panelId = useId();
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem(storageKey);
-      if (saved === "1") setCollapsed(true);
+      if (saved === "1") {
+        setCollapsed(true);
+        setClipBody(true);
+      }
     } catch {}
     setReady(true);
   }, [storageKey]);
+
+  useEffect(() => {
+    if (collapsed) {
+      setClipBody(true);
+      return;
+    }
+    if (!ready) {
+      setClipBody(false);
+      return;
+    }
+    const timer = setTimeout(() => setClipBody(false), 320);
+    return () => clearTimeout(timer);
+  }, [collapsed, ready]);
 
   const toggle = () => {
     setCollapsed((prev) => {
@@ -67,8 +84,9 @@ export function CollapsibleHeroBanner({
   return (
     <header
       className={cn(
-        "relative mf-section-radius overflow-hidden px-5 py-6 sm:px-9 sm:py-8 lg:px-12 lg:py-11",
-        collapsed && "py-4 sm:py-5 lg:py-5",
+        "relative mf-section-radius px-6 py-7 sm:px-9 sm:py-9 lg:px-12 lg:py-11",
+        backdrop ? "overflow-hidden" : "overflow-visible",
+        collapsed && "py-5 sm:py-6 lg:py-6",
         surfaceClass,
         darkInk ? "text-night" : "text-bone",
         className
@@ -124,7 +142,7 @@ export function CollapsibleHeroBanner({
         </div>
       ) : null}
 
-      {/* Smooth CSS grid-rows collapsible body */}
+      {/* Smooth CSS grid-rows collapsible body — overflow-visible when open so ForgeCta glow never clips */}
       <div
         id={panelId}
         inert={collapsed}
@@ -136,7 +154,9 @@ export function CollapsibleHeroBanner({
           collapsed ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100"
         )}
       >
-        <div className="min-h-0 overflow-hidden">{children}</div>
+        <div className={cn("min-h-0", clipBody ? "overflow-hidden" : "overflow-visible")}>
+          {children}
+        </div>
       </div>
     </header>
   );

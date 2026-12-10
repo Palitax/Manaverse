@@ -675,6 +675,7 @@ export function MarketListingCard({
                       </div>
                     ) : mode === "trade" ? (
                       <ForgeCta
+                        compact
                         onClick={() => {
                           setDetailOpen(false);
                           if (onTradeClick) onTradeClick(card);
@@ -729,6 +730,7 @@ export function MarketListingCard({
                     ) : (
                       <div className="space-y-2.5">
                         <ForgeCta
+                          compact
                           onClick={handleBuyDirect}
                           disabled={isSending}
                           className="w-full min-h-[48px]"

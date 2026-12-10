@@ -7,7 +7,6 @@ import {
   ForgeCta,
   GoldCheckBadge,
   GlutkranzMuehle,
-  SectionBackdrop,
   DiscordIcon,
   GoogleIcon,
   AppleIcon,
@@ -41,6 +40,9 @@ export default function AuthPage() {
   const [password, setPassword] = useState("");
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [oauthLoading, setOauthLoading] = useState<
+    "discord" | "google" | "apple" | null
+  >(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [resetSent, setResetSent] = useState(false);
@@ -51,33 +53,51 @@ export default function AuthPage() {
     }
   }, [currentUser, router]);
 
+  // Verhindert hängende Ladezustände bei Browser-Zurück (bfcache) nach OAuth-Weiterleitung
+  useEffect(() => {
+    const handlePageShow = () => {
+      setLoading(false);
+      setOauthLoading(null);
+    };
+    window.addEventListener("pageshow", handlePageShow);
+    return () => window.removeEventListener("pageshow", handlePageShow);
+  }, []);
+
+  const switchTab = (nextTab: "login" | "register") => {
+    setTab(nextTab);
+    setErrorMsg(null);
+    setSuccessMsg(null);
+    setLoading(false);
+    setOauthLoading(null);
+  };
+
   const handleDiscord = async () => {
-    setLoading(true);
+    setOauthLoading("discord");
     setErrorMsg(null);
     const res = await loginWithDiscord();
     if (res?.error) {
       setErrorMsg(res.error);
-      setLoading(false);
+      setOauthLoading(null);
     }
   };
 
   const handleGoogle = async () => {
-    setLoading(true);
+    setOauthLoading("google");
     setErrorMsg(null);
     const res = await loginWithGoogle();
     if (res?.error) {
       setErrorMsg(res.error);
-      setLoading(false);
+      setOauthLoading(null);
     }
   };
 
   const handleApple = async () => {
-    setLoading(true);
+    setOauthLoading("apple");
     setErrorMsg(null);
     const res = await loginWithApple();
     if (res?.error) {
       setErrorMsg(res.error);
-      setLoading(false);
+      setOauthLoading(null);
     }
   };
 
@@ -88,15 +108,18 @@ export default function AuthPage() {
     }
     setLoading(true);
     setErrorMsg(null);
-    const res = await resetPassword(email);
-    setLoading(false);
-    if (!res.success) {
-      setErrorMsg(res.error || "Link konnte nicht gesendet werden.");
-    } else {
-      setResetSent(true);
-      setSuccessMsg(
-        "Link zum Zurücksetzen wurde an deine E-Mail-Adresse gesendet."
-      );
+    try {
+      const res = await resetPassword(email);
+      if (!res.success) {
+        setErrorMsg(res.error || "Link konnte nicht gesendet werden.");
+      } else {
+        setResetSent(true);
+        setSuccessMsg(
+          "Link zum Zurücksetzen wurde an deine E-Mail-Adresse gesendet."
+        );
+      }
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -155,36 +178,33 @@ export default function AuthPage() {
     }
   };
 
+  const isBusy = loading || oauthLoading !== null;
+
   return (
-    <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-4 pb-10">
+    <div className="w-full min-h-[calc(100dvh-5rem)] bg-night flex items-center justify-center px-[clamp(1rem,4vw,4rem)] py-[clamp(1.25rem,3.5vh,3.25rem)] overflow-x-clip">
       <section
         aria-labelledby="auth-heading"
-        className="mf-card-hero mf-grain mf-section-radius p-4 sm:p-8 lg:p-12"
+        className="w-full max-w-[1520px] mx-auto"
       >
-        <SectionBackdrop variant="hero" priority />
-
-        {/* Mobil: Anmeldefeld oben, Vorteile unten (flex-col-reverse / wrap-reverse). Desktop: 2 Spalten. */}
-        <div className="flex flex-col-reverse lg:grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          {/* Linke Spalte (Desktop) / Unten (Mobil): 6-Ebenen Mühlrad + 4 Vorteile */}
-          <div className="w-full lg:col-span-6 flex flex-col items-center space-y-6">
-            <div
-              aria-hidden="true"
-              className="hidden lg:flex relative w-full max-w-[380px] aspect-square items-center justify-center select-none"
-            >
+        {/* Vollflächig responsives 2-Spalten-Stage-Layout ohne Gradient-Box */}
+        <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1.18fr)_minmax(380px,0.82fr)] gap-[clamp(1.75rem,4vw,4.5rem)] items-center">
+          {/* Bühne links (Desktop) / oben (Mobil & Tablet): Riesiger drehender Glutkranz im Vordergrund */}
+          <div className="w-full flex flex-col items-center justify-center gap-[clamp(1.25rem,2.5vh,2.25rem)]">
+            <div className="relative w-[clamp(200px,54vw,320px)] sm:w-[clamp(260px,42vw,380px)] lg:w-[min(clamp(380px,43vw,680px),64dvh)] aspect-square flex items-center justify-center select-none">
               <GlutkranzMuehle variant="auth" />
             </div>
 
-            {/* 4-Facetten-Vorteile */}
-            <div className="w-full max-w-[460px] rounded-[28px] bg-night/65 backdrop-blur-xs border border-white/10 p-5 sm:p-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* 4-Facetten-Vorteile auf Desktop unterhalb des großen Logos */}
+            <div className="hidden lg:block w-full max-w-[min(560px,92%)] rounded-[28px] bg-anvil/60 border border-seam/70 p-5 xl:p-6">
+              <div className="grid grid-cols-2 gap-x-6 gap-y-4">
                 {AUTH_FEATURES.map((feat) => (
                   <div key={feat.title} className="flex items-start gap-2.5">
                     <GoldCheckBadge size={17} className="mt-0.5" />
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-[14px] font-extrabold text-bone leading-snug">
                         {feat.title}
                       </p>
-                      <p className="text-xs text-bone/78 leading-snug mt-0.5">
+                      <p className="text-xs text-muted leading-snug mt-0.5">
                         {feat.desc}
                       </p>
                     </div>
@@ -194,23 +214,20 @@ export default function AuthPage() {
             </div>
           </div>
 
-          {/* Rechte Spalte (Desktop) / Oben (Mobil): Dunkles Anmeldefeld */}
-          <div className="w-full lg:col-span-6 flex justify-center">
-            <div className="w-full max-w-[468px] rounded-[32px] bg-night/95 border border-seam/70 p-6 sm:p-8 shadow-[0_24px_48px_rgba(10,5,20,0.48)] space-y-5">
+          {/* Rechte Spalte (Desktop) / Mitte (Mobil): Responsiv skalierendes Anmelde- & Registrierungs-Panel */}
+          <div className="w-full flex flex-col items-center lg:items-end gap-5">
+            <div className="w-full max-w-[clamp(340px,94vw,520px)] lg:max-w-[clamp(420px,35vw,540px)] rounded-[clamp(24px,2.4vw,34px)] bg-anvil/90 border border-seam p-[clamp(1.25rem,2.5vw,2.5rem)] shadow-[0_24px_60px_rgba(8,4,16,0.55)] space-y-[clamp(1rem,1.8vh,1.4rem)]">
               {/* Pill-Segment Umschalter */}
               <div
                 role="tablist"
                 aria-label="Anmelden oder Registrieren"
-                className="rounded-full bg-anvil border border-seam/70 p-1 grid grid-cols-2 gap-1"
+                className="rounded-full bg-night border border-seam/80 p-1 grid grid-cols-2 gap-1"
               >
                 <button
                   type="button"
                   role="tab"
                   aria-selected={tab === "login"}
-                  onClick={() => {
-                    setTab("login");
-                    setErrorMsg(null);
-                  }}
+                  onClick={() => switchTab("login")}
                   className={cn(
                     "min-h-[44px] rounded-full text-sm font-extrabold transition-colors cursor-pointer",
                     tab === "login"
@@ -224,10 +241,7 @@ export default function AuthPage() {
                   type="button"
                   role="tab"
                   aria-selected={tab === "register"}
-                  onClick={() => {
-                    setTab("register");
-                    setErrorMsg(null);
-                  }}
+                  onClick={() => switchTab("register")}
                   className={cn(
                     "min-h-[44px] rounded-full text-sm font-extrabold transition-colors cursor-pointer",
                     tab === "register"
@@ -243,27 +257,32 @@ export default function AuthPage() {
               <div className="space-y-1.5">
                 <h1
                   id="auth-heading"
-                  className="mf-h1 text-[30px] sm:text-[34px] text-bone leading-tight"
+                  className="mf-h1 text-[clamp(1.65rem,2.3vw,2.2rem)] text-bone leading-tight"
                 >
                   {tab === "login" ? "Willkommen zurück" : "Konto erstellen"}
                 </h1>
-                <p className="text-sm text-bone/78 leading-relaxed">
+                <p className="text-[clamp(0.84rem,1vw,0.94rem)] text-muted leading-relaxed">
                   {tab === "login"
                     ? "Melde dich an, um zu verkaufen, zu tauschen und Gesuche zu posten."
                     : "Erstelle dein Konto und richte anschließend dein Sammler-Profil ein."}
                 </p>
               </div>
 
-              {/* OAuth-Anbieter mit offiziellen Logos (Apple nur mobil!) */}
+              {/* OAuth-Anbieter (Apple nur mobil!) */}
               <div className="space-y-2.5">
                 <ForgeCta
+                  compact
                   onClick={handleDiscord}
-                  disabled={loading}
+                  disabled={isBusy}
                   showLogo={false}
-                  className="w-full"
+                  className="w-full min-h-[52px] text-[15px] sm:text-base"
                 >
                   <span className="inline-flex items-center gap-2">
-                    <DiscordIcon className="w-5 h-5 text-[#9DA7FF]" />
+                    {oauthLoading === "discord" ? (
+                      <Loader2 className="w-5 h-5 animate-spin text-[#9DA7FF]" />
+                    ) : (
+                      <DiscordIcon className="w-5 h-5 text-[#9DA7FF]" />
+                    )}
                     <span>
                       {tab === "login"
                         ? "Mit Discord anmelden"
@@ -272,24 +291,32 @@ export default function AuthPage() {
                   </span>
                 </ForgeCta>
 
-                {/* Apple-Button ausschließlich auf Mobilgeräten (laut Übergabe) */}
+                {/* Apple-Button ausschließlich auf Mobilgeräten */}
                 <button
                   type="button"
                   onClick={handleApple}
-                  disabled={loading}
-                  className="md:hidden w-full min-h-[48px] px-5 rounded-full bg-transparent hover:bg-anvil border border-seam-strong text-bone text-sm font-bold inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer disabled:opacity-45"
+                  disabled={isBusy}
+                  className="md:hidden w-full min-h-[48px] px-5 rounded-full bg-night/60 hover:bg-night border border-seam-strong text-bone text-sm font-bold inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer disabled:opacity-45"
                 >
-                  <AppleIcon className="w-5 h-5 text-bone" />
+                  {oauthLoading === "apple" ? (
+                    <Loader2 className="w-5 h-5 animate-spin text-bone" />
+                  ) : (
+                    <AppleIcon className="w-5 h-5 text-bone" />
+                  )}
                   <span>Mit Apple anmelden</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleGoogle}
-                  disabled={loading}
-                  className="w-full min-h-[48px] px-5 rounded-full bg-transparent hover:bg-anvil border border-seam-strong text-bone text-sm font-bold inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer disabled:opacity-45"
+                  disabled={isBusy}
+                  className="w-full min-h-[48px] px-5 rounded-full bg-night/60 hover:bg-night border border-seam-strong text-bone text-sm font-bold inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer disabled:opacity-45"
                 >
-                  <GoogleIcon className="w-5 h-5" />
+                  {oauthLoading === "google" ? (
+                    <Loader2 className="w-5 h-5 animate-spin text-bone" />
+                  ) : (
+                    <GoogleIcon className="w-5 h-5" />
+                  )}
                   <span>Mit Google anmelden</span>
                 </button>
               </div>
@@ -297,25 +324,27 @@ export default function AuthPage() {
               {/* Trenner */}
               <div className="relative flex items-center justify-center py-0.5">
                 <div className="border-t border-seam w-full" />
-                <span className="bg-night px-3 text-xs text-subtle whitespace-nowrap">
+                <span className="bg-anvil px-3 text-xs text-subtle whitespace-nowrap">
                   oder mit E-Mail
                 </span>
                 <div className="border-t border-seam w-full" />
               </div>
 
-              {errorMsg && (
-                <div className="p-3.5 rounded-2xl bg-anvil border border-error/60 text-error text-xs flex items-start gap-2 toast-enter">
-                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                  <span>{errorMsg}</span>
-                </div>
-              )}
+              <div aria-live="polite" className="space-y-2 empty:hidden">
+                {errorMsg && (
+                  <div className="p-3.5 rounded-2xl bg-night border border-error/60 text-error text-xs flex items-start gap-2 toast-enter">
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>{errorMsg}</span>
+                  </div>
+                )}
 
-              {successMsg && (
-                <div className="p-3.5 rounded-2xl bg-anvil border border-trade/60 text-trade text-xs flex items-start gap-2 toast-enter">
-                  <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
-                  <span>{successMsg}</span>
-                </div>
-              )}
+                {successMsg && (
+                  <div className="p-3.5 rounded-2xl bg-night border border-trade/60 text-trade text-xs flex items-start gap-2 toast-enter">
+                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>{successMsg}</span>
+                  </div>
+                )}
+              </div>
 
               {/* E-Mail Formular */}
               <form onSubmit={handleSubmit} className="space-y-3.5">
@@ -329,15 +358,20 @@ export default function AuthPage() {
                     </label>
                     <input
                       id="page-auth-username"
+                      name="username"
                       type="text"
                       required
                       autoComplete="username"
+                      autoCorrect="off"
+                      autoCapitalize="none"
+                      spellCheck={false}
+                      enterKeyHint="next"
                       value={username}
                       onChange={(e) =>
                         setUsername(e.target.value.replace(/\s+/g, "_"))
                       }
                       placeholder="Mia_TCG"
-                      className="w-full min-h-[46px] px-4 rounded-[16px] bg-anvil border border-seam focus:border-bone text-sm text-bone placeholder:text-subtle outline-none transition-colors"
+                      className="w-full min-h-[48px] px-4 rounded-[16px] bg-night border border-seam focus:border-bone text-base sm:text-sm text-bone placeholder:text-subtle outline-none transition-colors"
                     />
                   </div>
                 )}
@@ -351,13 +385,18 @@ export default function AuthPage() {
                   </label>
                   <input
                     id="page-auth-email"
+                    name="email"
                     type="email"
                     required
                     autoComplete="email"
+                    autoCorrect="off"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    enterKeyHint="next"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@beispiel.de"
-                    className="w-full min-h-[46px] px-4 rounded-[16px] bg-anvil border border-seam focus:border-bone text-sm text-bone placeholder:text-subtle outline-none transition-colors"
+                    className="w-full min-h-[48px] px-4 rounded-[16px] bg-night border border-seam focus:border-bone text-base sm:text-sm text-bone placeholder:text-subtle outline-none transition-colors"
                   />
                 </div>
 
@@ -370,11 +409,14 @@ export default function AuthPage() {
                   </label>
                   <input
                     id="page-auth-password"
+                    name="password"
                     type="password"
                     required
+                    minLength={tab === "register" ? 6 : undefined}
                     autoComplete={
                       tab === "register" ? "new-password" : "current-password"
                     }
+                    enterKeyHint="done"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder={
@@ -382,13 +424,14 @@ export default function AuthPage() {
                         ? "Mindestens 6 Zeichen"
                         : "Dein Passwort"
                     }
-                    className="w-full min-h-[46px] px-4 rounded-[16px] bg-anvil border border-seam focus:border-bone text-sm text-bone placeholder:text-subtle outline-none transition-colors"
+                    className="w-full min-h-[48px] px-4 rounded-[16px] bg-night border border-seam focus:border-bone text-base sm:text-sm text-bone placeholder:text-subtle outline-none transition-colors"
                   />
                   {tab === "login" && !resetSent && (
                     <div className="flex justify-end pt-0.5">
                       <button
                         type="button"
                         onClick={handleForgotPassword}
+                        disabled={loading}
                         className="text-xs font-semibold text-bone/80 hover:text-bone underline underline-offset-4 cursor-pointer min-h-[36px]"
                       >
                         Passwort vergessen?
@@ -429,7 +472,12 @@ export default function AuthPage() {
                   )}
                 >
                   {loading ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>
+                        {tab === "login" ? "Wird angemeldet …" : "Wird erstellt …"}
+                      </span>
+                    </>
                   ) : (
                     <span>
                       {tab === "login" ? "Anmelden" : "Konto erstellen"}
@@ -437,6 +485,25 @@ export default function AuthPage() {
                   )}
                 </button>
               </form>
+            </div>
+
+            {/* 4-Facetten-Vorteile auf Mobil & Tablet kompakt unterhalb des Formulars */}
+            <div className="lg:hidden w-full max-w-[clamp(340px,94vw,520px)] rounded-[24px] bg-anvil/55 border border-seam/70 p-4 sm:p-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {AUTH_FEATURES.map((feat) => (
+                  <div key={feat.title} className="flex items-start gap-2.5">
+                    <GoldCheckBadge size={16} className="mt-0.5" />
+                    <div className="min-w-0">
+                      <p className="text-[13.5px] font-extrabold text-bone leading-snug">
+                        {feat.title}
+                      </p>
+                      <p className="text-xs text-muted leading-snug mt-0.5">
+                        {feat.desc}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

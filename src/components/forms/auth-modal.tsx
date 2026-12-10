@@ -41,6 +41,7 @@ export function AuthModal() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [oauthLoading, setOauthLoading] = useState<"discord" | "google" | "apple" | null>(null);
   const [resetSent, setResetSent] = useState(false);
 
   useEffect(() => {
@@ -48,7 +49,18 @@ export function AuthModal() {
     setErrorMsg(null);
     setSuccessMsg(null);
     setResetSent(false);
+    setLoading(false);
+    setOauthLoading(null);
   }, [authModalMode, authModalOpen]);
+
+  useEffect(() => {
+    const handlePageShow = () => {
+      setLoading(false);
+      setOauthLoading(null);
+    };
+    window.addEventListener("pageshow", handlePageShow);
+    return () => window.removeEventListener("pageshow", handlePageShow);
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -61,32 +73,32 @@ export function AuthModal() {
   if (!authModalOpen) return null;
 
   const handleDiscordClick = async () => {
-    setLoading(true);
+    setOauthLoading("discord");
     setErrorMsg(null);
     const result = await loginWithDiscord();
     if (result?.error) {
       setErrorMsg(result.error);
-      setLoading(false);
+      setOauthLoading(null);
     }
   };
 
   const handleGoogleClick = async () => {
-    setLoading(true);
+    setOauthLoading("google");
     setErrorMsg(null);
     const result = await loginWithGoogle();
     if (result?.error) {
       setErrorMsg(result.error);
-      setLoading(false);
+      setOauthLoading(null);
     }
   };
 
   const handleAppleClick = async () => {
-    setLoading(true);
+    setOauthLoading("apple");
     setErrorMsg(null);
     const result = await loginWithApple();
     if (result?.error) {
       setErrorMsg(result.error);
-      setLoading(false);
+      setOauthLoading(null);
     }
   };
 
@@ -206,6 +218,8 @@ export function AuthModal() {
                 onClick={() => {
                   setTab("login");
                   setErrorMsg(null);
+                  setLoading(false);
+                  setOauthLoading(null);
                 }}
                 className={cn(
                   "min-h-[40px] rounded-full text-sm font-extrabold transition-colors cursor-pointer",
@@ -223,6 +237,8 @@ export function AuthModal() {
                 onClick={() => {
                   setTab("register");
                   setErrorMsg(null);
+                  setLoading(false);
+                  setOauthLoading(null);
                 }}
                 className={cn(
                   "min-h-[40px] rounded-full text-sm font-extrabold transition-colors cursor-pointer",
@@ -253,11 +269,15 @@ export function AuthModal() {
               compact
               showLogo={false}
               onClick={handleDiscordClick}
-              disabled={loading}
+              disabled={loading || oauthLoading !== null}
               className="w-full"
             >
               <span className="inline-flex items-center gap-2">
-                <DiscordIcon className="w-4 h-4 text-[#9DA7FF]" />
+                {oauthLoading === "discord" ? (
+                  <Loader2 className="w-4 h-4 animate-spin text-[#9DA7FF]" />
+                ) : (
+                  <DiscordIcon className="w-4 h-4 text-[#9DA7FF]" />
+                )}
                 <span>
                   {tab === "register"
                     ? "Mit Discord registrieren"
@@ -269,7 +289,7 @@ export function AuthModal() {
             <button
               type="button"
               onClick={handleAppleClick}
-              disabled={loading}
+              disabled={loading || oauthLoading !== null}
               className="md:hidden w-full min-h-[46px] px-5 rounded-full bg-transparent hover:bg-anvil border border-seam-strong text-bone text-sm font-bold inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer disabled:opacity-45"
             >
               <AppleIcon className="w-5 h-5 text-bone" />
@@ -279,7 +299,7 @@ export function AuthModal() {
             <button
               type="button"
               onClick={handleGoogleClick}
-              disabled={loading}
+              disabled={loading || oauthLoading !== null}
               className="w-full min-h-[46px] px-5 rounded-full bg-transparent hover:bg-anvil border border-seam-strong text-bone text-sm font-bold inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer disabled:opacity-45"
             >
               <GoogleIcon className="w-5 h-5" />

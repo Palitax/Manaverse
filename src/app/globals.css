@@ -309,6 +309,8 @@
     padding: 0 22px 0 10px;
     font-size: 15px;
     gap: 9px;
+    box-shadow: 0 0 14px 1px rgba(242, 122, 51, 0.34);
+    animation: atem-compact 2.8s ease-in-out infinite;
   }
 
   .mf-btn-forge.mf-btn-forge-no-logo {
@@ -477,6 +479,37 @@
 
   .f2 {
     animation-delay: -3.5s;
+  }
+
+  /* ============================================================================
+     HERO 3-KARTEN-FÄCHER — SEQUENZIELLES REINWISCHEN NACH 10 SEKUNDEN
+     ============================================================================ */
+  .mf-hero-card-slot {
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  .mf-hero-card-slot[data-revealed="true"] {
+    pointer-events: auto;
+    animation-duration: 780ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    animation-fill-mode: forwards;
+  }
+
+  .mf-hero-card-slot.mf-hero-card-1[data-revealed="true"] {
+    animation-name: mf-card-swipe-1;
+    animation-delay: 0ms;
+  }
+
+  .mf-hero-card-slot.mf-hero-card-2[data-revealed="true"] {
+    animation-name: mf-card-swipe-2;
+    animation-delay: 320ms;
+  }
+
+  .mf-hero-card-slot.mf-hero-card-3[data-revealed="true"] {
+    animation-name: mf-card-swipe-3;
+    animation-delay: 640ms;
   }
 
   /* ============================================================================
@@ -1084,7 +1117,46 @@
 
 @keyframes atem {
   50% {
-    box-shadow: 0 0 38px 8px rgba(242, 122, 51, 0.5);
+    box-shadow: 0 0 32px 6px rgba(242, 122, 51, 0.48);
+  }
+}
+
+@keyframes atem-compact {
+  50% {
+    box-shadow: 0 0 22px 3px rgba(242, 122, 51, 0.44);
+  }
+}
+
+@keyframes mf-card-swipe-1 {
+  0% {
+    opacity: 0;
+    transform: translate3d(-96px, 34px, 0) rotate(-32deg) scale(0.82);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 4%, 0) rotate(-15deg) scale(1);
+  }
+}
+
+@keyframes mf-card-swipe-2 {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 74px, 0) rotate(-7deg) scale(0.84);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes mf-card-swipe-3 {
+  0% {
+    opacity: 0;
+    transform: translate3d(96px, 34px, 0) rotate(32deg) scale(0.82);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 4%, 0) rotate(15deg) scale(1);
   }
 }
 
@@ -1196,5 +1268,19 @@
   .animate-card-emerge-center,
   .ai-scan-laser-beam {
     animation: none;
+  }
+  .mf-hero-card-slot {
+    opacity: 1;
+    pointer-events: auto;
+    animation: none !important;
+  }
+  .mf-hero-card-slot.mf-hero-card-1 {
+    transform: translate3d(0, 4%, 0) rotate(-15deg);
+  }
+  .mf-hero-card-slot.mf-hero-card-2 {
+    transform: none;
+  }
+  .mf-hero-card-slot.mf-hero-card-3 {
+    transform: translate3d(0, 4%, 0) rotate(15deg);
   }
 }

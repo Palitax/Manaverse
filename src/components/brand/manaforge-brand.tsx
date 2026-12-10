@@ -145,26 +145,27 @@ export function GlutkranzMuehle({
   const isHero = variant === "hero";
   const boxStyle: React.CSSProperties = isHero
     ? { position: "absolute", aspectRatio: "1 / 1", width: "124%", left: "-12%", top: "-9%" }
-    : { position: "absolute", aspectRatio: "1 / 1", width: "118%", left: "-9%", top: "-9%" };
+    : { position: "absolute", aspectRatio: "1 / 1", width: "114%", left: "-7%", top: "-7%" };
 
   return (
     <>
-      {/* Dunkler radialer Schatten hinter dem Mühlrad für hohen Kontrast */}
-      <div
-        aria-hidden="true"
-        className="absolute pointer-events-none select-none"
-        style={{
-          ...boxStyle,
-          background:
-            "radial-gradient(closest-side, rgba(29,20,38,0.78), rgba(29,20,38,0.55) 55%, transparent)",
-        }}
-      />
+      {/* Dunkler radialer Schatten nur über hellem Verlauf (Hero), nicht auf reinem #1D1426 */}
+      {isHero && (
+        <div
+          aria-hidden="true"
+          className="absolute pointer-events-none select-none"
+          style={{
+            ...boxStyle,
+            background:
+              "radial-gradient(closest-side, rgba(29,20,38,0.78), rgba(29,20,38,0.55) 55%, transparent)",
+          }}
+        />
+      )}
       <div
         className={cn("muehle pointer-events-none select-none", className)}
         style={boxStyle}
-        role={isHero ? "img" : undefined}
-        aria-label={isHero ? "Animiertes Manaforge-Glutkranz-Mühlrad" : undefined}
-        aria-hidden={isHero ? undefined : true}
+        role="img"
+        aria-label="Animiertes Manaforge-Glutkranz-Mühlrad"
       >
         <img className="rauch" src="/redesign/grafiken/rauch-1.webp" alt="" />
         <div className="rad" style={{ position: "absolute", inset: 0 }}>

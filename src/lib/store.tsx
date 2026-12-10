@@ -674,6 +674,24 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     return {};
   };
 
+  const withAuthTimeout = async <T,>(
+    promise: PromiseLike<T>,
+    ms: number,
+    timeoutMessage: string
+  ): Promise<T> => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      return await Promise.race([
+        Promise.resolve(promise),
+        new Promise<T>((_, reject) => {
+          timer = setTimeout(() => reject(new Error(timeoutMessage)), ms);
+        }),
+      ]);
+    } finally {
+      if (timer !== undefined) clearTimeout(timer);
+    }
+  };
+
   const loginWithEmail = async (
     email: string,
     password: string
@@ -681,24 +699,41 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     if (!isSupabaseConfigured || !supabase) {
       return { success: false, error: "Supabase ist nicht konfiguriert." };
     }
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email: email.trim(),
-      password,
-    });
-    if (error) {
-      let deError = error.message;
-      if (error.message.includes("Invalid login credentials")) {
-        deError = "Ungültige E-Mail-Adresse oder falsches Passwort.";
-      } else if (error.message.includes("Email not confirmed")) {
-        deError = "Bitte bestätige zuerst deine E-Mail-Adresse.";
+    try {
+      const { data, error } = await withAuthTimeout(
+        supabase.auth.signInWithPassword({
+          email: email.trim(),
+          password,
+        }),
+        15000,
+        "Die Anmeldung dauert zu lange. Bitte überprüfe deine Verbindung und versuche es erneut."
+      );
+      if (error) {
+        let deError = error.message;
+        if (error.message.includes("Invalid login credentials")) {
+          deError = "Ungültige E-Mail-Adresse oder falsches Passwort.";
+        } else if (error.message.includes("Email not confirmed")) {
+          deError = "Bitte bestätige zuerst deine E-Mail-Adresse.";
+        }
+        return { success: false, error: deError };
       }
-      return { success: false, error: deError };
+      if (data?.user) {
+        await Promise.race([
+          syncSessionUser(data.user),
+          new Promise<void>((resolve) => setTimeout(resolve, 6000)),
+        ]);
+      }
+      closeAuthModal();
+      return { success: true };
+    } catch (err: unknown) {
+      return {
+        success: false,
+        error:
+          err instanceof Error
+            ? err.message
+            : "Anmeldung fehlgeschlagen. Bitte versuche es erneut.",
+      };
     }
-    if (data?.user) {
-      await syncSessionUser(data.user);
-    }
-    closeAuthModal();
-    return { success: true };
   };
 
   const registerWithEmail = async (
@@ -717,54 +752,94 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       return { success: false, error: "Das Passwort muss mindestens 6 Zeichen lang sein." };
     }
 
-    const { data: existingUser } = await supabase
-      .from("profiles")
-      .select("id")
-      .ilike("username", cleanUsername)
-      .maybeSingle();
+    try {
+      // Optionaler Vorab-Check für Benutzernamen — darf Registrierung niemals blockieren
+      try {
+        const { data: existingUser } = await withAuthTimeout(
+          supabase
+            .from("profiles")
+            .select("id")
+            .ilike("username", cleanUsername)
+            .maybeSingle(),
+          5000,
+          "Zeitüberschreitung bei der Benutzernamen-Prüfung."
+        );
 
-    if (existingUser) {
-      return { success: false, error: "Dieser Benutzername ist leider bereits vergeben." };
-    }
-
-    const redirectUrl =
-      typeof window !== "undefined" ? `${window.location.origin}/auth/callback` : undefined;
-
-    const { data, error } = await supabase.auth.signUp({
-      email: email.trim(),
-      password,
-      options: {
-        emailRedirectTo: redirectUrl,
-        data: {
-          username: cleanUsername,
-          full_name: cleanUsername,
-          user_name: cleanUsername,
-        },
-      },
-    });
-
-    if (error) {
-      let deError = error.message;
-      if (error.message.includes("User already registered")) {
-        deError = "Diese E-Mail-Adresse ist bereits registriert. Bitte melde dich an.";
-      } else if (error.message.includes("Password should be at least")) {
-        deError = "Das Passwort muss mindestens 6 Zeichen lang sein.";
+        if (existingUser) {
+          return { success: false, error: "Dieser Benutzername ist leider bereits vergeben." };
+        }
+      } catch (lookupErr) {
+        console.warn("Benutzernamen-Vorabprüfung übersprungen:", lookupErr);
       }
-      return { success: false, error: deError };
-    }
 
-    // Wichtig: Nur einloggen, wenn Supabase tatsächlich eine aktive Session zurückgibt!
-    // Wenn E-Mail-Bestätigung aktiv ist (data.session === null), niemals im Ghost-Zustand einloggen.
-    if (data?.session?.user) {
-      await syncSessionUser(data.session.user);
-      closeAuthModal();
-      return { success: true };
-    }
+      const redirectUrl =
+        typeof window !== "undefined" ? `${window.location.origin}/auth/callback` : undefined;
 
-    return {
-      success: true,
-      requiresEmailConfirmation: true,
-    };
+      const { data, error } = await withAuthTimeout(
+        supabase.auth.signUp({
+          email: email.trim(),
+          password,
+          options: {
+            emailRedirectTo: redirectUrl,
+            data: {
+              username: cleanUsername,
+              full_name: cleanUsername,
+              user_name: cleanUsername,
+            },
+          },
+        }),
+        15000,
+        "Die Registrierung dauert zu lange. Bitte überprüfe deine Verbindung und versuche es erneut."
+      );
+
+      if (error) {
+        let deError = error.message;
+        if (error.message.includes("User already registered")) {
+          deError = "Diese E-Mail-Adresse ist bereits registriert. Bitte melde dich an.";
+        } else if (error.message.includes("Password should be at least")) {
+          deError = "Das Passwort muss mindestens 6 Zeichen lang sein.";
+        } else if (error.message.toLowerCase().includes("rate limit")) {
+          deError = "Zu viele Versuche in kurzer Zeit. Bitte warte einen Moment und versuche es erneut.";
+        }
+        return { success: false, error: deError };
+      }
+
+      // Supabase gibt bei bereits registrierter E-Mail teils ein leeres identities-Array zurück
+      if (
+        data?.user &&
+        Array.isArray(data.user.identities) &&
+        data.user.identities.length === 0
+      ) {
+        return {
+          success: false,
+          error: "Diese E-Mail-Adresse ist bereits registriert. Bitte melde dich an.",
+        };
+      }
+
+      // Wichtig: Nur einloggen, wenn Supabase tatsächlich eine aktive Session zurückgibt!
+      // Wenn E-Mail-Bestätigung aktiv ist (data.session === null), niemals im Ghost-Zustand einloggen.
+      if (data?.session?.user) {
+        await Promise.race([
+          syncSessionUser(data.session.user),
+          new Promise<void>((resolve) => setTimeout(resolve, 6000)),
+        ]);
+        closeAuthModal();
+        return { success: true };
+      }
+
+      return {
+        success: true,
+        requiresEmailConfirmation: true,
+      };
+    } catch (err: unknown) {
+      return {
+        success: false,
+        error:
+          err instanceof Error
+            ? err.message
+            : "Registrierung fehlgeschlagen. Bitte versuche es erneut.",
+      };
+    }
   };
 
   const resetPassword = async (email: string): Promise<{ success: boolean; error?: string }> => {
@@ -906,7 +981,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       if (session?.user) {
-        syncSessionUser(session.user);
+        // Wichtig: Auf nächsten Tick verschieben, um Supabase JS v2 Web-Lock-Deadlocks
+        // bei signUp() / signInWithPassword() vollständig zu vermeiden.
+        const user = session.user;
+        setTimeout(() => {
+          void syncSessionUser(user);
+        }, 0);
       } else {
         setSessionUser(null);
         setCurrentUserId(null);

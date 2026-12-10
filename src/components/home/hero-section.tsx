@@ -1,10 +1,33 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import {
   ForgeCta,
   GlutkranzMuehle,
   SectionBackdrop,
 } from "@/components/brand/manaforge-brand";
 
+const HERO_CARD_REVEAL_DELAY_MS = 10_000;
+
 export function HeroSection() {
+  const [cardsRevealed, setCardsRevealed] = useState(false);
+
+  useEffect(() => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setCardsRevealed(true);
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      setCardsRevealed(true);
+    }, HERO_CARD_REVEAL_DELAY_MS);
+
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <section
       aria-labelledby="hero-heading"
@@ -36,39 +59,54 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Right Visual: 6-Layer Animated Glutkranz-Mühlrad + 3 Fanned Cards (±15°) */}
+        {/* Right Visual: 6-Layer Animated Glutkranz-Mühlrad + 3 Cards sweeping in sequentially after 10s */}
         <div className="lg:col-span-6 flex items-center justify-center">
           <div className="relative w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[460px] aspect-square flex items-center justify-center select-none">
-            {/* 6-Ebenen Logo-Mühlrad hinter den Karten */}
+            {/* 6-Ebenen Logo-Mühlrad — steht die ersten 10 Sekunden frei im Fokus */}
             <GlutkranzMuehle variant="hero" />
 
-            {/* Back-Left Card: Mew (-15°) */}
-            <img
-              src="/redesign/card-mew.png"
-              alt="Mew Sammelkarte"
-              width={434}
-              height={618}
-              className="relative z-10 w-[34%] -mr-[14%] translate-y-[4%] -rotate-[15deg] drop-shadow-[0_18px_28px_rgba(14,8,24,0.56)] transition-transform duration-300 motion-reduce:transition-none hover:-translate-y-1.5"
-            />
+            {/* Back-Left Card 1: Mew (-15°) */}
+            <div
+              data-revealed={cardsRevealed ? "true" : "false"}
+              className="mf-hero-card-slot mf-hero-card-1 relative z-10 w-[34%] -mr-[14%]"
+            >
+              <img
+                src="/redesign/card-mew.png"
+                alt="Mew Sammelkarte"
+                width={434}
+                height={618}
+                className="w-full h-auto drop-shadow-[0_18px_28px_rgba(14,8,24,0.56)] transition-transform duration-300 motion-reduce:transition-none hover:-translate-y-1.5"
+              />
+            </div>
 
-            {/* Center Front Hero Card: Pikachu ex (straight) */}
-            <img
-              src="/redesign/card-pikachu-ex.png"
-              alt="Pikachu ex Illustration Rare Sammelkarte"
-              fetchPriority="high"
-              width={733}
-              height={1024}
-              className="relative z-20 w-[43%] drop-shadow-[0_26px_42px_rgba(14,8,24,0.68)] transition-transform duration-300 motion-reduce:transition-none hover:scale-[1.03]"
-            />
+            {/* Center Front Hero Card 2: Pikachu ex (straight) */}
+            <div
+              data-revealed={cardsRevealed ? "true" : "false"}
+              className="mf-hero-card-slot mf-hero-card-2 relative z-20 w-[43%]"
+            >
+              <img
+                src="/redesign/card-pikachu-ex.png"
+                alt="Pikachu ex Illustration Rare Sammelkarte"
+                fetchPriority="high"
+                width={733}
+                height={1024}
+                className="w-full h-auto drop-shadow-[0_26px_42px_rgba(14,8,24,0.68)] transition-transform duration-300 motion-reduce:transition-none hover:scale-[1.03]"
+              />
+            </div>
 
-            {/* Back-Right Card: Gardevoir ex (+15°) */}
-            <img
-              src="/redesign/card-gardevoir.png"
-              alt="Guardevoir ex Sammelkarte"
-              width={434}
-              height={618}
-              className="relative z-10 w-[34%] -ml-[14%] translate-y-[4%] rotate-[15deg] drop-shadow-[0_18px_28px_rgba(14,8,24,0.56)] transition-transform duration-300 motion-reduce:transition-none hover:-translate-y-1.5"
-            />
+            {/* Back-Right Card 3: Gardevoir ex (+15°) */}
+            <div
+              data-revealed={cardsRevealed ? "true" : "false"}
+              className="mf-hero-card-slot mf-hero-card-3 relative z-10 w-[34%] -ml-[14%]"
+            >
+              <img
+                src="/redesign/card-gardevoir.png"
+                alt="Guardevoir ex Sammelkarte"
+                width={434}
+                height={618}
+                className="w-full h-auto drop-shadow-[0_18px_28px_rgba(14,8,24,0.56)] transition-transform duration-300 motion-reduce:transition-none hover:-translate-y-1.5"
+              />
+            </div>
           </div>
         </div>
       </div>
