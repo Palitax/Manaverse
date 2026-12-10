@@ -111,37 +111,62 @@ export function ManaCardsWordmark({
 }
 
 /**
- * Offizielles Manacards+ Logo (Kopf- & Fußzeile)
- * Optisch zentriertes, freigestelltes Wortmarken-Logo mit leuchtendem Plus.
+ * Offizieller Manacards+ Lockup (Kopf- & Fußzeile)
+ * Glutkranz-Symbol (44 px im Header, 34 px im Footer) + neues Manacards+ Wortmarken-Logo.
  */
 export function ManaCardsLockup({
   size = "header",
+  variant = "light",
   priority = false,
   className,
 }: {
   size?: "header" | "footer";
+  variant?: "light" | "facets" | "dark";
   priority?: boolean;
   className?: string;
 }) {
-  const sizeClasses =
-    size === "footer"
-      ? "h-[40px] sm:h-[44px]"
-      : "h-[42px] sm:h-[48px] md:h-[54px]";
+  const isFooter = size === "footer";
+  const isDark = variant === "dark";
+  const swirlSrc = isDark
+    ? "/redesign/grafiken/glutkranz-klein-dunkel.svg"
+    : "/redesign/grafiken/glutkranz-klein-hell.svg";
 
   return (
-    <img
-      src="/redesign/grafiken/manacards-plus-logo.webp"
-      alt="Manacards+"
-      width={910}
-      height={264}
-      decoding="async"
-      fetchPriority={priority ? "high" : undefined}
+    <span
       className={cn(
-        "block w-auto shrink-0 select-none object-contain",
-        sizeClasses,
+        "inline-flex items-center select-none",
+        isFooter ? "gap-2" : "gap-2 sm:gap-2.5",
         className
       )}
-    />
+    >
+      <img
+        src={swirlSrc}
+        alt=""
+        aria-hidden="true"
+        width={isFooter ? 34 : 44}
+        height={isFooter ? 34 : 44}
+        className={cn(
+          "shrink-0 select-none object-contain",
+          isFooter
+            ? "w-[30px] h-[30px] sm:w-[34px] sm:h-[34px]"
+            : "w-[36px] h-[36px] sm:w-[44px] sm:h-[44px]"
+        )}
+      />
+      <img
+        src="/redesign/grafiken/manacards-plus-logo.webp"
+        alt="Manacards+"
+        width={910}
+        height={264}
+        decoding="async"
+        fetchPriority={priority ? "high" : undefined}
+        className={cn(
+          "block w-auto shrink-0 select-none object-contain",
+          isFooter
+            ? "h-[34px] sm:h-[38px]"
+            : "h-[38px] sm:h-[46px]"
+        )}
+      />
+    </span>
   );
 }
 
