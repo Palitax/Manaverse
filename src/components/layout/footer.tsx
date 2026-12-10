@@ -25,13 +25,13 @@ export function Footer() {
     >
       <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          {/* Brand Lockup */}
+          {/* Brand Logo */}
           <Link
             href="/"
             aria-label="Manacards+ Startseite"
-            className="inline-flex items-center self-start rounded-full"
+            className="inline-flex items-center min-h-[44px] self-start md:self-auto rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70"
           >
-            <ManaforgeLockup markSize={34} textClassName="text-[19px] sm:text-[21px]" />
+            <ManaforgeLockup size="footer" />
           </Link>
 
           {/* 4 Pillar Links */}

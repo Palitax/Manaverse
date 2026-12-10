@@ -74,13 +74,13 @@ export function Navbar() {
       )}
     >
       <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
-        {/* Brand Lockup — Offizieller Glutkranz klein (44 px) + Manacards+ */}
+        {/* Brand Logo — Neues Manacards+ Logo */}
         <Link
           href="/"
           aria-label="Manacards+ Startseite"
-          className="inline-flex items-center min-h-[44px] pr-2 shrink-0 rounded-full"
+          className="inline-flex items-center min-h-[44px] shrink-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70"
         >
-          <ManaforgeLockup markSize={44} />
+          <ManaforgeLockup size="header" priority />
         </Link>
 
         {/* Center Navigation or Profile Setup Stepper (Page 35) */}

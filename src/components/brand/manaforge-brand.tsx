@@ -111,29 +111,37 @@ export function ManaCardsWordmark({
 }
 
 /**
- * Horizontaler Manacards+ Lockup (Kopf- & Fußzeile)
- * Offizieller Glutkranz klein (44 px im Header) + Gabarito Bold Wortmarke mit leuchtendem Plus.
+ * Offizielles Manacards+ Logo (Kopf- & Fußzeile)
+ * Optisch zentriertes, freigestelltes Wortmarken-Logo mit leuchtendem Plus.
  */
 export function ManaCardsLockup({
-  markSize = 44,
-  variant = "light",
+  size = "header",
+  priority = false,
   className,
-  textClassName,
 }: {
-  markSize?: number;
-  variant?: "light" | "facets" | "dark";
+  size?: "header" | "footer";
+  priority?: boolean;
   className?: string;
-  textClassName?: string;
 }) {
-  const isDarkInk = variant === "dark";
+  const sizeClasses =
+    size === "footer"
+      ? "h-[40px] sm:h-[44px]"
+      : "h-[42px] sm:h-[48px] md:h-[54px]";
+
   return (
-    <span className={cn("inline-flex items-center gap-2.5 select-none", className)}>
-      <SwirlMark size={markSize} variant={isDarkInk ? "dark" : "light"} />
-      <ManaCardsWordmark
-        variant={variant}
-        className={cn("text-[22px] sm:text-[24px]", textClassName)}
-      />
-    </span>
+    <img
+      src="/redesign/grafiken/manacards-plus-logo.webp"
+      alt="Manacards+"
+      width={910}
+      height={264}
+      decoding="async"
+      fetchPriority={priority ? "high" : undefined}
+      className={cn(
+        "block w-auto shrink-0 select-none object-contain",
+        sizeClasses,
+        className
+      )}
+    />
   );
 }
 
