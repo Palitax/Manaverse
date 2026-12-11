@@ -423,12 +423,12 @@
   .mf-bento-hub {
     --bento-gap: 16px;
     --bento-half-gap: 8px;
-    --bento-cut-r: 92px;
+    --bento-cut-r: 120px;
   }
 
   @media (min-width: 1024px) {
     .mf-bento-hub {
-      --bento-cut-r: 108px;
+      --bento-cut-r: 152px;
     }
   }
 

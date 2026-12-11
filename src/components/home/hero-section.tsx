@@ -1,12 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  ForgeCta,
-  GlutkranzMuehle,
-} from "@/components/brand/manaforge-brand";
-
-const HERO_CARD_REVEAL_DELAY_MS = 10_000;
+import { ForgeCta } from "@/components/brand/manaforge-brand";
 
 export function HeroSection() {
   const [cardsRevealed, setCardsRevealed] = useState(false);
@@ -22,7 +17,7 @@ export function HeroSection() {
 
     const timer = window.setTimeout(() => {
       setCardsRevealed(true);
-    }, HERO_CARD_REVEAL_DELAY_MS);
+    }, 120);
 
     return () => window.clearTimeout(timer);
   }, []);
@@ -32,7 +27,7 @@ export function HeroSection() {
       aria-labelledby="hero-heading"
       className="relative overflow-hidden bg-anvil border border-seam mf-section-radius px-6 py-10 sm:px-10 sm:py-12 lg:px-16 lg:py-16"
     >
-      {/* Dezenter warmer Glut-Schein hinter dem Mühlrad auf Anthrazit */}
+      {/* Dezenter warmer Glut-Schein hinter dem Kartenfächer */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_62%_at_75%_50%,rgba(242,122,51,0.10),transparent_72%)]"
@@ -61,16 +56,13 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Right Visual: 6-Layer Animated Glutkranz-Mühlrad + 3 Cards sweeping in sequentially after 10s */}
+        {/* Right Visual: Clean 3-Card Fan (ohne doppeltes Mühlrad) */}
         <div className="lg:col-span-6 flex items-center justify-center">
-          <div className="relative w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[460px] aspect-square flex items-center justify-center select-none">
-            {/* 6-Ebenen Logo-Mühlrad — ohne lila Kontrast-Schatten direkt auf Anthrazit */}
-            <GlutkranzMuehle variant="hero" noShadow />
-
+          <div className="relative w-full max-w-[360px] sm:max-w-[430px] lg:max-w-[470px] aspect-[5/4] flex items-center justify-center select-none">
             {/* Back-Left Card 1: Mew (-15°) */}
             <div
               data-revealed={cardsRevealed ? "true" : "false"}
-              className="mf-hero-card-slot mf-hero-card-1 relative z-10 w-[34%] -mr-[14%]"
+              className="mf-hero-card-slot mf-hero-card-1 relative z-10 w-[36%] -mr-[14%]"
             >
               <img
                 src="/redesign/card-mew.png"
@@ -84,7 +76,7 @@ export function HeroSection() {
             {/* Center Front Hero Card 2: Pikachu ex (straight) */}
             <div
               data-revealed={cardsRevealed ? "true" : "false"}
-              className="mf-hero-card-slot mf-hero-card-2 relative z-20 w-[43%]"
+              className="mf-hero-card-slot mf-hero-card-2 relative z-20 w-[45%]"
             >
               <img
                 src="/redesign/card-pikachu-ex.png"
@@ -99,7 +91,7 @@ export function HeroSection() {
             {/* Back-Right Card 3: Gardevoir ex (+15°) */}
             <div
               data-revealed={cardsRevealed ? "true" : "false"}
-              className="mf-hero-card-slot mf-hero-card-3 relative z-10 w-[34%] -ml-[14%]"
+              className="mf-hero-card-slot mf-hero-card-3 relative z-10 w-[36%] -ml-[14%]"
             >
               <img
                 src="/redesign/card-gardevoir.png"

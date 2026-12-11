@@ -38,7 +38,7 @@ const FACET_TILES: FacetTile[] = [
       "order-1 max-w-[56%] sm:max-w-[54%] md:max-w-[49%] lg:max-w-[50%]",
     arrowClassName: "order-2 pt-5 md:pt-0 self-start",
     artClassName:
-      "-right-4 -bottom-4 sm:-right-5 sm:-bottom-5 md:-right-4 md:bottom-auto md:top-3 lg:-right-5 lg:top-2 w-[188px] sm:w-[230px] md:w-[178px] lg:w-[278px]",
+      "-right-4 -bottom-4 sm:-right-5 sm:-bottom-5 md:-right-4 md:bottom-auto md:top-3 lg:-right-5 lg:top-2 w-[188px] sm:w-[230px] md:w-[178px] lg:w-[266px]",
   },
   {
     slot: "tr",
@@ -114,7 +114,7 @@ export function FacetQuickGrid() {
             key={tile.href}
             href={tile.href}
             className={cn(
-              "mf-bento-cut group relative overflow-hidden rounded-[24px] sm:rounded-[28px] bg-anvil hover:bg-anvil-hover border border-seam hover:border-gold/55 p-5 sm:p-7 lg:p-8 min-h-[224px] sm:min-h-[240px] md:min-h-[286px] lg:min-h-[312px] flex flex-col justify-between text-bone transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-3",
+              "mf-bento-cut group relative overflow-hidden rounded-[24px] sm:rounded-[28px] bg-anvil hover:bg-anvil-hover border border-seam hover:border-gold/55 p-5 sm:p-7 lg:p-8 min-h-[224px] sm:min-h-[240px] md:min-h-[324px] lg:min-h-[348px] flex flex-col justify-between text-bone transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-3",
               tile.cutClassName
             )}
           >
@@ -182,26 +182,13 @@ export function FacetQuickGrid() {
         ))}
       </div>
 
-      {/* Zentrales schwebendes Glutkranz-Mühlrad im 4-Wege-Cutout (Desktop & Tablet ab md:) */}
+      {/* Großes frei drehendes Glutkranz-Mühlrad im 4-Wege-Cutout — ohne Ring/Rahmen */}
       <div
         aria-hidden="true"
-        className="hidden md:flex pointer-events-none select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-[152px] h-[152px] lg:w-[184px] lg:h-[184px] items-center justify-center"
+        className="hidden md:flex pointer-events-none select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-[232px] h-[232px] lg:w-[296px] lg:h-[296px] items-center justify-center"
       >
-        {/* Weiche äußere Glut-Aura im dunklen Cutout-Graben */}
-        <span className="absolute -inset-3 rounded-full bg-[radial-gradient(circle,rgba(242,122,51,0.22)_0%,rgba(242,122,51,0.06)_52%,transparent_72%)]" />
-
-        {/* Feiner äußerer orbitaler Technik-Ring */}
-        <span className="absolute -inset-1.5 rounded-full border border-dashed border-gold/25" />
-
-        {/* Geschliffener dunkler Anthrazit-Orb mit drehendem 6-Ebenen-Glutkranz */}
-        <div className="relative w-full h-full rounded-full overflow-hidden bg-night border border-gold/35 shadow-[0_0_36px_rgba(242,122,51,0.24),inset_0_0_26px_rgba(242,122,51,0.14)]">
-          {/* Subtile obere Glas-Reflektion */}
-          <span className="pointer-events-none absolute inset-0 z-20 rounded-full bg-[radial-gradient(75%_45%_at_50%_0%,rgba(247,235,221,0.12),transparent_65%)] ring-1 ring-inset ring-white/10" />
-
-          {/* Animiertes drehendes Glutkranz-Mühlrad */}
-          <div className="relative w-full h-full scale-[0.94]">
-            <GlutkranzMuehle variant="auth" />
-          </div>
+        <div className="relative w-full h-full">
+          <GlutkranzMuehle variant="auth" />
         </div>
       </div>
     </section>
