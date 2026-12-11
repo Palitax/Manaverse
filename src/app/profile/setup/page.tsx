@@ -216,7 +216,7 @@ export default function ProfileSetupPage() {
                     className={cn(
                       "rounded-[24px] p-4 sm:p-5 flex flex-col items-center text-center gap-2 transition-all",
                       selected
-                        ? "bg-[#312242] border-[3px] border-gold shadow-[0_0_26px_rgba(244,198,103,0.18)]"
+                        ? "bg-anvil-hover border-2 border-gold shadow-[0_0_24px_rgba(242,122,51,0.2)]"
                         : unlocked
                         ? "bg-night/60 border border-seam/70 hover:border-seam-strong cursor-pointer"
                         : "bg-night/40 border border-seam/50 opacity-50 cursor-not-allowed"

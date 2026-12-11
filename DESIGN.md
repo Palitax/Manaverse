@@ -5,8 +5,8 @@ Verbindliche Design-Spezifikation für **Manacards+** (Community- & TCG-Marktpla
 ---
 
 ## 1. Visual Theme & Atmosphere
-- **Polarität:** Weicher, dunkler Look auf warmem Violett-Schwarz (**Hintergrund** `#1D1426`) und **Kartenfläche** `#2B1F38`, kombiniert mit den fünf körnigen Original-Verlaufsbildern (`licht-hero`, `licht-verkaufen`, `licht-kaufen`, `licht-tauschen`, `licht-gesucht`) mit `object-fit: cover`.
-- **Markenzeichen:** Der **Glutkranz** (`glutkranz-klein-hell.svg`, optisch passend zum Schriftzug in 22/27 px im Header und 20/22 px im Footer sowie im Glut-Button; `glutkranz-hell.svg` für Großdarstellungen) kombiniert mit dem offiziellen **Manacards+ Wortmarken-Logo** (`manacards-plus-logo.webp`), das Open-Graph-Vorschaubild (`/og-image.jpg`, `1200×630` JPEG mit glühendem Holzrad) sowie das **animierte 6-Ebenen-Mühlrad** (`GlutkranzMuehle`: `rauch-1/2`, 80 s drehendes `rad-holz` + atmendes `rad-glut`, aufsteigende `funken-1/2`) hinter dem Kartenfächer im Hero und auf `/auth`.
+- **Polarität:** Schlichter, ruhiger Anthrazit-Dark-Mode auf **Canvas** `#16171B` und **Kartenfläche** `#1F2127` (Hover `#272A32`, 1px Hairline `#2F323B`), kombiniert mit warmen Creme-Kontrasten (`#F7EBDD`) und gezielt gesetzten **Ember-Orange-Akzenten** (`#F27A33` / `#FF9B5E`) — einheitlich über Startseite, `/auth` und alle Unterseiten (`/sell`, `/buy`, `/trade`, `/looking-for`, `/profile`, `/create`).
+- **Markenzeichen:** Der **Glutkranz** (`glutkranz-klein-hell.svg`, optisch passend zum Schriftzug in 22/27 px im Header und 20/22 px im Footer sowie im Glut-Button; `glutkranz-hell.svg` für Großdarstellungen) kombiniert mit dem offiziellen **Manacards+ Wortmarken-Logo** (`manacards-plus-logo.webp`), das Open-Graph-Vorschaubild (`/og-image.jpg`, `1200×630` JPEG mit glühendem Holzrad) sowie das **animierte 6-Ebenen-Mühlrad** (`GlutkranzMuehle`: `rauch-1/2`, 80 s drehendes `rad-holz` + atmendes `rad-glut`, aufsteigende `funken-1/2`) im Hero und auf `/auth`.
 
 ---
 
@@ -15,13 +15,16 @@ Definiert in [src/app/globals.css](file:///Users/levinrohde/Desktop/_projects/Ma
 
 | Token | Hex | Verwendung |
 | :--- | :--- | :--- |
-| `night` (`canvas`) | `#1D1426` | Seitenhintergrund, Text auf hellen Flächen |
-| `anvil` (`surface-1`) | `#2B1F38` | Inseratkarten, Filterleiste, Formulare, Vitrine |
-| `anvil-hover` (`surface-2`) | `#372847` | Hover-Flächen, aktive Navigations-Pills |
-| `seam` (`hairline`) | `#413252` | Subtile 1px Rahmen & Trennlinien |
-| `bone` / `cream` (`ink`) | `#F7EBDD` | Text auf dunkel, helle Creme-Buttons |
-| `muted` (`ink-muted`) | `#CDBECB` | Metadaten auf `#2B1F38` |
-| `gold` | `#F4C667` | Akzent, Chips (`Neu`, `Slab`, `ETV`), Markierungen, Auswahlrahmen |
+| `night` (`canvas`) | `#16171B` | Seitenhintergrund, eingebettete Karten, Text auf hellen Flächen |
+| `anvil` (`surface-1`) | `#1F2127` | Sektionen, Inseratkarten, Filterleiste, Formulare, Vitrine |
+| `anvil-hover` (`surface-2`) | `#272A32` | Hover-Flächen, aktive Navigations-Pills, sekundäre Chips |
+| `seam` (`hairline`) | `#2F323B` | Subtile 1px Rahmen & Trennlinien |
+| `seam-strong` | `#3B3F4A` | Hover-Rahmen & hervorgehobene Konturen |
+| `bone` / `cream` (`ink`) | `#F7EBDD` | Haupttext auf dunkel, helle Creme-Buttons |
+| `muted` (`ink-muted`) | `#B4B7C2` | Fließtext & Metadaten auf `#1F2127` |
+| `subtle` (`ink-subtle`) | `#878B97` | Sekundäre Beschriftungen & Platzhalter |
+| `gold` / `ember` | `#F27A33` | Primärer Orange-Akzent, Badges (`Neu`, `Slab`, `ETV`), aktive Zustände, Fokus-Ringe |
+| `gold-hover` / `ember-hover` | `#FF9B5E` | Heller Orange-Akzent für Text-Highlights & Soft-Badges auf Dunkel |
 | `error` | `#E85D66` | Fehlerzustände & destruktive Aktionen |
 
 ---

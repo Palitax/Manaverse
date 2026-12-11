@@ -10,7 +10,7 @@ import { CardForgeStudio } from "@/components/forms/card-forge-studio";
 import { TradeBalanceDrawer } from "@/components/cards/trade-balance-drawer";
 import { HoloAvatarFrame } from "@/components/frames/holo-avatar-frame";
 import { MarketEmptyState } from "@/components/market/page-shell";
-import { ForgeCta, SectionBackdrop } from "@/components/brand/manaforge-brand";
+import { ForgeCta } from "@/components/brand/manaforge-brand";
 import { toast } from "@/components/ui/toast";
 import {
   isVerifiedCollector,
@@ -161,12 +161,11 @@ export default function TradePage() {
 
   return (
     <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-4 pb-12 space-y-6">
-      {/* 1. Collapsible Mint Hero Banner (Page 27) */}
+      {/* 1. Collapsible Anthracite Hero Banner */}
       <CollapsibleHeroBanner
         storageKey="mf-hero:trade"
         surfaceClass="mf-card-trade mf-grain"
         backdrop="trade"
-        darkInk
         title="Karten tauschen"
         collapsedHint={activeCountLabel}
         collapsedCta={
@@ -175,7 +174,7 @@ export default function TradePage() {
           </ForgeCta>
         }
         eyebrow={
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-night text-bone text-xs font-bold">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-night border border-seam text-bone text-xs font-bold">
             <span aria-hidden="true" className="w-2 h-2 rounded-full bg-gold" />
             <span>{activeCountLabel}</span>
           </span>
@@ -185,16 +184,16 @@ export default function TradePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left Copy + Forge CTA */}
             <div className="lg:col-span-6 space-y-4 sm:space-y-5 pr-12 sm:pr-0">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-night text-bone text-xs font-bold">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-night border border-seam text-bone text-xs font-bold">
                 <span aria-hidden="true" className="w-2 h-2 rounded-full bg-gold" />
                 <span>{activeCountLabel}</span>
               </span>
 
-              <h1 className="mf-display text-[clamp(36px,4.8vw,54px)] text-night leading-[1.02]">
+              <h1 className="mf-display text-[clamp(36px,4.8vw,54px)] text-bone leading-[1.02]">
                 Karten tauschen
               </h1>
 
-              <p className="text-[15.5px] sm:text-[17px] text-night/82 max-w-[490px] leading-[1.5]">
+              <p className="text-[15.5px] sm:text-[17px] text-muted max-w-[490px] leading-[1.5]">
                 Tausche Karten, Slabs und Sealed-Produkte 1:1 oder mit
                 Wertausgleich. Die ETV-Waage zeigt dir sofort auf den Cent, ob
                 ein Deal ausgeglichen ist.
@@ -218,7 +217,7 @@ export default function TradePage() {
                       alt=""
                       width={180}
                       height={252}
-                      className="w-[106px] sm:w-[122px] h-auto rounded-lg drop-shadow-[0_14px_24px_rgba(29,20,37,0.28)]"
+                      className="w-[106px] sm:w-[122px] h-auto rounded-lg drop-shadow-[0_14px_24px_rgba(0,0,0,0.52)]"
                     />
                   </div>
                   <div className="flex justify-center relative">
@@ -227,19 +226,21 @@ export default function TradePage() {
                       alt=""
                       width={180}
                       height={252}
-                      className="w-[106px] sm:w-[122px] h-auto rounded-lg drop-shadow-[0_14px_24px_rgba(29,20,37,0.28)]"
+                      className="w-[106px] sm:w-[122px] h-auto rounded-lg drop-shadow-[0_14px_24px_rgba(0,0,0,0.52)]"
                     />
-                    <span className="absolute -left-5 bottom-2 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gold border-[2.5px] border-night text-night font-extrabold text-xs sm:text-[13px] flex items-center justify-center tabular-nums shadow-md">
+                    <span className="absolute -left-5 bottom-2 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gold border-[2.5px] border-night text-night font-extrabold text-xs sm:text-[13px] flex items-center justify-center tabular-nums shadow-[0_0_20px_rgba(242,122,51,0.38)]">
                       +50 €
                     </span>
                   </div>
                 </div>
-                <div className="h-2.5 w-full bg-night rounded-full" />
+                <div className="h-2.5 w-full bg-seam-strong rounded-full" />
                 <div className="flex justify-center -mt-0.5">
                   <svg width="48" height="28" viewBox="0 0 58 36" fill="none">
                     <path
                       d="M25.5 3.5 C27.2 0.8, 30.8 0.8, 32.5 3.5 L53.5 30.5 C55.2 32.9, 53.5 36, 50.5 36 L7.5 36 C4.5 36, 2.8 32.9, 4.5 30.5 Z"
-                      fill="#1D1425"
+                      fill="#2F323B"
+                      stroke="#3B3F4A"
+                      strokeWidth="1.5"
                     />
                   </svg>
                 </div>
@@ -247,9 +248,9 @@ export default function TradePage() {
             </div>
           </div>
 
-          {/* 3 Frosted ETV Explanation Steps inside Hero */}
+          {/* 3 Dark Anthracite ETV Explanation Steps inside Hero */}
           <div className="space-y-3">
-            <p className="text-xs sm:text-[13.5px] font-extrabold text-night/85">
+            <p className="text-xs sm:text-[13.5px] font-extrabold text-muted">
               So funktioniert der ETV-Wertausgleich
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -272,19 +273,19 @@ export default function TradePage() {
               ].map((step) => (
                 <div
                   key={step.n}
-                  className="rounded-[18px] bg-white/45 backdrop-blur-xs border border-white/50 p-4 flex items-start gap-3"
+                  className="rounded-[18px] bg-night border border-seam p-4 flex items-start gap-3"
                 >
                   <span
                     aria-hidden="true"
-                    className="w-6 h-6 rounded-full bg-night text-bone text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5"
+                    className="w-6 h-6 rounded-full bg-gold/15 border border-gold/40 text-gold-hover text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5"
                   >
                     {step.n}
                   </span>
                   <div>
-                    <h2 className="font-extrabold text-[14px] text-night leading-snug">
+                    <h2 className="font-extrabold text-[14px] text-bone leading-snug">
                       {step.title}
                     </h2>
-                    <p className="text-[12.5px] text-night/75 leading-[1.42] mt-0.5">
+                    <p className="text-[12.5px] text-muted leading-[1.42] mt-0.5">
                       {step.desc}
                     </p>
                   </div>
@@ -338,9 +339,8 @@ export default function TradePage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="mf-card-trade mf-grain rounded-[24px] p-4 sm:p-5 text-night flex flex-col items-center">
-                <SectionBackdrop variant="trade" />
-                <span className="px-3.5 py-1 rounded-full bg-night text-bone text-xs font-bold mb-3">
+              <div className="relative overflow-hidden rounded-[24px] bg-night border border-seam p-4 sm:p-5 text-bone flex flex-col items-center">
+                <span className="px-3.5 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold-hover text-xs font-bold mb-3">
                   Ausgeglichen
                 </span>
                 <div className="w-full max-w-[340px]">
@@ -383,12 +383,14 @@ export default function TradePage() {
                       </span>
                     )}
                   </div>
-                  <div className="h-2 w-full bg-night rounded-full" />
+                  <div className="h-2 w-full bg-seam-strong rounded-full" />
                   <div className="flex justify-center -mt-0.5">
                     <svg width="38" height="22" viewBox="0 0 58 36" fill="none">
                       <path
                         d="M25.5 3.5 C27.2 0.8, 30.8 0.8, 32.5 3.5 L53.5 30.5 C55.2 32.9, 53.5 36, 50.5 36 L7.5 36 C4.5 36, 2.8 32.9, 4.5 30.5 Z"
-                        fill="#1D1425"
+                        fill="#2F323B"
+                        stroke="#3B3F4A"
+                        strokeWidth="1.5"
                       />
                     </svg>
                   </div>

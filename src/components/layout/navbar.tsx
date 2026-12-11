@@ -64,16 +64,10 @@ export function Navbar() {
   } = useStore();
 
   const isAuthPage = pathname === "/auth";
-  const isAnthracitePage = pathname === "/" || isAuthPage;
   const isProfileSetupPage = pathname === "/profile/setup";
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-40 w-full backdrop-blur-md",
-        isAnthracitePage ? "bg-[#16171B]/95" : "bg-night/95"
-      )}
-    >
+    <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-night/95">
       <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
         {/* Brand Logo — Neues Manacards+ Logo */}
         <Link
@@ -125,24 +119,13 @@ export function Navbar() {
                   className={cn(
                     "relative inline-flex items-center gap-1.5 px-4 min-h-[42px] rounded-full text-[14px] font-semibold transition-colors whitespace-nowrap",
                     isActive
-                      ? isAnthracitePage
-                        ? "bg-[#272A32] text-bone"
-                        : "bg-[#332444] text-bone"
-                      : isAnthracitePage
-                      ? "text-bone/80 hover:text-bone hover:bg-[#1F2127]"
-                      : "text-bone/85 hover:text-bone hover:bg-anvil/70"
+                      ? "bg-anvil-hover text-bone border border-seam"
+                      : "text-bone/80 hover:text-bone hover:bg-anvil"
                   )}
                 >
                   <span>{item.label}</span>
                   {item.badge && (
-                    <span
-                      className={cn(
-                        "px-2 py-0.5 rounded-full text-[10px] font-extrabold leading-none",
-                        isAnthracitePage
-                          ? "bg-[#F27A33] text-[#16171B]"
-                          : "bg-gold text-night"
-                      )}
-                    >
+                    <span className="px-2 py-0.5 rounded-full bg-gold text-night text-[10px] font-extrabold leading-none">
                       {item.badge}
                     </span>
                   )}
@@ -189,25 +172,13 @@ export function Navbar() {
                   onClick={openBoosterModal}
                   className={cn(
                     BTN_SECONDARY,
-                    "inline-flex items-center gap-2 px-3 min-h-[44px] text-xs",
-                    isAnthracitePage &&
-                      "bg-[#1F2127] hover:bg-[#272A32] border-[#2F323B] hover:border-[#3B3F4A]"
+                    "inline-flex items-center gap-2 px-3 min-h-[44px] text-xs"
                   )}
                   title="Booster digital öffnen"
                 >
-                  <Zap
-                    className={cn(
-                      "w-3.5 h-3.5",
-                      isAnthracitePage ? "text-[#F27A33]" : "text-gold"
-                    )}
-                  />
+                  <Zap className="w-3.5 h-3.5 text-gold" />
                   <span className="hidden lg:inline">Booster</span>
-                  <span
-                    className={cn(
-                      "font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-full text-bone tabular-nums",
-                      isAnthracitePage ? "bg-[#16171B]" : "bg-night"
-                    )}
-                  >
+                  <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-full bg-night text-bone tabular-nums">
                     {availableBoosters}
                   </span>
                 </button>
@@ -217,25 +188,13 @@ export function Navbar() {
                   onClick={openBoosterModal}
                   className={cn(
                     BTN_SECONDARY,
-                    "inline-flex items-center gap-2 px-3 min-h-[44px] text-xs",
-                    isAnthracitePage &&
-                      "bg-[#1F2127] hover:bg-[#272A32] border-[#2F323B] hover:border-[#3B3F4A]"
+                    "inline-flex items-center gap-2 px-3 min-h-[44px] text-xs"
                   )}
                   title="Täglicher Gratis-Booster bereit"
                 >
-                  <Gift
-                    className={cn(
-                      "w-3.5 h-3.5",
-                      isAnthracitePage ? "text-[#F27A33]" : "text-gold"
-                    )}
-                  />
+                  <Gift className="w-3.5 h-3.5 text-gold" />
                   <span className="hidden lg:inline">Gratis-Booster</span>
-                  <span
-                    className={cn(
-                      "w-1.5 h-1.5 rounded-full",
-                      isAnthracitePage ? "bg-[#F27A33]" : "bg-gold"
-                    )}
-                  />
+                  <span className="w-1.5 h-1.5 rounded-full bg-gold" />
                 </button>
               ) : null}
 
@@ -253,12 +212,7 @@ export function Navbar() {
               <Link
                 href="/profile"
                 aria-label={`Profil von ${currentUser.username}`}
-                className={cn(
-                  "inline-flex items-center gap-2 pl-1.5 pr-1.5 sm:pr-3.5 min-h-[44px] rounded-full border transition-colors",
-                  isAnthracitePage
-                    ? "bg-[#1F2127] hover:bg-[#272A32] border-[#2F323B] hover:border-[#3B3F4A]"
-                    : "bg-anvil hover:bg-anvil-hover border-seam hover:border-seam-strong"
-                )}
+                className="inline-flex items-center gap-2 pl-1.5 pr-1.5 sm:pr-3.5 min-h-[44px] rounded-full bg-anvil hover:bg-anvil-hover border border-seam hover:border-seam-strong transition-colors"
               >
                 <HoloAvatarFrame
                   avatarUrl={currentUser.avatarUrl}
@@ -281,12 +235,7 @@ export function Navbar() {
       {!isAuthPage && !isProfileSetupPage && (
         <nav
           aria-label="Mobile Navigation"
-          className={cn(
-            "md:hidden fixed inset-x-0 bottom-0 z-50 backdrop-blur-md border-t pb-[env(safe-area-inset-bottom)]",
-            isAnthracitePage
-              ? "bg-[#1F2127]/95 border-[#2F323B]"
-              : "bg-anvil/95 border-seam"
-          )}
+          className="md:hidden fixed inset-x-0 bottom-0 z-50 bg-anvil/95 backdrop-blur-md border-t border-seam pb-[env(safe-area-inset-bottom)]"
         >
           <div className="grid grid-cols-5 items-center px-1.5 py-1.5 gap-1">
             {NAV_ITEMS.slice(0, 2).map((item) => {
@@ -301,22 +250,14 @@ export function Navbar() {
                   className={cn(
                     "flex flex-col items-center justify-center min-h-[48px] rounded-2xl px-1 transition-colors",
                     isActive
-                      ? isAnthracitePage
-                        ? "bg-[#16171B] text-bone font-semibold"
-                        : "bg-night text-bone font-semibold"
-                      : isAnthracitePage
-                      ? "text-[#878B97] hover:text-bone"
+                      ? "bg-night text-bone font-semibold"
                       : "text-subtle hover:text-bone"
                   )}
                 >
                   <Icon
                     className={cn(
                       "w-[18px] h-[18px] shrink-0",
-                      isActive
-                        ? isAnthracitePage
-                          ? "text-[#F27A33]"
-                          : item.activeIcon
-                        : "text-current"
+                      isActive ? "text-gold" : "text-current"
                     )}
                   />
                   <span className="text-[10px] leading-tight mt-1 truncate max-w-full">
@@ -331,7 +272,7 @@ export function Navbar() {
               <Link
                 href="/create"
                 aria-label="Karte inserieren"
-                className="flex flex-col items-center justify-center min-h-[48px] rounded-2xl bg-bone text-[#16171B] font-bold transition-transform active:scale-95"
+                className="flex flex-col items-center justify-center min-h-[48px] rounded-2xl bg-bone text-night font-bold transition-transform active:scale-95"
               >
                 <Plus className="w-5 h-5 stroke-[2.5]" />
                 <span className="text-[10px] leading-tight mt-0.5">Neu</span>
@@ -341,7 +282,7 @@ export function Navbar() {
                 type="button"
                 onClick={() => openAuthModal("login")}
                 aria-label="Anmelden zum Inserieren"
-                className="flex flex-col items-center justify-center min-h-[48px] rounded-2xl bg-bone text-[#16171B] font-bold transition-transform active:scale-95 cursor-pointer"
+                className="flex flex-col items-center justify-center min-h-[48px] rounded-2xl bg-bone text-night font-bold transition-transform active:scale-95 cursor-pointer"
               >
                 <Plus className="w-5 h-5 stroke-[2.5]" />
                 <span className="text-[10px] leading-tight mt-0.5">Neu</span>
@@ -360,22 +301,14 @@ export function Navbar() {
                   className={cn(
                     "flex flex-col items-center justify-center min-h-[48px] rounded-2xl px-1 transition-colors",
                     isActive
-                      ? isAnthracitePage
-                        ? "bg-[#16171B] text-bone font-semibold"
-                        : "bg-night text-bone font-semibold"
-                      : isAnthracitePage
-                      ? "text-[#878B97] hover:text-bone"
+                      ? "bg-night text-bone font-semibold"
                       : "text-subtle hover:text-bone"
                   )}
                 >
                   <Icon
                     className={cn(
                       "w-[18px] h-[18px] shrink-0",
-                      isActive
-                        ? isAnthracitePage
-                          ? "text-[#F27A33]"
-                          : item.activeIcon
-                        : "text-current"
+                      isActive ? "text-gold" : "text-current"
                     )}
                   />
                   <span className="text-[10px] leading-tight mt-1 truncate max-w-full">

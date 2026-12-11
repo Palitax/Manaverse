@@ -84,11 +84,10 @@ export function CollapsibleHeroBanner({
   return (
     <header
       className={cn(
-        "relative mf-section-radius px-6 py-7 sm:px-9 sm:py-9 lg:px-12 lg:py-11",
+        "relative mf-section-radius px-6 py-7 sm:px-9 sm:py-9 lg:px-12 lg:py-11 bg-anvil border border-seam text-bone",
         backdrop ? "overflow-hidden" : "overflow-visible",
         collapsed && "py-5 sm:py-6 lg:py-6",
         surfaceClass,
-        darkInk ? "text-night" : "text-bone",
         className
       )}
     >
@@ -102,11 +101,8 @@ export function CollapsibleHeroBanner({
         aria-controls={panelId}
         aria-label={collapsed ? "Kopfbereich ausklappen" : "Kopfbereich einklappen"}
         className={cn(
-          "absolute top-4 right-4 sm:top-6 sm:right-6 z-20 inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-3 sm:px-4 rounded-full text-xs font-bold transition-colors cursor-pointer backdrop-blur-xs",
-          collapsed && "sm:top-1/2 sm:-translate-y-1/2",
-          darkInk
-            ? "bg-night/18 hover:bg-night/28 text-night border border-night/15"
-            : "bg-night/45 hover:bg-night/65 text-bone border border-bone/15"
+          "absolute top-4 right-4 sm:top-6 sm:right-6 z-20 inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-3 sm:px-4 rounded-full text-xs font-bold transition-colors cursor-pointer backdrop-blur-xs bg-night/80 hover:bg-anvil-hover text-bone border border-seam hover:border-seam-strong",
+          collapsed && "sm:top-1/2 sm:-translate-y-1/2"
         )}
       >
         <span className="hidden min-[360px]:inline">
@@ -128,12 +124,7 @@ export function CollapsibleHeroBanner({
             </h1>
             {eyebrow && <div className="shrink-0">{eyebrow}</div>}
             {!eyebrow && collapsedHint && (
-              <p
-                className={cn(
-                  "text-xs sm:text-sm truncate max-w-md",
-                  darkInk ? "text-night/75" : "text-bone/80"
-                )}
-              >
+              <p className="text-xs sm:text-sm truncate max-w-md text-muted">
                 {collapsedHint}
               </p>
             )}

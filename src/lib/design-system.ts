@@ -10,16 +10,12 @@ import {
 
 /**
  * ==============================================================================
- * MANAFORGE REDESIGN v2.0 — DESIGN SYSTEM & PILLAR TOKENS
+ * MANAFORGE DESIGN SYSTEM — ANTHRAZIT DARK & EMBER ORANGE
  * ==============================================================================
  * Core Rules:
- *   - Canvas: Deep Aubergine-Obsidian (#1D1425), Surfaces: Anvil (#261B31), Seam (#3C2E4C)
- *   - Ink & Light Pill CTAs: Warm Cream (#F7EBDD), Accent Gold (#F1C367)
- *   - 4 Pillar Facet Worlds:
- *       01 // VERKAUFEN  (sell)  → Gold/Amber (#F1C367) · .mf-card-sell (dark ink)
- *       02 // KAUFEN     (buy)   → Cobalt/Periwinkle (#8EA0FF) · .mf-card-buy (cream ink)
- *       03 // TAUSCHEN   (trade) → Mint/Sage (#7AD3B8) · .mf-card-trade (dark ink)
- *       04 // GESUCHT    (want)  → Plum/Coral (#E5806E) · .mf-card-seek (cream ink)
+ *   - Canvas: Deep Anthracite (#16171B), Surface: #1F2127, Hover: #272A32, Seam: #2F323B
+ *   - Ink & Light Pill CTAs: Warm Cream (#F7EBDD), Accent Ember Orange (#F27A33 / #FF9B5E)
+ *   - All 4 Pillar Facets share the clean anthracite dark surface with subtle orange accents.
  */
 
 export type ModeKey = "sell" | "buy" | "trade" | "want";
@@ -70,10 +66,10 @@ export const MODE_THEME: Record<ModeKey, ModeTheme> = {
     num: "01",
     label: "Verkaufen",
     badge: "Verkauf",
-    hex: "#F1C367",
-    discordColor: 15844199,
+    hex: "#F27A33",
+    discordColor: 15891003,
     surfaceClass: "mf-card-sell",
-    onGradientInk: "text-night",
+    onGradientInk: "text-bone",
     icon: SellPillarIcon,
     text: "text-sell",
     textSoft: "text-sell",
@@ -91,8 +87,8 @@ export const MODE_THEME: Record<ModeKey, ModeTheme> = {
     num: "02",
     label: "Kaufen",
     badge: "Sofortkauf",
-    hex: "#8EA0FF",
-    discordColor: 9347327,
+    hex: "#FF9B5E",
+    discordColor: 16751454,
     surfaceClass: "mf-card-buy",
     onGradientInk: "text-bone",
     icon: BuyPillarIcon,
@@ -112,10 +108,10 @@ export const MODE_THEME: Record<ModeKey, ModeTheme> = {
     num: "03",
     label: "Tauschen",
     badge: "Tausch",
-    hex: "#7AD3B8",
-    discordColor: 8049592,
+    hex: "#F27A33",
+    discordColor: 15891003,
     surfaceClass: "mf-card-trade",
-    onGradientInk: "text-night",
+    onGradientInk: "text-bone",
     icon: TradePillarIcon,
     text: "text-trade",
     textSoft: "text-trade",
@@ -133,8 +129,8 @@ export const MODE_THEME: Record<ModeKey, ModeTheme> = {
     num: "04",
     label: "Gesucht",
     badge: "Gesuch",
-    hex: "#E5806E",
-    discordColor: 15040622,
+    hex: "#FF9B5E",
+    discordColor: 16751454,
     surfaceClass: "mf-card-seek",
     onGradientInk: "text-bone",
     icon: SeekPillarIcon,

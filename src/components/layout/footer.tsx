@@ -1,9 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { ManaforgeLockup } from "@/components/brand/manaforge-brand";
-import { cn } from "@/lib/utils";
 
 const FOOTER_LINKS = [
   { label: "Verkaufen", href: "/sell" },
@@ -13,16 +11,8 @@ const FOOTER_LINKS = [
 ];
 
 export function Footer() {
-  const pathname = usePathname();
-  const isAnthracitePage = pathname === "/" || pathname === "/auth";
-
   return (
-    <footer
-      className={cn(
-        "mt-auto pt-10 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:py-12",
-        isAnthracitePage ? "bg-[#16171B] border-t border-[#2F323B]/60" : "bg-night"
-      )}
-    >
+    <footer className="mt-auto pt-10 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:py-12 bg-night border-t border-seam/60">
       <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           {/* Brand Logo */}
@@ -47,14 +37,7 @@ export function Footer() {
               >
                 <span>{item.label}</span>
                 {item.badge && (
-                  <span
-                    className={cn(
-                      "px-2 py-0.5 rounded-full text-[10px] font-extrabold leading-none",
-                      isAnthracitePage
-                        ? "bg-[#F27A33] text-[#16171B]"
-                        : "bg-gold text-night"
-                    )}
-                  >
+                  <span className="px-2 py-0.5 rounded-full bg-gold text-night text-[10px] font-extrabold leading-none">
                     {item.badge}
                   </span>
                 )}
@@ -63,7 +46,7 @@ export function Footer() {
           </nav>
 
           {/* Byline */}
-          <p className="text-[14px] md:text-[13px] text-bone/75 font-medium">
+          <p className="text-[14px] md:text-[13px] text-muted font-medium">
             by Manacards, 2026
           </p>
         </div>

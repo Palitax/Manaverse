@@ -173,32 +173,29 @@ export function ManaCardsLockup({
 export const ManaforgeLockup = ManaCardsLockup;
 
 /**
- * Körniges Original-Verlaufsbild mit object-fit: cover absolut hinter dem Inhalt.
+ * Dezenter warmer Glut-Schimmer hinter Sektionen im Anthrazit-Farbschema.
  */
 export type BackdropVariant = "hero" | "sell" | "buy" | "trade" | "seek";
 
-const BACKDROP_MAP: Record<BackdropVariant, string> = {
-  hero: "/redesign/grafiken/licht-hero.webp",
-  sell: "/redesign/grafiken/licht-verkaufen.webp",
-  buy: "/redesign/grafiken/licht-kaufen.webp",
-  trade: "/redesign/grafiken/licht-tauschen.webp",
-  seek: "/redesign/grafiken/licht-gesucht.webp",
+const BACKDROP_GLOW_MAP: Record<BackdropVariant, string> = {
+  hero: "radial-gradient(50% 62% at 75% 50%, rgba(242, 122, 51, 0.10), transparent 72%)",
+  sell: "radial-gradient(48% 55% at 85% 12%, rgba(242, 122, 51, 0.08), transparent 72%)",
+  buy: "radial-gradient(50% 56% at 76% 48%, rgba(242, 122, 51, 0.08), transparent 72%)",
+  trade: "radial-gradient(52% 48% at 50% 60%, rgba(242, 122, 51, 0.08), transparent 72%)",
+  seek: "radial-gradient(48% 56% at 28% 50%, rgba(242, 122, 51, 0.08), transparent 72%)",
 };
 
 export function SectionBackdrop({
   variant,
-  priority = false,
 }: {
   variant: BackdropVariant;
   priority?: boolean;
 }) {
   return (
-    <img
-      src={BACKDROP_MAP[variant]}
-      alt=""
+    <div
       aria-hidden="true"
-      fetchPriority={priority ? "high" : undefined}
-      className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none !z-0"
+      style={{ background: BACKDROP_GLOW_MAP[variant] }}
+      className="absolute inset-0 w-full h-full pointer-events-none select-none !z-0"
     />
   );
 }
@@ -406,7 +403,7 @@ export function AppleIcon({ className = "w-5 h-5" }: BrandIconProps) {
 }
 
 /**
- * Warmes Gold-Prüfsiegel mit Haken (#F4C667 + #1D1426).
+ * Warmes Ember-Prüfsiegel mit Haken (#F27A33 + #16171B).
  */
 export function GoldCheckBadge({
   size = 16,
@@ -430,12 +427,12 @@ export function GoldCheckBadge({
     >
       <path
         d="M12 1.8 L14.7 3.6 L18 3.3 L19.2 6.3 L22 8.2 L21.2 11.4 L22.5 14.4 L19.8 16.4 L19.3 19.7 L16 20.1 L13.8 22.5 L10.8 21.1 L7.6 22 L6.1 19 L3 17.8 L3.4 14.5 L1.5 11.8 L3.7 9.3 L3.6 6 L6.8 5 L8.8 2.4 Z"
-        fill="#F4C667"
+        fill="#F27A33"
       />
       <path
         d="M8.3 12.2 L10.8 14.7 L15.9 9.5"
         fill="none"
-        stroke="#1D1426"
+        stroke="#16171B"
         strokeWidth="2.4"
         strokeLinecap="round"
         strokeLinejoin="round"

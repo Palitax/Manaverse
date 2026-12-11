@@ -244,7 +244,7 @@ export default function SellPage() {
             <button
               type="button"
               onClick={() => setStatusTab("active")}
-              className="rounded-[20px] bg-[#312341] hover:bg-[#3A2A4D] border border-seam/70 px-4 sm:px-5 py-4 sm:py-5 text-left transition-colors cursor-pointer"
+              className="rounded-[20px] bg-night hover:bg-anvil-hover border border-seam px-4 sm:px-5 py-4 sm:py-5 text-left transition-colors cursor-pointer"
             >
               <span className="block font-display font-extrabold text-[26px] sm:text-[32px] text-bone leading-none tabular-nums">
                 {activeListings.length}
@@ -257,7 +257,7 @@ export default function SellPage() {
             <button
               type="button"
               onClick={() => setStatusTab("draft")}
-              className="rounded-[20px] bg-[#312341] hover:bg-[#3A2A4D] border border-seam/70 px-4 sm:px-5 py-4 sm:py-5 text-left transition-colors cursor-pointer"
+              className="rounded-[20px] bg-night hover:bg-anvil-hover border border-seam px-4 sm:px-5 py-4 sm:py-5 text-left transition-colors cursor-pointer"
             >
               <span className="block font-display font-extrabold text-[26px] sm:text-[32px] text-bone leading-none tabular-nums">
                 {draftListings.length}
@@ -270,7 +270,7 @@ export default function SellPage() {
             <button
               type="button"
               onClick={() => setStatusTab("sold")}
-              className="rounded-[20px] bg-[#312341] hover:bg-[#3A2A4D] border border-seam/70 px-4 sm:px-5 py-4 sm:py-5 text-left transition-colors cursor-pointer"
+              className="rounded-[20px] bg-night hover:bg-anvil-hover border border-seam px-4 sm:px-5 py-4 sm:py-5 text-left transition-colors cursor-pointer"
             >
               <span className="block font-display font-extrabold text-[26px] sm:text-[32px] text-bone leading-none tabular-nums">
                 {soldListings.length}
@@ -283,29 +283,30 @@ export default function SellPage() {
         </div>
       </CollapsibleHeroBanner>
 
-      {/* 2. Golden Direktankauf Banner Card (Page 26 Middle) */}
+      {/* 2. Anthrazit Direktankauf Banner Card */}
       <section
         aria-labelledby="bulk-ankauf-heading"
-        className="mf-card-sell mf-grain mf-section-radius px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12 text-night"
+        className="mf-card-sell mf-grain mf-section-radius px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12 text-bone"
       >
         <SectionBackdrop variant="sell" />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
           {/* Left Copy & 3 Steps */}
           <div className="lg:col-span-7 space-y-5">
-            <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-night text-bone text-xs font-bold">
-              Direktankauf, Auszahlung in 24 Stunden
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-night border border-gold/40 text-gold-hover text-xs font-bold">
+              <span aria-hidden="true" className="w-2 h-2 rounded-full bg-gold" />
+              <span>Direktankauf, Auszahlung in 24 Stunden</span>
             </span>
 
             <h2
               id="bulk-ankauf-heading"
-              className="mf-h1 text-[clamp(30px,4vw,46px)] text-night leading-[1.04]"
+              className="mf-h1 text-[clamp(30px,4vw,46px)] text-bone leading-[1.04]"
             >
               Ganze Sammlung
               <br />
               verkaufen?
             </h2>
 
-            <p className="text-[15px] sm:text-[16.5px] text-night/82 max-w-[520px] leading-[1.5]">
+            <p className="text-[15px] sm:text-[16.5px] text-muted max-w-[520px] leading-[1.5]">
               Einzelne Holos, Graded Slabs oder ganze Binder: Reich alles
               gesammelt ein. Die Auszahlung kommt per PayPal oder IBAN.
             </p>
@@ -332,15 +333,15 @@ export default function SellPage() {
                 <div key={step.n} className="flex items-start gap-2.5">
                   <span
                     aria-hidden="true"
-                    className="w-6 h-6 rounded-full bg-night text-bone text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5"
+                    className="w-6 h-6 rounded-full bg-gold/15 border border-gold/40 text-gold-hover text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5"
                   >
                     {step.n}
                   </span>
                   <div>
-                    <p className="font-extrabold text-[14px] text-night leading-snug">
+                    <p className="font-extrabold text-[14px] text-bone leading-snug">
                       {step.title}
                     </p>
-                    <p className="text-[12.5px] text-night/75 leading-snug mt-0.5">
+                    <p className="text-[12.5px] text-subtle leading-snug mt-0.5">
                       {step.desc}
                     </p>
                   </div>
@@ -530,7 +531,7 @@ export default function SellPage() {
                             "inline-flex px-3 py-1 rounded-full text-[11.5px] font-bold leading-none",
                             card.condition === "Graded"
                               ? "bg-gold text-night font-extrabold"
-                              : "bg-[#352745] text-bone/90"
+                              : "bg-anvil-hover border border-seam text-bone/90"
                           )}
                         >
                           {condLabel}

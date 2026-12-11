@@ -458,7 +458,7 @@ export default function LookingForPage() {
           </ForgeCta>
         }
         eyebrow={
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-night/55 text-bone text-xs font-bold">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-night border border-seam text-bone text-xs font-bold">
             <span aria-hidden="true" className="w-2 h-2 rounded-full bg-gold" />
             <span>{activeCountLabel}</span>
           </span>
@@ -467,7 +467,7 @@ export default function LookingForPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Left Copy & Forge CTA */}
           <div className="lg:col-span-6 space-y-4 sm:space-y-5 pr-12 sm:pr-0">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-night/55 text-bone text-xs font-bold">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-night border border-seam text-bone text-xs font-bold">
               <span aria-hidden="true" className="w-2 h-2 rounded-full bg-gold" />
               <span>{activeCountLabel}</span>
             </span>
@@ -476,7 +476,7 @@ export default function LookingForPage() {
               Gesuchte Karten
             </h1>
 
-            <p className="text-[15.5px] sm:text-[17px] text-bone/86 max-w-[490px] leading-[1.5]">
+            <p className="text-[15.5px] sm:text-[17px] text-muted max-w-[490px] leading-[1.5]">
               Fehlt dir eine Karte fürs Set? Schreib ein Gesuch mit
               Maximalbudget. Es landet live im Discord-Kanal #gesucht.
             </p>
@@ -492,8 +492,8 @@ export default function LookingForPage() {
             className="lg:col-span-6 flex items-center justify-center lg:justify-end pt-2 select-none"
           >
             <div className="relative flex items-center gap-3 sm:gap-4">
-              <div className="w-[155px] sm:w-[178px] -rotate-[4deg] rounded-[22px] bg-bone text-night p-3 shadow-[0_20px_38px_rgba(12,6,20,0.45)]">
-                <p className="text-center font-extrabold text-[17px] tracking-[-0.02em] text-night mb-2">
+              <div className="w-[155px] sm:w-[178px] -rotate-[4deg] rounded-[22px] bg-night border border-seam-strong text-bone p-3 shadow-[0_20px_38px_rgba(0,0,0,0.48)]">
+                <p className="text-center font-extrabold text-[17px] tracking-[-0.02em] text-bone mb-2">
                   Gesucht
                 </p>
                 <img
@@ -503,14 +503,16 @@ export default function LookingForPage() {
                   height={308}
                   className="w-full h-auto rounded-lg"
                 />
-                <p className="text-center font-extrabold text-[13px] text-night mt-2 tabular-nums">
+                <p className="text-center font-extrabold text-[13px] text-gold-hover mt-2 tabular-nums">
                   bis 60 €
                 </p>
               </div>
 
-              <div className="rounded-[18px] bg-night/88 border border-bone/12 p-3.5 sm:p-4 shadow-[0_18px_36px_rgba(12,6,20,0.42)] max-w-[200px]">
-                <p className="text-xs font-extrabold text-bone mb-2">#gesucht</p>
-                <div className="rounded-xl bg-[#2E213D] px-3 py-2 text-[11.5px] text-bone/90 leading-snug">
+              <div className="rounded-[18px] bg-night border border-seam p-3.5 sm:p-4 shadow-[0_18px_36px_rgba(0,0,0,0.42)] max-w-[200px]">
+                <p className="text-xs font-extrabold text-bone mb-2">
+                  <span className="text-gold">#</span>gesucht
+                </p>
+                <div className="rounded-xl bg-anvil border border-seam px-3 py-2 text-[11.5px] text-muted leading-snug">
                   Hab ich doppelt! Schreib mir.
                 </div>
               </div>
@@ -657,7 +659,7 @@ export default function LookingForPage() {
                           )}
                           <div className="flex items-center gap-2 mt-2 flex-wrap">
                             <CircularFlagBadge lang={card.language} size="sm" />
-                            <span className="px-2.5 py-0.5 rounded-full bg-[#352745] text-bone/90 text-[11px] font-bold">
+                            <span className="px-2.5 py-0.5 rounded-full bg-anvil-hover border border-seam text-bone/90 text-[11px] font-bold">
                               {condLabel}
                             </span>
                           </div>

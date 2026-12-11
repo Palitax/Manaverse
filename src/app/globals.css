@@ -1,47 +1,48 @@
 @import "tailwindcss";
 
 /* ==============================================================================
-   MANACARDS+ REDESIGN — ÜBERGABE-SPEZIFIKATION (Gabarito · #1D1426 · #2B1F38)
-   Hintergrund #1D1426 · Kartenfläche #2B1F38 · Creme #F7EBDD · Gold #F4C667
-   Gedämpft #CDBECB · Schrift: Gabarito 400–800 (überall eine Familie)
+   MANACARDS+ DESIGN SYSTEM — ANTHRAZIT DARK & EMBER ORANGE (#16171B · #1F2127)
+   Canvas #16171B · Surface #1F2127 · Hover #272A32 · Border #2F323B
+   Ink #F7EBDD · Muted #B4B7C2 · Subtle #878B97 · Accent #F27A33 / #FF9B5E
+   Schrift: Gabarito 400–800 (überall eine Familie)
    ============================================================================== */
 @theme {
-  /* Core Palette (exact handoff tokens) */
-  --color-night: #1D1426;
-  --color-anvil: #2B1F38;
-  --color-anvil-hover: #372847;
-  --color-seam: #413252;
-  --color-seam-strong: #5B4870;
+  /* Core Palette (unified anthracite + ember orange) */
+  --color-night: #16171B;
+  --color-anvil: #1F2127;
+  --color-anvil-hover: #272A32;
+  --color-seam: #2F323B;
+  --color-seam-strong: #3B3F4A;
   --color-bone: #F7EBDD;
   --color-cream: #F7EBDD;
-  --color-muted: #CDBECB;
-  --color-subtle: #A291AA;
-  --color-gold: #F4C667;
-  --color-gold-hover: #F8D280;
-  --color-ember: #F4C667;
-  --color-ember-hover: #F8D280;
+  --color-muted: #B4B7C2;
+  --color-subtle: #878B97;
+  --color-gold: #F27A33;
+  --color-gold-hover: #FF9B5E;
+  --color-ember: #F27A33;
+  --color-ember-hover: #FF9B5E;
   --color-forge-plum: #7A2A55;
   --color-forge-orange: #E2551B;
   --color-forge-gold: #F4C667;
   --color-error: #E85D66;
 
-  /* 4 Pillar Facet Colors */
-  --color-sell: #F4C667;
-  --color-buy: #8EA0FF;
-  --color-trade: #7AD3B8;
-  --color-seek: #E5806E;
+  /* 4 Pillar Facet Colors (harmonized subtle orange tones) */
+  --color-sell: #F27A33;
+  --color-buy: #FF9B5E;
+  --color-trade: #F27A33;
+  --color-seek: #FF9B5E;
 
   /* Semantic Surface & Ink Aliases */
-  --color-canvas: #1D1426;
-  --color-surface-1: #2B1F38;
-  --color-surface-2: #372847;
-  --color-surface-3: #433256;
-  --color-surface-4: #513D66;
-  --color-hairline: #413252;
-  --color-hairline-strong: #5B4870;
+  --color-canvas: #16171B;
+  --color-surface-1: #1F2127;
+  --color-surface-2: #272A32;
+  --color-surface-3: #2E323C;
+  --color-surface-4: #373B47;
+  --color-hairline: #2F323B;
+  --color-hairline-strong: #3B3F4A;
   --color-ink: #F7EBDD;
-  --color-ink-muted: #CDBECB;
-  --color-ink-subtle: #A291AA;
+  --color-ink-muted: #B4B7C2;
+  --color-ink-subtle: #878B97;
   --color-discord: #5865F2;
 
   /* Radius Scale */
@@ -183,7 +184,7 @@
   }
 
   /* ============================================================================
-     5 ORIGINAL GRAINY GRADIENT WORLDS (from manaforge-uebergabe.zip)
+     UNIFIED ANTHRACITE SECTION SURFACES (clean dark #1F2127 + subtle ember aura)
      ============================================================================ */
   .mf-grain {
     position: relative;
@@ -197,47 +198,21 @@
   }
 
   .mf-section-radius {
-    border-radius: clamp(32px, 4vw, 56px);
+    border-radius: clamp(28px, 3.6vw, 44px);
   }
 
-  /* Hero: licht-hero.webp */
-  .mf-card-hero {
-    background-color: #462A65;
-    background-image: url("/redesign/grafiken/licht-hero.webp");
-    background-size: cover;
-    background-position: center;
-  }
-
-  /* Verkaufen: licht-verkaufen.webp */
-  .mf-card-sell {
-    background-color: #F3C46A;
-    background-image: url("/redesign/grafiken/licht-verkaufen.webp");
-    background-size: cover;
-    background-position: center;
-  }
-
-  /* Kaufen: licht-kaufen.webp */
-  .mf-card-buy {
-    background-color: #443B9F;
-    background-image: url("/redesign/grafiken/licht-kaufen.webp");
-    background-size: cover;
-    background-position: center;
-  }
-
-  /* Tauschen: licht-tauschen.webp */
-  .mf-card-trade {
-    background-color: #7AC9B2;
-    background-image: url("/redesign/grafiken/licht-tauschen.webp");
-    background-size: cover;
-    background-position: center;
-  }
-
-  /* Gesucht: licht-gesucht.webp */
+  .mf-card-hero,
+  .mf-card-sell,
+  .mf-card-buy,
+  .mf-card-trade,
   .mf-card-seek {
-    background-color: #4A2346;
-    background-image: url("/redesign/grafiken/licht-gesucht.webp");
-    background-size: cover;
-    background-position: center;
+    background-color: #1F2127;
+    border: 1px solid #2F323B;
+    background-image: radial-gradient(
+      52% 60% at 80% 10%,
+      rgba(242, 122, 51, 0.08),
+      transparent 72%
+    );
   }
 
   /* ============================================================================
@@ -294,7 +269,7 @@
     inset: 3px;
     z-index: -1;
     border-radius: inherit;
-    background: var(--mf-forge-btn-bg, #1D1426);
+    background: var(--mf-forge-btn-bg, #16171B);
   }
 
   .mf-btn-forge .mf-cta-logo {
@@ -341,7 +316,7 @@
   }
 
   .mf-btn-forge:focus-visible {
-    outline: 3px solid #F4C667;
+    outline: 3px solid #F27A33;
     outline-offset: 5px;
   }
 
@@ -349,10 +324,6 @@
     opacity: 0.45;
     cursor: not-allowed;
     animation: none;
-  }
-
-  :where(.mf-card-sell, .mf-card-trade) :focus-visible {
-    outline-color: #1D1426;
   }
 
   @media (forced-colors: active) {
@@ -861,8 +832,8 @@
   max-width: 320px;
   padding: 14px;
   border-radius: 26px;
-  background: linear-gradient(145deg, rgba(58, 43, 76, 0.94) 0%, rgba(38, 27, 49, 0.97) 55%, rgba(24, 16, 32, 0.98) 100%);
-  border: 1px solid rgba(247, 235, 221, 0.2);
+  background: linear-gradient(145deg, rgba(45, 48, 58, 0.96) 0%, rgba(31, 33, 39, 0.98) 55%, rgba(22, 23, 27, 0.99) 100%);
+  border: 1px solid rgba(247, 235, 221, 0.16);
   box-shadow: inset 0 1px 1px rgba(247, 235, 221, 0.18), inset 0 -1px 1px rgba(0, 0, 0, 0.55);
   position: relative;
   overflow: visible;
@@ -926,7 +897,7 @@
   font-family: var(--font-mono);
   font-size: 9px;
   font-weight: 600;
-  color: #534461;
+  color: #5E6270;
   letter-spacing: 0.06em;
 }
 
@@ -943,7 +914,7 @@
 .set-info {
   font-family: var(--font-mono);
   font-size: 10px;
-  color: #625370;
+  color: #5E6270;
   margin: 2px 0 0;
 }
 
@@ -951,7 +922,7 @@
   margin-top: 12px;
   position: relative;
   border-radius: 12px;
-  background: #140D1B;
+  background: #121317;
   padding: 8px;
   border: 1px solid var(--color-seam);
   z-index: 10;

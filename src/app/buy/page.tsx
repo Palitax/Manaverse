@@ -123,7 +123,7 @@ export default function BuyPage() {
           </ForgeCta>
         }
         eyebrow={
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-night/55 text-bone text-xs font-bold">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-night border border-seam text-bone text-xs font-bold">
             <span aria-hidden="true" className="w-2 h-2 rounded-full bg-gold" />
             <span>{activeCountLabel}</span>
           </span>
@@ -132,7 +132,7 @@ export default function BuyPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
           {/* Left Copy & Forge CTA */}
           <div className="lg:col-span-7 space-y-4 sm:space-y-5 pr-12 sm:pr-0">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-night/55 text-bone text-xs font-bold">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-night border border-seam text-bone text-xs font-bold">
               <span aria-hidden="true" className="w-2 h-2 rounded-full bg-gold" />
               <span>{activeCountLabel}</span>
             </span>
@@ -141,7 +141,7 @@ export default function BuyPage() {
               Karten kaufen
             </h1>
 
-            <p className="text-[15.5px] sm:text-[17px] text-bone/88 max-w-[520px] leading-[1.5]">
+            <p className="text-[15.5px] sm:text-[17px] text-muted max-w-[520px] leading-[1.5]">
               Einzelkarten und Graded Slabs direkt aus der Community, mit klaren
               Zuständen und ohne Käufergebühren.
             </p>

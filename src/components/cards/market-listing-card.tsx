@@ -239,10 +239,8 @@ export function MarketListingCard({
           aria-label={`Details für ${slabTitle.cleanName} öffnen`}
           style={{
             background: isSlab
-              ? "radial-gradient(circle at 50% 44%, rgba(244,198,103,0.22) 0%, rgba(122,42,85,0.22) 48%, #1D1426 88%)"
-              : mode === "trade"
-              ? "radial-gradient(circle at 50% 44%, rgba(122,211,184,0.24) 0%, rgba(56,112,126,0.20) 48%, #1D1426 88%)"
-              : "radial-gradient(circle at 50% 44%, rgba(142,160,255,0.26) 0%, rgba(75,58,154,0.24) 48%, #1D1426 88%)",
+              ? "radial-gradient(circle at 50% 44%, rgba(242,122,51,0.16) 0%, rgba(31,33,39,0.5) 54%, #16171B 92%)"
+              : "radial-gradient(circle at 50% 44%, rgba(242,122,51,0.10) 0%, rgba(31,33,39,0.45) 54%, #16171B 92%)",
           }}
           className="relative w-full rounded-[24px] aspect-[4/5] flex items-center justify-center p-4 overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-gold"
         >
@@ -310,7 +308,7 @@ export function MarketListingCard({
                     "inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold leading-none",
                     isSlab
                       ? "bg-gold text-night font-extrabold"
-                      : "bg-[#352745] text-bone/90"
+                      : "bg-anvil-hover border border-seam text-bone/90"
                   )}
                 >
                   {isSlab ? "PSA / Graded" : conditionLabel}
@@ -364,7 +362,7 @@ export function MarketListingCard({
                 {wantTags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-2.5 py-1 rounded-full bg-[#352745] text-bone/90 text-[11px] font-semibold leading-none max-w-[140px] truncate"
+                    className="px-2.5 py-1 rounded-full bg-anvil-hover border border-seam text-bone/90 text-[11px] font-semibold leading-none max-w-[140px] truncate"
                   >
                     {tag}
                   </span>
@@ -504,7 +502,7 @@ export function MarketListingCard({
                       <span
                         className={cn(
                           "px-3 py-1 rounded-full text-xs font-extrabold",
-                          isSlab ? "bg-gold text-night" : "bg-[#352745] text-bone"
+                          isSlab ? "bg-gold text-night" : "bg-anvil-hover border border-seam text-bone"
                         )}
                       >
                         {isSlab ? "Graded Slab" : conditionLabel}

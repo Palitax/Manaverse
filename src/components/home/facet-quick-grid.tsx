@@ -1,12 +1,16 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, ShoppingBag } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface FacetTile {
   title: string;
   badge?: string;
   description: string;
   href: string;
-  visual: "sell" | "buy" | "trade" | "seek";
+  imageSrc: string;
+  imageWidth: number;
+  imageHeight: number;
+  artClassName: string;
 }
 
 const FACET_TILES: FacetTile[] = [
@@ -15,7 +19,11 @@ const FACET_TILES: FacetTile[] = [
     description:
       "Karten oder ganze Sammlung einreichen. Rückmeldung innerhalb von 24 Stunden.",
     href: "/sell",
-    visual: "sell",
+    imageSrc: "/redesign/bento-sell.png",
+    imageWidth: 720,
+    imageHeight: 639,
+    artClassName:
+      "right-0 sm:right-1 lg:right-2 bottom-1 sm:bottom-2 w-[46%] sm:w-[47%] max-w-[250px]",
   },
   {
     title: "Kaufen",
@@ -23,49 +31,67 @@ const FACET_TILES: FacetTile[] = [
     description:
       "Geprüfte Karten von verifizierten Sammlern, ohne Käufergebühren.",
     href: "/buy",
-    visual: "buy",
+    imageSrc: "/redesign/bento-buy.png",
+    imageWidth: 720,
+    imageHeight: 574,
+    artClassName:
+      "right-3 sm:right-5 lg:right-6 bottom-3 sm:bottom-4 w-[43%] sm:w-[45%] max-w-[238px]",
   },
   {
     title: "Tauschen",
     description:
       "Karten, Slabs und Sealed-Produkte 1:1 tauschen. Die ETV-Waage gleicht den Wert aus.",
     href: "/trade",
-    visual: "trade",
+    imageSrc: "/redesign/bento-trade.png",
+    imageWidth: 720,
+    imageHeight: 508,
+    artClassName:
+      "right-3 sm:right-5 lg:right-6 bottom-4 sm:bottom-5 w-[44%] sm:w-[46%] max-w-[244px]",
   },
   {
     title: "Gesucht",
     description: "Wunschkarte posten. Sammler melden sich direkt bei dir.",
     href: "/looking-for",
-    visual: "seek",
+    imageSrc: "/redesign/bento-seek.png",
+    imageWidth: 720,
+    imageHeight: 720,
+    artClassName:
+      "right-3 sm:right-5 lg:right-6 bottom-2 sm:bottom-3 w-[38%] sm:w-[40%] max-w-[210px]",
   },
 ];
 
 /**
- * Marktplatz-Kacheln (.mk.mk-anthracite):
- * - Schlichtes dunkles Anthrazit (#1F2127) mit dezenten orangenen Glut-Akzenten
- * - Desktop >= 900 px: 4 Porträt-Kacheln, Hover-Kachel wächst (flex-grow: 1.55)
- * - Tablet 641–899 px & Mobile <= 640 px: 2 × 2 Raster, Kurztext mobil ausgeblendet
+ * 2×2 Bento-Grid für die 4 Marktplatz-Kategorien:
+ * - Querformat-Kacheln angelehnt an das 4er-Bento-Raster
+ * - Schlichtes Anthrazit (#1F2127) mit dezenten orangenen Glut-Akzenten (#F27A33)
+ * - Freigestellte Milchglas-Grafiken rechts unten, Titel/Text oben links, Pfeil unten links
  */
 export function FacetQuickGrid() {
   return (
     <section aria-label="Plattform-Facetten">
-      <div className="mk mk-anthracite">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
         {FACET_TILES.map((tile) => (
           <Link
             key={tile.href}
             href={tile.href}
-            className="group p-4 sm:p-6 flex flex-col justify-between text-bone"
+            className="group relative overflow-hidden rounded-[24px] sm:rounded-[28px] bg-[#1F2127] hover:bg-[#23262E] border border-[#2F323B] hover:border-[#F27A33]/50 p-5 sm:p-7 lg:p-8 min-h-[205px] sm:min-h-[250px] lg:min-h-[285px] flex flex-col justify-between text-bone transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[#F27A33] focus-visible:outline-offset-3"
           >
-            {/* Sehr dezenter warmer Boden-Schein für Tiefenwirkung hinter der Grafik */}
+            {/* Feine obere Lichtkante */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(110%_72%_at_50%_100%,rgba(242,122,51,0.09),transparent_68%)] opacity-60 group-hover:opacity-100 transition-opacity duration-300"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.07] to-transparent"
             />
 
-            {/* Top Copy */}
-            <div className="relative z-10">
-              <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="font-display font-extrabold text-[20px] sm:text-[26px] tracking-[-0.025em] leading-none text-bone">
+            {/* Dezenter warmer Glut-Schimmer hinter der Milchglas-Grafik */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(68%_78%_at_86%_86%,rgba(242,122,51,0.11),transparent_70%)] opacity-60 group-hover:opacity-100 transition-opacity duration-300"
+            />
+
+            {/* Top-Left Copy */}
+            <div className="relative z-10 max-w-[58%] sm:max-w-[56%] lg:max-w-[54%]">
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <h2 className="font-display font-extrabold text-[22px] sm:text-[26px] lg:text-[30px] tracking-[-0.025em] leading-[1.06] text-bone">
                   {tile.title}
                 </h2>
                 {tile.badge && (
@@ -74,92 +100,34 @@ export function FacetQuickGrid() {
                   </span>
                 )}
               </div>
-              <p className="ds text-[13px] sm:text-[13.5px] leading-[1.42] mt-2.5 font-medium max-w-[240px] text-[#B4B7C2]">
+              <p className="text-[13.5px] sm:text-[14.5px] lg:text-[15px] leading-[1.48] mt-2.5 font-medium text-[#B4B7C2]">
                 {tile.description}
               </p>
             </div>
 
-            {/* Full-Bleed Tile Illustration (.kt) */}
+            {/* Bottom-Right Translucent Glass Illustration */}
             <div
               aria-hidden="true"
-              className="kt pointer-events-none select-none absolute inset-x-0 bottom-0 z-[3] flex items-end justify-center"
+              className={cn(
+                "pointer-events-none select-none absolute z-[2] flex items-end justify-end transition-transform duration-500 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.04] motion-reduce:transition-none",
+                tile.artClassName
+              )}
             >
-              {tile.visual === "sell" && (
-                <div className="relative w-full">
-                  <img
-                    src="/redesign/tile-sell-art.png"
-                    alt=""
-                    width={760}
-                    height={695}
-                    className="w-full h-auto block drop-shadow-[0_16px_28px_rgba(0,0,0,0.48)]"
-                  />
-                  {/* Schwebende Preis-Pille */}
-                  <span className="hidden sm:inline-flex items-center gap-1 absolute right-[7%] top-[36%] px-3 py-1.5 rounded-full bg-[#16171B]/90 backdrop-blur-md border border-[#F27A33]/40 text-[#FF9B5E] text-[12px] font-extrabold tabular-nums shadow-[0_8px_20px_rgba(0,0,0,0.42)]">
-                    + 45,00 €
-                  </span>
-                </div>
-              )}
-
-              {tile.visual === "buy" && (
-                <div className="relative w-full">
-                  <img
-                    src="/redesign/tile-buy-art.png"
-                    alt=""
-                    width={760}
-                    height={693}
-                    className="w-full h-auto block drop-shadow-[0_16px_28px_rgba(0,0,0,0.52)]"
-                  />
-                  {/* Schwebende Preis- & Gebühren-Pillen */}
-                  <div className="hidden sm:flex flex-col items-end gap-1.5 absolute right-[6%] top-[10%]">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#16171B]/90 backdrop-blur-md border border-[#3B3F4A] text-bone text-[12px] font-extrabold tabular-nums -rotate-[6deg] shadow-[0_8px_20px_rgba(0,0,0,0.45)]">
-                      <ShoppingBag className="w-3.5 h-3.5 text-[#F27A33] shrink-0" />
-                      <span>3.200 €</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#16171B]/90 backdrop-blur-md border border-[#2F323B] text-[#B4B7C2] text-[10.5px] font-bold -rotate-[4deg] shadow-[0_6px_16px_rgba(0,0,0,0.38)]">
-                      <CheckCircle2 className="w-3 h-3 text-[#F27A33] shrink-0" />
-                      <span>0 % Gebühren</span>
-                    </span>
-                  </div>
-                </div>
-              )}
-
-              {tile.visual === "trade" && (
-                <div className="relative w-full pb-2 sm:pb-3">
-                  <img
-                    src="/redesign/tile-trade-art.png"
-                    alt=""
-                    width={760}
-                    height={620}
-                    className="w-full h-auto block drop-shadow-[0_16px_28px_rgba(0,0,0,0.48)]"
-                  />
-                </div>
-              )}
-
-              {tile.visual === "seek" && (
-                <div className="relative w-[62%] sm:w-[58%] max-w-[175px] mb-5 sm:mb-7">
-                  <img
-                    src="/redesign/card-rayquaza-goldstar.png"
-                    alt=""
-                    width={600}
-                    height={825}
-                    className="w-full h-auto block rounded-[6px] drop-shadow-[0_18px_32px_rgba(0,0,0,0.62)]"
-                  />
-                  <img
-                    src="/redesign/tile-seek-qmark.png"
-                    alt=""
-                    width={420}
-                    height={658}
-                    className="absolute -right-[16%] -bottom-[10%] w-[44%] h-auto block drop-shadow-[0_10px_24px_rgba(242,122,51,0.42)]"
-                  />
-                </div>
-              )}
+              <img
+                src={tile.imageSrc}
+                alt=""
+                width={tile.imageWidth}
+                height={tile.imageHeight}
+                fetchPriority="high"
+                className="w-full h-auto block drop-shadow-[0_12px_28px_rgba(242,122,51,0.14)]"
+              />
             </div>
 
-            {/* Bottom-Left Circular Arrow Button (.go) */}
-            <div className="relative z-20 pt-4">
+            {/* Bottom-Left Circular Arrow Button */}
+            <div className="relative z-20 pt-5">
               <span
                 aria-hidden="true"
-                className="go w-10 h-10 sm:w-11 sm:h-11 rounded-full inline-flex items-center justify-center bg-[#272A32] border border-[#3B3F4A] text-bone shadow-[0_6px_16px_rgba(0,0,0,0.34)] transition-colors duration-300"
+                className="w-11 h-11 rounded-full inline-flex items-center justify-center bg-[#272A32] border border-[#3B3F4A] text-bone shadow-[0_6px_16px_rgba(0,0,0,0.34)] transition-all duration-300 group-hover:bg-[#F27A33] group-hover:border-[#F27A33] group-hover:text-[#16171B] group-hover:scale-105 group-hover:shadow-[0_0_24px_rgba(242,122,51,0.45)]"
               >
                 <ArrowRight className="w-4 h-4 stroke-[2.5]" />
               </span>
