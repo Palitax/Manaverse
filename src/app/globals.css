@@ -415,6 +415,84 @@
     box-shadow: 0 0 0 4px rgba(242, 122, 51, 0.22), 0 0 20px rgba(242, 122, 51, 0.45);
   }
 
+  /* ============================================================================
+     4-WEGE KONKAVES BENTO-GRID MIT ZENTRALEM GLUTKRANZ-ORB (ab md: 768px)
+     Schneidet exakt den inneren Viertelkreis jeder Kachel aus und zieht die
+     1px-Hairline nahtlos um die konkave Rundung weiter.
+     ============================================================================ */
+  .mf-bento-hub {
+    --bento-gap: 16px;
+    --bento-half-gap: 8px;
+    --bento-cut-r: 92px;
+  }
+
+  @media (min-width: 1024px) {
+    .mf-bento-hub {
+      --bento-cut-r: 108px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .mf-bento-cut {
+      --cut-border-color: #2F323B;
+      -webkit-mask-image: radial-gradient(
+        circle at var(--cut-cx) var(--cut-cy),
+        transparent calc(var(--bento-cut-r) - 0.75px),
+        #000 calc(var(--bento-cut-r) + 0.75px)
+      );
+      mask-image: radial-gradient(
+        circle at var(--cut-cx) var(--cut-cy),
+        transparent calc(var(--bento-cut-r) - 0.75px),
+        #000 calc(var(--bento-cut-r) + 0.75px)
+      );
+    }
+
+    .mf-bento-cut::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      border-radius: inherit;
+      background: radial-gradient(
+        circle at var(--cut-cx) var(--cut-cy),
+        transparent calc(var(--bento-cut-r) - 0.25px),
+        var(--cut-border-color) calc(var(--bento-cut-r) + 0.25px),
+        var(--cut-border-color) calc(var(--bento-cut-r) + 1.35px),
+        transparent calc(var(--bento-cut-r) + 2px)
+      );
+      transition: opacity 0.25s ease;
+    }
+
+    .mf-bento-cut:hover {
+      --cut-border-color: rgba(242, 122, 51, 0.55);
+    }
+
+    .mf-bento-cut:focus-visible {
+      --cut-border-color: #F27A33;
+    }
+
+    .mf-bento-cut-tl {
+      --cut-cx: calc(100% + var(--bento-half-gap));
+      --cut-cy: calc(100% + var(--bento-half-gap));
+    }
+
+    .mf-bento-cut-tr {
+      --cut-cx: calc(var(--bento-half-gap) * -1);
+      --cut-cy: calc(100% + var(--bento-half-gap));
+    }
+
+    .mf-bento-cut-bl {
+      --cut-cx: calc(100% + var(--bento-half-gap));
+      --cut-cy: calc(var(--bento-half-gap) * -1);
+    }
+
+    .mf-bento-cut-br {
+      --cut-cx: calc(var(--bento-half-gap) * -1);
+      --cut-cy: calc(var(--bento-half-gap) * -1);
+    }
+  }
+
   @media (min-width: 900px) {
     .mk > a:hover,
     .mk > a:focus-visible {
