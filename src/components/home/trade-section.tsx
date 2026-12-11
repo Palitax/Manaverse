@@ -34,7 +34,7 @@ export function TradeSection() {
   return (
     <section
       aria-labelledby="trade-heading"
-      className="relative overflow-hidden bg-[#1F2127] border border-[#2F323B] mf-section-radius px-6 py-10 sm:px-10 sm:py-12 lg:px-16 lg:py-16 text-bone"
+      className="relative overflow-hidden bg-anvil border border-seam mf-section-radius px-6 py-10 sm:px-10 sm:py-12 lg:px-16 lg:py-16 text-bone"
     >
       {/* Dezenter warmer Akzent-Schimmer hinter der Waage */}
       <div
@@ -53,7 +53,7 @@ export function TradeSection() {
             <br />
             mit ETV-Wertausgleich
           </h2>
-          <p className="text-[15.5px] sm:text-[17px] text-[#B4B7C2] max-w-[560px] mx-auto leading-[1.5]">
+          <p className="text-[15.5px] sm:text-[17px] text-muted max-w-[560px] mx-auto leading-[1.5]">
             Nicht jede Karte ist gleich viel wert. Damit trotzdem beide fair
             rauskommen, gleicht der ETV-Wertausgleich die Differenz in Euro aus.
           </p>
@@ -80,11 +80,11 @@ export function TradeSection() {
           ].map((step) => (
             <div
               key={step.num}
-              className="rounded-[20px] bg-[#16171B] border border-[#2F323B] p-4 sm:p-5 flex items-start gap-3 text-left"
+              className="rounded-[20px] bg-night border border-seam p-4 sm:p-5 flex items-start gap-3 text-left"
             >
               <span
                 aria-hidden="true"
-                className="w-6 h-6 rounded-full bg-[#F27A33]/15 border border-[#F27A33]/40 text-[#FF9B5E] text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5"
+                className="w-6 h-6 rounded-full bg-gold/15 border border-gold/40 text-gold-hover text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5"
               >
                 {step.num}
               </span>
@@ -92,7 +92,7 @@ export function TradeSection() {
                 <h3 className="font-extrabold text-[14.5px] text-bone leading-snug">
                   {step.title}
                 </h3>
-                <p className="text-[12.5px] text-[#B4B7C2] leading-[1.42] mt-1">
+                <p className="text-[12.5px] text-muted leading-[1.42] mt-1">
                   {step.desc}
                 </p>
               </div>
@@ -111,7 +111,7 @@ export function TradeSection() {
               <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2 sm:gap-5 px-2 sm:px-8 pb-2.5">
                 {/* Left Side: Your Card (85 €) */}
                 <div className="flex flex-col items-center">
-                  <span className="inline-flex items-center justify-center px-3.5 sm:px-4 py-1.5 rounded-full bg-[#16171B] border border-[#2F323B] text-bone font-extrabold text-[12px] sm:text-[13.5px] shadow-sm mb-3 tabular-nums whitespace-nowrap">
+                  <span className="inline-flex items-center justify-center px-3.5 sm:px-4 py-1.5 rounded-full bg-night border border-seam text-bone font-extrabold text-[12px] sm:text-[13.5px] shadow-sm mb-3 tabular-nums whitespace-nowrap">
                     Deine: {YOUR_VALUE} €
                   </span>
                   <img
@@ -130,8 +130,8 @@ export function TradeSection() {
                     className={cn(
                       "w-14 h-14 sm:w-[68px] sm:h-[68px] rounded-full border-2 font-extrabold text-[14px] sm:text-[16px] flex items-center justify-center tabular-nums transition-all duration-200 motion-reduce:transition-none",
                       isBalanced
-                        ? "bg-[#F27A33] border-[#F27A33] text-[#16171B] scale-110 shadow-[0_0_24px_rgba(242,122,51,0.45)]"
-                        : "bg-[#272A32] border-[#F27A33]/75 text-[#FF9B5E] shadow-[0_8px_20px_rgba(0,0,0,0.42)]"
+                        ? "bg-gold border-gold text-night scale-110 shadow-[0_0_24px_rgba(242,122,51,0.45)]"
+                        : "bg-anvil-hover border-gold/75 text-gold-hover shadow-[0_8px_20px_rgba(0,0,0,0.42)]"
                     )}
                   >
                     +{compensation}€
@@ -140,7 +140,7 @@ export function TradeSection() {
 
                 {/* Right Side: Their Card (70 €) */}
                 <div className="flex flex-col items-center">
-                  <span className="inline-flex items-center justify-center px-3.5 sm:px-4 py-1.5 rounded-full bg-[#16171B] border border-[#2F323B] text-bone font-extrabold text-[12px] sm:text-[13.5px] shadow-sm mb-3 tabular-nums whitespace-nowrap">
+                  <span className="inline-flex items-center justify-center px-3.5 sm:px-4 py-1.5 rounded-full bg-night border border-seam text-bone font-extrabold text-[12px] sm:text-[13.5px] shadow-sm mb-3 tabular-nums whitespace-nowrap">
                     Ihre: {THEIR_VALUE} €
                   </span>
                   <img
@@ -158,7 +158,7 @@ export function TradeSection() {
               <div
                 className={cn(
                   "h-2.5 sm:h-3 w-full rounded-full transition-colors duration-200",
-                  isBalanced ? "bg-[#F27A33]" : "bg-[#3B3F4A]"
+                  isBalanced ? "bg-gold" : "bg-seam-strong"
                 )}
               />
             </div>
@@ -188,14 +188,14 @@ export function TradeSection() {
               aria-live="polite"
               className={cn(
                 "text-[22px] sm:text-[26px] font-extrabold tracking-[-0.025em] tabular-nums transition-colors duration-200",
-                isBalanced ? "text-[#FF9B5E]" : "text-bone"
+                isBalanced ? "text-gold-hover" : "text-bone"
               )}
             >
               {statusText}
             </p>
             <label
               htmlFor="etv-compensation-slider"
-              className="block text-[14px] sm:text-[15px] font-medium text-[#878B97]"
+              className="block text-[14px] sm:text-[15px] font-medium text-subtle"
             >
               Wertausgleich anpassen (Beispielwerte)
             </label>

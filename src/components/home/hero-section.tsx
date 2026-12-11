@@ -30,7 +30,7 @@ export function HeroSection() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden bg-[#1F2127] border border-[#2F323B] mf-section-radius px-6 py-10 sm:px-10 sm:py-12 lg:px-16 lg:py-16"
+      className="relative overflow-hidden bg-anvil border border-seam mf-section-radius px-6 py-10 sm:px-10 sm:py-12 lg:px-16 lg:py-16"
     >
       {/* Dezenter warmer Glut-Schein hinter dem Mühlrad auf Anthrazit */}
       <div
@@ -50,7 +50,7 @@ export function HeroSection() {
             Für die Community.
           </h1>
 
-          <p className="text-[16px] sm:text-[18px] text-[#B4B7C2] max-w-[490px] leading-[1.52]">
+          <p className="text-[16px] sm:text-[18px] text-muted max-w-[490px] leading-[1.52]">
             Besser als jede WhatsApp-Gruppe: Verkaufen, kaufen, tauschen und
             suchen an einem Ort. Deine Anzeige bleibt auf Manacards+ dauerhaft
             aktuell — ganz ohne ständiges Reposten.

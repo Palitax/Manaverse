@@ -549,7 +549,7 @@ export default function ProfilePage() {
                         <span className="flex items-center gap-1 font-bold text-xs">
                           <Lock className="w-3 h-3" /> {opt.label}
                         </span>
-                        <span className="font-mono text-[9px] uppercase">Gesperrt</span>
+                        <span className="font-mono text-[11px] uppercase">Gesperrt</span>
                       </div>
                     );
                   }
@@ -566,7 +566,14 @@ export default function ProfilePage() {
                       )}
                     >
                       <span className="text-xs font-bold">{opt.label}</span>
-                      <span className="font-mono text-[9px] text-subtle uppercase">{opt.sub}</span>
+                      <span
+                        className={cn(
+                          "font-mono text-[11px] uppercase",
+                          active ? "text-muted" : "text-subtle"
+                        )}
+                      >
+                        {opt.sub}
+                      </span>
                     </button>
                   );
                 })}

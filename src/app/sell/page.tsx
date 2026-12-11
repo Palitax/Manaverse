@@ -363,7 +363,7 @@ export default function SellPage() {
                 loading="lazy"
                 width={666}
                 height={498}
-                className="w-[74%] max-w-[275px] -translate-x-5 -translate-y-2 -rotate-[4deg] rounded-2xl shadow-[0_20px_38px_rgba(29,20,37,0.3)]"
+                className="w-[74%] max-w-[275px] -translate-x-5 -translate-y-2 -rotate-[4deg] rounded-2xl shadow-[0_20px_38px_rgba(0,0,0,0.45)]"
               />
               <img
                 src="/redesign/sell-psa-slab.png"
@@ -371,7 +371,7 @@ export default function SellPage() {
                 loading="lazy"
                 width={364}
                 height={602}
-                className="absolute right-[2%] bottom-1 w-[38%] max-w-[144px] rotate-[7deg] drop-shadow-[0_20px_30px_rgba(29,20,37,0.4)]"
+                className="absolute right-[2%] bottom-1 w-[38%] max-w-[144px] rotate-[7deg] drop-shadow-[0_20px_30px_rgba(0,0,0,0.52)]"
               />
             </div>
           </div>

@@ -5,7 +5,7 @@ export function SellSection() {
   return (
     <section
       aria-labelledby="sell-heading"
-      className="relative overflow-hidden bg-[#1F2127] border border-[#2F323B] mf-section-radius px-6 py-10 sm:px-10 sm:py-12 lg:px-16 lg:py-14 text-bone"
+      className="relative overflow-hidden bg-anvil border border-seam mf-section-radius px-6 py-10 sm:px-10 sm:py-12 lg:px-16 lg:py-14 text-bone"
     >
       {/* Dezenter warmer Akzent-Schimmer oben rechts */}
       <div
@@ -27,7 +27,7 @@ export function SellSection() {
           </div>
 
           <div className="lg:col-span-5 space-y-5 lg:pt-1">
-            <p className="text-[15.5px] sm:text-[17px] text-[#B4B7C2] leading-[1.48]">
+            <p className="text-[15.5px] sm:text-[17px] text-muted leading-[1.48]">
               Reiche einzelne Karten, Graded Slabs von PSA, BGS und CGC oder
               gleich die ganze Sammlung ein.
             </p>
@@ -64,7 +64,7 @@ export function SellSection() {
               <div className="inline-flex items-center gap-2.5">
                 <span
                   aria-hidden="true"
-                  className="w-7 h-7 rounded-full bg-[#F27A33]/15 border border-[#F27A33]/40 text-[#FF9B5E] text-[13px] font-extrabold flex items-center justify-center shrink-0"
+                  className="w-7 h-7 rounded-full bg-gold/15 border border-gold/40 text-gold-hover text-[13px] font-extrabold flex items-center justify-center shrink-0"
                 >
                   1
                 </span>
@@ -72,7 +72,7 @@ export function SellSection() {
                   Karten einreichen
                 </h3>
               </div>
-              <p className="text-[13.5px] text-[#878B97] mt-1">
+              <p className="text-[13.5px] text-subtle mt-1">
                 Einzeln, als Slab oder als Binder
               </p>
             </div>
@@ -81,14 +81,14 @@ export function SellSection() {
           {/* Step 2: Angebot bekommen (Dunkle Anthrazit-Angebotskarte) */}
           <div className="flex flex-col items-center text-center">
             <div className="relative h-[200px] sm:h-[220px] md:h-[210px] lg:h-[235px] w-full flex items-center justify-center">
-              <div className="w-full max-w-[276px] -rotate-[2.5deg] rounded-[24px] bg-[#16171B] text-bone p-6 text-left shadow-[0_20px_44px_rgba(0,0,0,0.48)] border border-[#3B3F4A]">
-                <p className="text-[13px] font-bold text-[#FF9B5E]">
+              <div className="w-full max-w-[276px] -rotate-[2.5deg] rounded-[24px] bg-night text-bone p-6 text-left shadow-[0_20px_44px_rgba(0,0,0,0.48)] border border-seam-strong">
+                <p className="text-[13px] font-bold text-gold-hover">
                   Unser Angebot
                 </p>
                 <p className="text-[36px] sm:text-[40px] font-extrabold tracking-[-0.03em] text-bone leading-tight mt-1 tabular-nums">
                   240 €
                 </p>
-                <p className="text-[12.5px] text-[#878B97] leading-snug mt-3">
+                <p className="text-[12.5px] text-subtle leading-snug mt-3">
                   Beispiel, berechnet am Cardmarket-Marktwert
                 </p>
               </div>
@@ -98,7 +98,7 @@ export function SellSection() {
               <div className="inline-flex items-center gap-2.5">
                 <span
                   aria-hidden="true"
-                  className="w-7 h-7 rounded-full bg-[#F27A33]/15 border border-[#F27A33]/40 text-[#FF9B5E] text-[13px] font-extrabold flex items-center justify-center shrink-0"
+                  className="w-7 h-7 rounded-full bg-gold/15 border border-gold/40 text-gold-hover text-[13px] font-extrabold flex items-center justify-center shrink-0"
                 >
                   2
                 </span>
@@ -106,7 +106,7 @@ export function SellSection() {
                   Angebot bekommen
                 </h3>
               </div>
-              <p className="text-[13.5px] text-[#878B97] mt-1">
+              <p className="text-[13.5px] text-subtle mt-1">
                 Nach aktuellem Marktwert
               </p>
             </div>
@@ -115,10 +115,10 @@ export function SellSection() {
           {/* Step 3: Geld erhalten (Auszahlungskarte mit orangenem Haken) */}
           <div className="flex flex-col items-center text-center">
             <div className="relative h-[200px] sm:h-[220px] md:h-[210px] lg:h-[235px] w-full flex items-center justify-center">
-              <div className="w-full max-w-[268px] rotate-[2.6deg] rounded-[24px] bg-[#272A32] border border-[#F27A33]/35 text-bone p-6 text-left shadow-[0_20px_44px_rgba(0,0,0,0.48)]">
+              <div className="w-full max-w-[268px] rotate-[2.6deg] rounded-[24px] bg-anvil-hover border border-gold/35 text-bone p-6 text-left shadow-[0_20px_44px_rgba(0,0,0,0.48)]">
                 <span
                   aria-hidden="true"
-                  className="w-11 h-11 rounded-full bg-[#F27A33] text-[#16171B] flex items-center justify-center mb-4"
+                  className="w-11 h-11 rounded-full bg-gold text-night flex items-center justify-center mb-4"
                 >
                   <Check className="w-5 h-5 stroke-[3]" />
                 </span>
@@ -127,7 +127,7 @@ export function SellSection() {
                   <br />
                   unterwegs
                 </p>
-                <p className="text-[13px] text-[#B4B7C2] mt-2.5">
+                <p className="text-[13px] text-muted mt-2.5">
                   Per PayPal oder IBAN
                 </p>
               </div>
@@ -137,7 +137,7 @@ export function SellSection() {
               <div className="inline-flex items-center gap-2.5">
                 <span
                   aria-hidden="true"
-                  className="w-7 h-7 rounded-full bg-[#F27A33]/15 border border-[#F27A33]/40 text-[#FF9B5E] text-[13px] font-extrabold flex items-center justify-center shrink-0"
+                  className="w-7 h-7 rounded-full bg-gold/15 border border-gold/40 text-gold-hover text-[13px] font-extrabold flex items-center justify-center shrink-0"
                 >
                   3
                 </span>
@@ -145,7 +145,7 @@ export function SellSection() {
                   Geld erhalten
                 </h3>
               </div>
-              <p className="text-[13.5px] text-[#878B97] mt-1">
+              <p className="text-[13.5px] text-subtle mt-1">
                 Innerhalb von 24 Stunden
               </p>
             </div>

@@ -13,10 +13,8 @@ interface CollapsibleHeroBannerProps {
   storageKey: string;
   /** Verlaufsklasse oder dunkle Surface-Klasse */
   surfaceClass: string;
-  /** Optionales Original-Verlaufsbild aus manaforge-uebergabe.zip */
+  /** Optionaler subtiler Glut-Schimmer hinter dem Header */
   backdrop?: BackdropVariant;
-  /** True auf hellen Verläufen (Gold / Mint) */
-  darkInk?: boolean;
   /** Zahl-Chip oberhalb der Headline (bleibt auch eingeklappt sichtbar) */
   eyebrow?: React.ReactNode;
   /** Hauptüberschrift (H1, bleibt auch eingeklappt sichtbar) */
@@ -34,7 +32,6 @@ export function CollapsibleHeroBanner({
   storageKey,
   surfaceClass,
   backdrop,
-  darkInk = false,
   eyebrow,
   title,
   collapsedHint,

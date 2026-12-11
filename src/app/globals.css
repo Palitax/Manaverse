@@ -362,7 +362,7 @@
   }
 
   .mk > a:focus-visible {
-    outline: 3px solid #F4C667;
+    outline: 3px solid #F27A33;
     outline-offset: 3px;
   }
 
@@ -382,7 +382,7 @@
   .mk > a:hover .go,
   .mk > a:focus-visible .go {
     transform: scale(1.12);
-    box-shadow: 0 0 0 6px rgba(244, 198, 103, 0.4), 0 0 28px 4px rgba(242, 122, 51, 0.7);
+    box-shadow: 0 0 0 6px rgba(242, 122, 51, 0.32), 0 0 28px 4px rgba(242, 122, 51, 0.58);
   }
 
   /* Schlichte Anthrazit-Variante für Landing Page Marktplatz-Kacheln */
@@ -650,11 +650,11 @@
   .mf-etv-slider {
     --slider-track-size: 6px;
     --slider-thumb-size: 20px;
-    --slider-track-color: rgba(255, 255, 255, 0.78);
-    --slider-fill-color: #1D1425;
-    --slider-thumb-color: #1D1425;
-    --slider-thumb-ring: #F7EBDD;
-    --slider-focus-color: #1D1425;
+    --slider-track-color: #2F323B;
+    --slider-fill-color: #F27A33;
+    --slider-thumb-color: #F27A33;
+    --slider-thumb-ring: #16171B;
+    --slider-focus-color: #F27A33;
     --slider-progress: 0%;
 
     appearance: none;
@@ -789,7 +789,7 @@
 
 /* ==============================================================================
    PRESERVED COLLECTOR SLAB COMPONENT (Physical Acrylic Graded Slab Casing)
-   Harmonized with deep aubergine-violet #1D1425 canvas & warm cream #F7EBDD plate.
+   Harmonized with deep anthracite #16171B canvas & warm cream #F7EBDD plate.
    ============================================================================== */
 @keyframes foil-neutral-sheen {
   0% {
@@ -866,7 +866,7 @@
   color: var(--color-night);
   padding: 10px 11px;
   border-radius: 6px;
-  border: 1px solid rgba(29, 20, 37, 0.16);
+  border: 1px solid rgba(22, 23, 27, 0.16);
   position: relative;
   z-index: 10;
 }
@@ -875,7 +875,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid rgba(29, 20, 37, 0.16);
+  border-bottom: 1px solid rgba(22, 23, 27, 0.16);
   padding-bottom: 5px;
   margin-bottom: 6px;
 }

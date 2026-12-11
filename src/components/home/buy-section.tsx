@@ -37,11 +37,11 @@ function HotspotRing({ active }: { active: boolean }) {
     <span
       aria-hidden="true"
       className={cn(
-        "w-7 h-7 sm:w-8 sm:h-8 rounded-full border-[2.5px] border-[#F27A33] bg-[#16171B]/90 flex items-center justify-center shadow-[0_4px_14px_rgba(0,0,0,0.52)] transition-transform duration-150 shrink-0",
-        active && "scale-115 ring-4 ring-[#F27A33]/30"
+        "w-7 h-7 sm:w-8 sm:h-8 rounded-full border-[2.5px] border-gold bg-night/90 flex items-center justify-center shadow-[0_4px_14px_rgba(0,0,0,0.52)] transition-transform duration-150 shrink-0",
+        active && "scale-115 ring-4 ring-gold/30"
       )}
     >
-      <span className="w-2 h-2 rounded-full bg-[#F27A33]" />
+      <span className="w-2 h-2 rounded-full bg-gold" />
     </span>
   );
 }
@@ -56,7 +56,7 @@ export function BuySection() {
   return (
     <section
       aria-labelledby="buy-heading"
-      className="relative overflow-hidden bg-[#1F2127] border border-[#2F323B] mf-section-radius px-6 py-10 sm:px-10 sm:py-12 lg:px-16 lg:py-14 text-bone"
+      className="relative overflow-hidden bg-anvil border border-seam mf-section-radius px-6 py-10 sm:px-10 sm:py-12 lg:px-16 lg:py-14 text-bone"
     >
       {/* Dezenter warmer Hintergrund-Akzent hinter der Kartenprüfung */}
       <div
@@ -78,7 +78,7 @@ export function BuySection() {
             Marktplatz
           </h2>
 
-          <p className="text-[15.5px] sm:text-[17px] text-[#B4B7C2] leading-[1.52] max-w-[410px]">
+          <p className="text-[15.5px] sm:text-[17px] text-muted leading-[1.52] max-w-[410px]">
             Seltene Karten von verifizierten Mitgliedern. Zu jedem Inserat
             siehst du Vorder- und Rückseite und den geprüften Zustand.
             Versteckte Käufergebühren gibt es nicht.
@@ -117,8 +117,8 @@ export function BuySection() {
                     className={cn(
                       "px-2.5 sm:px-3 py-1 rounded-full text-[10.5px] sm:text-[12.5px] font-extrabold border shadow-md transition-colors",
                       activeSpot === "ecken"
-                        ? "bg-[#F27A33] border-[#F27A33] text-[#16171B]"
-                        : "bg-[#16171B]/95 border-[#3B3F4A] text-bone group-hover:border-[#F27A33]/65"
+                        ? "bg-gold border-gold text-night"
+                        : "bg-night/95 border-seam-strong text-bone group-hover:border-gold/65"
                     )}
                   >
                     Ecken
@@ -137,8 +137,8 @@ export function BuySection() {
                     className={cn(
                       "px-2.5 sm:px-3 py-1 rounded-full text-[10.5px] sm:text-[12.5px] font-extrabold border shadow-md transition-colors",
                       activeSpot === "oberflaeche"
-                        ? "bg-[#F27A33] border-[#F27A33] text-[#16171B]"
-                        : "bg-[#16171B]/95 border-[#3B3F4A] text-bone group-hover:border-[#F27A33]/65"
+                        ? "bg-gold border-gold text-night"
+                        : "bg-night/95 border-seam-strong text-bone group-hover:border-gold/65"
                     )}
                   >
                     Oberfläche
@@ -147,7 +147,7 @@ export function BuySection() {
                 </button>
               </div>
 
-              <span className="mt-4 inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-[#16171B] border border-[#2F323B] text-[#B4B7C2] text-xs sm:text-[13px] font-bold">
+              <span className="mt-4 inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-night border border-seam text-muted text-xs sm:text-[13px] font-bold">
                 Vorderseite
               </span>
             </div>
@@ -176,8 +176,8 @@ export function BuySection() {
                     className={cn(
                       "px-2.5 sm:px-3 py-1 rounded-full text-[10.5px] sm:text-[12.5px] font-extrabold border shadow-md transition-colors",
                       activeSpot === "kanten"
-                        ? "bg-[#F27A33] border-[#F27A33] text-[#16171B]"
-                        : "bg-[#16171B]/95 border-[#3B3F4A] text-bone group-hover:border-[#F27A33]/65"
+                        ? "bg-gold border-gold text-night"
+                        : "bg-night/95 border-seam-strong text-bone group-hover:border-gold/65"
                     )}
                   >
                     Kanten
@@ -198,8 +198,8 @@ export function BuySection() {
                     className={cn(
                       "px-2.5 sm:px-3 py-1 rounded-full text-[10.5px] sm:text-[12.5px] font-extrabold border shadow-md transition-colors",
                       activeSpot === "zentrierung"
-                        ? "bg-[#F27A33] border-[#F27A33] text-[#16171B]"
-                        : "bg-[#16171B]/95 border-[#3B3F4A] text-bone group-hover:border-[#F27A33]/65"
+                        ? "bg-gold border-gold text-night"
+                        : "bg-night/95 border-seam-strong text-bone group-hover:border-gold/65"
                     )}
                   >
                     Zentrierung
@@ -207,7 +207,7 @@ export function BuySection() {
                 </button>
               </div>
 
-              <span className="mt-4 inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-[#16171B] border border-[#2F323B] text-[#B4B7C2] text-xs sm:text-[13px] font-bold">
+              <span className="mt-4 inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-night border border-seam text-muted text-xs sm:text-[13px] font-bold">
                 Rückseite
               </span>
             </div>
@@ -215,15 +215,15 @@ export function BuySection() {
 
           {/* Condition Pill Badge */}
           <div className="mt-6 flex flex-col items-center gap-3 w-full">
-            <span className="inline-flex items-center justify-center gap-2.5 px-6 py-2.5 rounded-full bg-[#16171B] border border-[#F27A33]/45 text-bone font-extrabold text-[15px] sm:text-[16px] shadow-[0_10px_24px_rgba(0,0,0,0.36)]">
-              <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#F27A33]" />
+            <span className="inline-flex items-center justify-center gap-2.5 px-6 py-2.5 rounded-full bg-night border border-gold/45 text-bone font-extrabold text-[15px] sm:text-[16px] shadow-[0_10px_24px_rgba(0,0,0,0.36)]">
+              <span aria-hidden="true" className="w-2 h-2 rounded-full bg-gold" />
               <span>Zustand: Near Mint</span>
             </span>
 
             {/* Optional interactive inspection detail when user taps a hotspot */}
             <div aria-live="polite" className="min-h-[24px] max-w-[480px] text-center">
               {activeSpot && (
-                <p className="text-xs sm:text-[13px] text-[#B4B7C2] bg-[#16171B] border border-[#2F323B] rounded-2xl px-4 py-2 leading-relaxed">
+                <p className="text-xs sm:text-[13px] text-muted bg-night border border-seam rounded-2xl px-4 py-2 leading-relaxed">
                   {HOTSPOT_DETAILS[activeSpot].note}
                 </p>
               )}

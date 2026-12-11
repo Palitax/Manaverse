@@ -237,7 +237,7 @@ export default function ProfileSetupPage() {
                       </p>
                       <p className="text-[11.5px] text-muted inline-flex items-center justify-center gap-1 leading-snug">
                         {!unlocked && (
-                          <Lock className="w-3 h-3 shrink-0 text-subtle" />
+                          <Lock className="w-3 h-3 shrink-0 text-muted" />
                         )}
                         <span>{frame.requirement}</span>
                       </p>

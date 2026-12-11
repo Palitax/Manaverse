@@ -9,7 +9,7 @@ export function ClosingSection() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         {/* Left Community Photo */}
         <div className="lg:col-span-6">
-          <div className="overflow-hidden rounded-[clamp(24px,3vw,36px)] border border-[#2F323B] shadow-[0_22px_44px_rgba(0,0,0,0.5)]">
+          <div className="overflow-hidden rounded-[clamp(24px,3vw,36px)] border border-seam shadow-[0_22px_44px_rgba(0,0,0,0.5)]">
             <img
               src="/redesign/closing-community-trade.jpg"
               alt="Zwei Sammler tauschen geschützte Pokémon-Karten am Holztisch"
@@ -34,7 +34,7 @@ export function ClosingSection() {
             Discord Live-Sync
           </h2>
 
-          <p className="text-[16px] sm:text-[17px] text-[#B4B7C2] leading-[1.5] max-w-[430px]">
+          <p className="text-[16px] sm:text-[17px] text-muted leading-[1.5] max-w-[430px]">
             Jedes Inserat, jedes Gesuch und jeder Tausch landet live auf
             Discord.
           </p>

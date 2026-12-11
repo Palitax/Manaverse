@@ -175,7 +175,7 @@ export function listingTypeLabel(type: string): string {
 /** Primärer Forge-CTA — Dunkle Obsidian-Pill mit glühendem Verlauf-Rahmen & Swirl */
 export const BTN_FORGE = "mf-btn-forge";
 
-/** Primärer Call-to-Action — Warmes Creme (#F7EBDD) mit Night (#1D1425) Text */
+/** Primärer Call-to-Action — Warmes Creme (#F7EBDD) mit Night (#16171B) Text */
 export const BTN_PRIMARY =
   "bg-bone hover:bg-white text-night font-bold rounded-full border border-bone/90 transition-all duration-150 cursor-pointer active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed";
 
@@ -195,9 +195,9 @@ export const BTN_SECONDARY =
 export const BTN_DANGER =
   "bg-error/12 hover:bg-error/22 border border-error/50 text-error font-bold rounded-full transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed";
 
-/** Standard-Eingabefeld — Night-Basis in Anvil-Containern, gerundete Ecken */
+/** Standard-Eingabefeld — Night-Basis in Anvil-Containern, WCAG 1.4.11-kontrastreicher Rahmen */
 export const INPUT_BASE =
-  "w-full bg-night border border-seam focus:border-bone rounded-2xl text-bone placeholder:text-subtle outline-none transition-colors";
+  "w-full bg-night border border-seam-strong focus:border-bone rounded-2xl text-bone placeholder:text-subtle outline-none transition-colors";
 
 /** Icon-Schließen-Button für Modals (44×44 Touch-Target, Pill) */
 export const BTN_CLOSE =
