@@ -11,9 +11,11 @@ import { cn } from "@/lib/utils";
  */
 export function GlutkranzMuehle({
   variant = "hero",
+  noShadow = false,
   className,
 }: {
   variant?: "hero" | "auth";
+  noShadow?: boolean;
   className?: string;
 }) {
   const isHero = variant === "hero";
@@ -23,8 +25,8 @@ export function GlutkranzMuehle({
 
   return (
     <>
-      {/* Dunkler radialer Kontrast-Schatten nur über hellem Verlauf (Hero), nicht auf Anthrazit */}
-      {isHero && (
+      {/* Dunkler radialer Kontrast-Schatten nur über hellem Verlauf, nicht auf Anthrazit */}
+      {isHero && !noShadow && (
         <div
           aria-hidden="true"
           className="absolute pointer-events-none select-none"

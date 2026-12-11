@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import {
   ForgeCta,
   GlutkranzMuehle,
-  SectionBackdrop,
 } from "@/components/brand/manaforge-brand";
 
 const HERO_CARD_REVEAL_DELAY_MS = 10_000;
@@ -31,11 +30,15 @@ export function HeroSection() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="mf-card-hero mf-grain mf-section-radius px-6 py-10 sm:px-10 sm:py-12 lg:px-16 lg:py-16"
+      className="relative overflow-hidden bg-[#1F2127] border border-[#2F323B] mf-section-radius px-6 py-10 sm:px-10 sm:py-12 lg:px-16 lg:py-16"
     >
-      <SectionBackdrop variant="hero" priority />
+      {/* Dezenter warmer Glut-Schein hinter dem Mühlrad auf Anthrazit */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_62%_at_75%_50%,rgba(242,122,51,0.10),transparent_72%)]"
+      />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
         {/* Left Copy + Primary Glut-Button */}
         <div className="lg:col-span-6 space-y-5 sm:space-y-6">
           <h1
@@ -47,7 +50,7 @@ export function HeroSection() {
             Für die Community.
           </h1>
 
-          <p className="text-[16px] sm:text-[18px] text-bone/88 max-w-[490px] leading-[1.52]">
+          <p className="text-[16px] sm:text-[18px] text-[#B4B7C2] max-w-[490px] leading-[1.52]">
             Besser als jede WhatsApp-Gruppe: Verkaufen, kaufen, tauschen und
             suchen an einem Ort. Deine Anzeige bleibt auf Manacards+ dauerhaft
             aktuell — ganz ohne ständiges Reposten.
@@ -61,8 +64,8 @@ export function HeroSection() {
         {/* Right Visual: 6-Layer Animated Glutkranz-Mühlrad + 3 Cards sweeping in sequentially after 10s */}
         <div className="lg:col-span-6 flex items-center justify-center">
           <div className="relative w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[460px] aspect-square flex items-center justify-center select-none">
-            {/* 6-Ebenen Logo-Mühlrad — steht die ersten 10 Sekunden frei im Fokus */}
-            <GlutkranzMuehle variant="hero" />
+            {/* 6-Ebenen Logo-Mühlrad — ohne lila Kontrast-Schatten direkt auf Anthrazit */}
+            <GlutkranzMuehle variant="hero" noShadow />
 
             {/* Back-Left Card 1: Mew (-15°) */}
             <div
@@ -74,7 +77,7 @@ export function HeroSection() {
                 alt="Mew Sammelkarte"
                 width={434}
                 height={618}
-                className="w-full h-auto drop-shadow-[0_18px_28px_rgba(14,8,24,0.56)] transition-transform duration-300 motion-reduce:transition-none hover:-translate-y-1.5"
+                className="w-full h-auto drop-shadow-[0_18px_28px_rgba(0,0,0,0.58)] transition-transform duration-300 motion-reduce:transition-none hover:-translate-y-1.5"
               />
             </div>
 
@@ -89,7 +92,7 @@ export function HeroSection() {
                 fetchPriority="high"
                 width={733}
                 height={1024}
-                className="w-full h-auto drop-shadow-[0_26px_42px_rgba(14,8,24,0.68)] transition-transform duration-300 motion-reduce:transition-none hover:scale-[1.03]"
+                className="w-full h-auto drop-shadow-[0_26px_42px_rgba(0,0,0,0.68)] transition-transform duration-300 motion-reduce:transition-none hover:scale-[1.03]"
               />
             </div>
 
@@ -103,7 +106,7 @@ export function HeroSection() {
                 alt="Guardevoir ex Sammelkarte"
                 width={434}
                 height={618}
-                className="w-full h-auto drop-shadow-[0_18px_28px_rgba(14,8,24,0.56)] transition-transform duration-300 motion-reduce:transition-none hover:-translate-y-1.5"
+                className="w-full h-auto drop-shadow-[0_18px_28px_rgba(0,0,0,0.58)] transition-transform duration-300 motion-reduce:transition-none hover:-translate-y-1.5"
               />
             </div>
           </div>

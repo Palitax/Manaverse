@@ -1,18 +1,27 @@
-import { SwirlMark, ForgeCta, SectionBackdrop, ManaCardsWordmark } from "@/components/brand/manaforge-brand";
+import {
+  SwirlMark,
+  ForgeCta,
+  ManaCardsWordmark,
+} from "@/components/brand/manaforge-brand";
 
 export function SeekSection() {
   return (
     <section
       aria-labelledby="seek-heading"
-      className="mf-card-seek mf-grain mf-section-radius px-6 py-10 sm:px-10 sm:py-12 lg:px-16 lg:py-14 text-bone"
+      className="relative overflow-hidden bg-[#1F2127] border border-[#2F323B] mf-section-radius px-6 py-10 sm:px-10 sm:py-12 lg:px-16 lg:py-14 text-bone"
     >
-      <SectionBackdrop variant="seek" />
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      {/* Dezenter warmer Hintergrund-Akzent auf der linken Vorschau-Seite */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(48%_56%_at_28%_50%,rgba(242,122,51,0.07),transparent_72%)]"
+      />
+
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
         {/* Left Visual: Wanted Card -> Curved Arrow -> Discord #gesucht Mockup */}
         <div className="lg:col-span-7 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
-          {/* Tilted Cream Wanted Card */}
-          <div className="w-[216px] sm:w-[210px] shrink-0 -rotate-[3deg] rounded-[24px] bg-bone text-night p-4 shadow-[0_22px_40px_rgba(14,8,24,0.42)]">
-            <p className="text-center font-extrabold text-[22px] tracking-[-0.025em] text-night mb-3">
+          {/* Tilted Dark Anthracite Wanted Card */}
+          <div className="w-[216px] sm:w-[210px] shrink-0 -rotate-[3deg] rounded-[24px] bg-[#16171B] border border-[#3B3F4A] text-bone p-4 shadow-[0_22px_44px_rgba(0,0,0,0.5)]">
+            <p className="text-center font-extrabold text-[22px] tracking-[-0.025em] text-bone mb-3">
               Gesucht
             </p>
             <img
@@ -23,12 +32,12 @@ export function SeekSection() {
               height={618}
               className="w-full h-auto rounded-xl select-none"
             />
-            <p className="text-center font-extrabold text-[14px] text-night mt-3 tabular-nums">
+            <p className="text-center font-extrabold text-[14px] text-[#FF9B5E] mt-3 tabular-nums">
               Wunschpreis: 60 €
             </p>
           </div>
 
-          {/* Hand-drawn Curved Gold Arrow */}
+          {/* Hand-drawn Curved Ember Arrow */}
           <div className="shrink-0 py-1 sm:py-0" aria-hidden="true">
             <svg
               width="52"
@@ -36,7 +45,7 @@ export function SeekSection() {
               viewBox="0 0 52 36"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              className="rotate-90 sm:rotate-0 text-gold"
+              className="rotate-90 sm:rotate-0 text-[#F27A33]"
             >
               <path
                 d="M5 24 C16 10, 32 9, 44 19"
@@ -58,10 +67,10 @@ export function SeekSection() {
           <div
             role="img"
             aria-label="Beispiel-Vorschau einer automatischen Suchmeldung im Discord-Kanal #gesucht"
-            className="w-full max-w-[310px] rounded-[24px] bg-night/90 border border-bone/10 p-5 shadow-[0_22px_40px_rgba(12,6,20,0.44)] space-y-4"
+            className="w-full max-w-[310px] rounded-[24px] bg-[#16171B] border border-[#2F323B] p-5 shadow-[0_22px_44px_rgba(0,0,0,0.45)] space-y-4"
           >
             <p className="font-extrabold text-[17px] tracking-[-0.015em] text-bone">
-              #gesucht
+              <span className="text-[#F27A33]">#</span>gesucht
             </p>
 
             {/* Manacards+ Bot Post */}
@@ -73,7 +82,7 @@ export function SeekSection() {
                 <p className="font-bold text-[13.5px] text-bone leading-tight">
                   <ManaCardsWordmark className="text-[13.5px] font-bold" />
                 </p>
-                <div className="mt-1.5 rounded-2xl bg-[#2B1F38] p-2.5 flex items-center gap-3">
+                <div className="mt-1.5 rounded-2xl bg-[#1F2127] border border-[#2F323B] p-2.5 flex items-center gap-3">
                   <img
                     src="/redesign/card-charizard-vstar.png"
                     alt=""
@@ -87,7 +96,7 @@ export function SeekSection() {
                     <p className="font-bold text-[13px] text-bone leading-snug">
                       Neues Gesuch
                     </p>
-                    <p className="text-[12px] text-bone/80 leading-snug mt-0.5 tabular-nums">
+                    <p className="text-[12px] text-[#FF9B5E] leading-snug mt-0.5 tabular-nums font-semibold">
                       Wunschpreis: 60 €
                     </p>
                   </div>
@@ -99,14 +108,16 @@ export function SeekSection() {
             <div className="flex items-start gap-3">
               <span
                 aria-hidden="true"
-                className="w-8 h-8 rounded-full bg-[#32B5AA] shrink-0 mt-0.5"
-              />
+                className="w-8 h-8 rounded-full bg-[#272A32] border border-[#F27A33]/40 text-[#FF9B5E] text-xs font-extrabold inline-flex items-center justify-center shrink-0 mt-0.5"
+              >
+                S
+              </span>
               <div className="min-w-0 flex-1">
                 <p className="font-bold text-[13.5px] text-bone leading-tight">
                   Sammler
                 </p>
-                <div className="mt-1.5 rounded-2xl bg-[#2B1F38] px-3.5 py-2.5">
-                  <p className="text-[12.5px] text-bone/90 leading-snug">
+                <div className="mt-1.5 rounded-2xl bg-[#1F2127] border border-[#2F323B] px-3.5 py-2.5">
+                  <p className="text-[12.5px] text-[#B4B7C2] leading-snug">
                     Die hab ich! Ich schreib dir.
                   </p>
                 </div>
@@ -126,7 +137,7 @@ export function SeekSection() {
             suchen &amp; finden
           </h2>
 
-          <p className="text-[15.5px] sm:text-[17px] text-bone/85 leading-[1.52]">
+          <p className="text-[15.5px] sm:text-[17px] text-[#B4B7C2] leading-[1.52]">
             Poste dein Gesuch mit Wunschpreis. Es erscheint in Echtzeit im
             Discord-Kanal #gesucht, und andere Sammler melden sich direkt bei
             dir.

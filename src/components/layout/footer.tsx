@@ -14,13 +14,13 @@ const FOOTER_LINKS = [
 
 export function Footer() {
   const pathname = usePathname();
-  const isAuthPage = pathname === "/auth";
+  const isAnthracitePage = pathname === "/" || pathname === "/auth";
 
   return (
     <footer
       className={cn(
         "mt-auto pt-10 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:py-12",
-        isAuthPage ? "bg-[#16171B]" : "bg-night"
+        isAnthracitePage ? "bg-[#16171B] border-t border-[#2F323B]/60" : "bg-night"
       )}
     >
       <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -47,7 +47,14 @@ export function Footer() {
               >
                 <span>{item.label}</span>
                 {item.badge && (
-                  <span className="px-2 py-0.5 rounded-full bg-gold text-night text-[10px] font-extrabold leading-none">
+                  <span
+                    className={cn(
+                      "px-2 py-0.5 rounded-full text-[10px] font-extrabold leading-none",
+                      isAnthracitePage
+                        ? "bg-[#F27A33] text-[#16171B]"
+                        : "bg-gold text-night"
+                    )}
+                  >
                     {item.badge}
                   </span>
                 )}
