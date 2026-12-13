@@ -1,3 +1,6 @@
+"use client";
+
+import { useRef } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { GlutkranzMuehle } from "@/components/brand/manaforge-brand";
@@ -11,15 +14,19 @@ interface FacetTile {
   badge?: string;
   description: string;
   href: string;
-  imageSrc: string;
-  imageWidth: number;
-  imageHeight: number;
+  imageSrc?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  videoSrc?: string;
+  videoPoster?: string;
   cutClassName: string;
   glowClassName: string;
   copyClassName: string;
   arrowClassName: string;
-  artClassName: string;
+  artClassName?: string;
 }
+
+const BUY_VIDEO_PLAYBACK_RATE = 3; // 3.0s Original -> 1.0s beim Hovern
 
 const FACET_TILES: FacetTile[] = [
   {
@@ -47,18 +54,15 @@ const FACET_TILES: FacetTile[] = [
     description:
       "Geprüfte Karten von verifizierten Sammlern, ohne Käufergebühren.",
     href: "/buy",
-    imageSrc: "/redesign/bento-buy.png",
-    imageWidth: 720,
-    imageHeight: 574,
+    videoSrc: "/redesign/bento-buy-meowth.mp4",
+    videoPoster: "/redesign/bento-buy-meowth-poster.webp",
     cutClassName: "mf-bento-cut-tr",
     glowClassName:
       "bg-[radial-gradient(65%_75%_at_86%_86%,rgba(242,122,51,0.12),transparent_72%)]",
     copyClassName:
-      "order-1 max-w-[56%] sm:max-w-[54%] md:max-w-[66%] lg:max-w-[62%]",
+      "order-1 max-w-[56%] sm:max-w-[52%] md:max-w-[56%] lg:max-w-[50%]",
     arrowClassName:
       "order-2 pt-5 md:pt-0 md:absolute md:top-6 md:right-6 lg:top-7 lg:right-7 self-start",
-    artClassName:
-      "-right-3 -bottom-4 sm:-right-4 sm:-bottom-5 md:-right-4 md:-bottom-5 lg:-right-5 lg:-bottom-6 w-[185px] sm:w-[228px] md:w-[218px] lg:w-[292px]",
   },
   {
     slot: "bl",
@@ -99,87 +103,154 @@ const FACET_TILES: FacetTile[] = [
 ];
 
 /**
- * 2×2 Bento-Grid mit zentralem, drehendem Glutkranz-Mühlrad-Orb:
- * - Ab md: schneidet ein konkaver Viertelkreis alle 4 inneren Kachelecken sauber aus,
- *   sodass der animierte Glutkranz frei in der Mitte schwebt (wie im 4-Wege-Hub-Layout)
- * - Obere Reihe: Titel/Text oben; untere Reihe: Titel/Text unten (überlappungsfrei zum Cutout)
+ * 2×2 Bento-Grid mit zentralem, frei drehendem Glutkranz-Mühlrad:
+ * - Ab md: schneidet ein konkaver Viertelkreis alle 4 inneren Kachelecken sauber aus
+ * - Kaufen-Kachel spielt beim Hovern/Fokus das Mauzi-Video in 3× Tempo (3 s -> 1 s) ab
  * - Auf Mobile (< md) klassischer 1×4-Stapel ohne Cutout
  */
 export function FacetQuickGrid() {
+  const buyVideoRef = useRef<HTMLVideoElement | null>(null);
+
+  const handleBuyHoverStart = () => {
+    const video = buyVideoRef.current;
+    if (!video) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    video.defaultPlaybackRate = BUY_VIDEO_PLAYBACK_RATE;
+    video.playbackRate = BUY_VIDEO_PLAYBACK_RATE;
+    video.currentTime = 0;
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {});
+    }
+  };
+
+  const handleBuyHoverEnd = () => {
+    const video = buyVideoRef.current;
+    if (!video) return;
+    video.pause();
+    video.currentTime = 0;
+  };
+
   return (
     <section aria-label="Plattform-Facetten" className="mf-bento-hub relative">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 md:gap-4">
-        {FACET_TILES.map((tile, index) => (
-          <Link
-            key={tile.href}
-            href={tile.href}
-            className={cn(
-              "mf-bento-cut group relative overflow-hidden rounded-[24px] sm:rounded-[28px] bg-anvil hover:bg-anvil-hover border border-seam hover:border-gold/55 p-5 sm:p-7 lg:p-8 min-h-[224px] sm:min-h-[240px] md:min-h-[324px] lg:min-h-[348px] flex flex-col justify-between text-bone transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-3",
-              tile.cutClassName
-            )}
-          >
-            {/* Feine obere Lichtkante */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.07] to-transparent"
-            />
+        {FACET_TILES.map((tile, index) => {
+          const isVideoTile = Boolean(tile.videoSrc);
 
-            {/* Dezenter warmer Glut-Schimmer hinter der Milchglas-Grafik */}
-            <span
-              aria-hidden="true"
+          return (
+            <Link
+              key={tile.href}
+              href={tile.href}
+              onMouseEnter={isVideoTile ? handleBuyHoverStart : undefined}
+              onMouseLeave={isVideoTile ? handleBuyHoverEnd : undefined}
+              onFocus={isVideoTile ? handleBuyHoverStart : undefined}
+              onBlur={isVideoTile ? handleBuyHoverEnd : undefined}
               className={cn(
-                "pointer-events-none absolute inset-0 z-0 opacity-60 group-hover:opacity-100 transition-opacity duration-300",
-                tile.glowClassName
-              )}
-            />
-
-            {/* Copy Block */}
-            <div className={cn("relative z-10", tile.copyClassName)}>
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <h2 className="font-display font-extrabold text-[22px] sm:text-[26px] lg:text-[30px] tracking-[-0.025em] leading-[1.06] text-bone">
-                  {tile.title}
-                </h2>
-                {tile.badge && (
-                  <span className="px-2.5 py-0.5 rounded-full bg-gold text-night text-[11px] font-extrabold leading-none">
-                    {tile.badge}
-                  </span>
-                )}
-              </div>
-              <p className="text-[13px] sm:text-[14.5px] lg:text-[15px] leading-[1.46] mt-2.5 font-medium text-muted line-clamp-3">
-                {tile.description}
-              </p>
-            </div>
-
-            {/* Translucent Glass Illustration (bleeds cleanly off card edge) */}
-            <div
-              aria-hidden="true"
-              className={cn(
-                "pointer-events-none select-none absolute z-[2] flex items-end justify-end transition-transform duration-500 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.04] motion-reduce:transition-none",
-                tile.artClassName
+                "mf-bento-cut group relative overflow-hidden rounded-[24px] sm:rounded-[28px] bg-anvil hover:bg-anvil-hover border border-seam hover:border-gold/55 p-5 sm:p-7 lg:p-8 min-h-[224px] sm:min-h-[240px] md:min-h-[324px] lg:min-h-[348px] flex flex-col justify-between text-bone transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-3",
+                tile.cutClassName
               )}
             >
-              <img
-                src={tile.imageSrc}
-                alt=""
-                width={tile.imageWidth}
-                height={tile.imageHeight}
-                fetchPriority={index === 0 ? "high" : undefined}
-                loading={index === 0 ? "eager" : "lazy"}
-                className="w-full h-auto block drop-shadow-[0_12px_28px_rgba(242,122,51,0.16)]"
-              />
-            </div>
-
-            {/* Circular Arrow Button */}
-            <div className={cn("relative z-20", tile.arrowClassName)}>
+              {/* Feine obere Lichtkante */}
               <span
                 aria-hidden="true"
-                className="w-11 h-11 rounded-full inline-flex items-center justify-center bg-anvil-hover border border-seam-strong text-bone shadow-[0_6px_16px_rgba(0,0,0,0.34)] transition-all duration-300 group-hover:bg-gold group-hover:border-gold group-hover:text-night group-hover:scale-105 group-hover:shadow-[0_0_24px_rgba(242,122,51,0.45)]"
-              >
-                <ArrowRight className="w-4 h-4 stroke-[2.5]" />
-              </span>
-            </div>
-          </Link>
-        ))}
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.07] to-transparent z-10"
+              />
+
+              {/* Dezenter warmer Glut-Schimmer */}
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "pointer-events-none absolute inset-0 z-0 opacity-60 group-hover:opacity-100 transition-opacity duration-300",
+                  tile.glowClassName
+                )}
+              />
+
+              {/* Video-Hintergrund für die Kaufen-Kachel (3s -> 1s beim Hovern, nahtlos auf Anthrazit) */}
+              {tile.videoSrc && (
+                <>
+                  <video
+                    ref={buyVideoRef}
+                    src={tile.videoSrc}
+                    poster={tile.videoPoster}
+                    muted
+                    playsInline
+                    preload="auto"
+                    aria-hidden="true"
+                    onLoadedMetadata={(e) => {
+                      e.currentTarget.defaultPlaybackRate =
+                        BUY_VIDEO_PLAYBACK_RATE;
+                      e.currentTarget.playbackRate = BUY_VIDEO_PLAYBACK_RATE;
+                    }}
+                    className="pointer-events-none select-none absolute inset-0 z-[2] w-full h-full object-cover object-right mix-blend-lighten transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+                  />
+                  {/* Sanfter linker Kontrast-Scrim für klare Textlesbarkeit auch auf schmalen Viewports */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 z-[4] bg-gradient-to-r from-anvil/95 via-anvil/55 to-transparent sm:from-anvil/85 sm:via-anvil/25 sm:to-transparent group-hover:from-anvil-hover/95 sm:group-hover:from-anvil-hover/85 transition-colors duration-300"
+                  />
+                </>
+              )}
+
+              {/* Copy Block */}
+              <div className={cn("relative z-10", tile.copyClassName)}>
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <h2 className="font-display font-extrabold text-[22px] sm:text-[26px] lg:text-[30px] tracking-[-0.025em] leading-[1.06] text-bone">
+                    {tile.title}
+                  </h2>
+                  {tile.badge && (
+                    <span className="px-2.5 py-0.5 rounded-full bg-gold text-night text-[11px] font-extrabold leading-none">
+                      {tile.badge}
+                    </span>
+                  )}
+                </div>
+                <p className="text-[13px] sm:text-[14.5px] lg:text-[15px] leading-[1.46] mt-2.5 font-medium text-muted line-clamp-3">
+                  {tile.description}
+                </p>
+              </div>
+
+              {/* Translucent Glass Illustration (for image tiles) */}
+              {tile.imageSrc && tile.imageWidth && tile.imageHeight && (
+                <div
+                  aria-hidden="true"
+                  className={cn(
+                    "pointer-events-none select-none absolute z-[2] flex items-end justify-end transition-transform duration-500 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.04] motion-reduce:transition-none",
+                    tile.artClassName
+                  )}
+                >
+                  <img
+                    src={tile.imageSrc}
+                    alt=""
+                    width={tile.imageWidth}
+                    height={tile.imageHeight}
+                    fetchPriority={index === 0 ? "high" : undefined}
+                    loading={index === 0 ? "eager" : "lazy"}
+                    className="w-full h-auto block drop-shadow-[0_12px_28px_rgba(242,122,51,0.16)]"
+                  />
+                </div>
+              )}
+
+              {/* Circular Arrow Button */}
+              <div className={cn("relative z-20", tile.arrowClassName)}>
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "w-11 h-11 rounded-full inline-flex items-center justify-center border border-seam-strong text-bone shadow-[0_6px_16px_rgba(0,0,0,0.34)] transition-all duration-300 group-hover:bg-gold group-hover:border-gold group-hover:text-night group-hover:scale-105 group-hover:shadow-[0_0_24px_rgba(242,122,51,0.45)]",
+                    isVideoTile
+                      ? "bg-night/80 backdrop-blur-xs"
+                      : "bg-anvil-hover"
+                  )}
+                >
+                  <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+                </span>
+              </div>
+            </Link>
+          );
+        })}
       </div>
 
       {/* Großes frei drehendes Glutkranz-Mühlrad im 4-Wege-Cutout — ohne Ring/Rahmen */}
