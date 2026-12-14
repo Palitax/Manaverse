@@ -1,266 +1,471 @@
 "use client";
 
-import { useRef } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { GlutkranzMuehle } from "@/components/brand/manaforge-brand";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-type TileSlot = "tl" | "tr" | "bl" | "br";
-
-interface FacetTile {
-  slot: TileSlot;
+interface PillarTile {
+  id: "buy" | "sell" | "trade" | "seek";
+  eyebrow: string;
   title: string;
-  badge?: string;
   description: string;
   href: string;
-  imageSrc?: string;
-  imageWidth?: number;
-  imageHeight?: number;
-  videoSrc?: string;
-  videoPoster?: string;
-  cutClassName: string;
-  glowClassName: string;
-  copyClassName: string;
-  arrowClassName: string;
-  artClassName?: string;
+  imageSrc: string;
+  imageAlt: string;
+  accentHex: string;
+  accentBright: string;
+  accentRgb: string;
+  artObjectPosition?: string;
 }
 
-const BUY_VIDEO_PLAYBACK_RATE = 3; // 3.0s Original -> 1.0s beim Hovern
-
-const FACET_TILES: FacetTile[] = [
+const PILLAR_TILES: PillarTile[] = [
   {
-    slot: "tl",
+    id: "buy",
+    eyebrow: "Angebote",
+    title: "Kaufen",
+    description:
+      "Stöbere durch aktuelle Angebote und sichere dir Karten und Sammlerstücke zum fairen Preis.",
+    href: "/buy",
+    imageSrc: "/redesign/pillar-pikachu.webp",
+    imageAlt: "Pikachu mit leuchtenden Elektro-Blitzen",
+    accentHex: "#F7C948",
+    accentBright: "#FFE57F",
+    accentRgb: "247, 201, 72",
+    artObjectPosition: "center 34%",
+  },
+  {
+    id: "sell",
+    eyebrow: "Inserieren",
     title: "Verkaufen",
     description:
-      "Karten oder ganze Sammlung einreichen. Rückmeldung innerhalb von 24 Stunden.",
+      "Stelle deine Karten in wenigen Schritten ein und erreiche Sammler, die genau danach suchen.",
     href: "/sell",
-    imageSrc: "/redesign/bento-sell.png",
-    imageWidth: 720,
-    imageHeight: 639,
-    cutClassName: "mf-bento-cut-tl",
-    glowClassName:
-      "bg-[radial-gradient(62%_75%_at_92%_28%,rgba(242,122,51,0.12),transparent_72%)]",
-    copyClassName:
-      "order-1 max-w-[56%] sm:max-w-[54%] md:max-w-[49%] lg:max-w-[50%]",
-    arrowClassName: "order-2 pt-5 md:pt-0 self-start",
-    artClassName:
-      "-right-4 -bottom-4 sm:-right-5 sm:-bottom-5 md:-right-4 md:bottom-auto md:top-3 lg:-right-5 lg:top-2 w-[188px] sm:w-[230px] md:w-[178px] lg:w-[266px]",
+    imageSrc: "/redesign/pillar-charmander.webp",
+    imageAlt: "Glumanda umgeben von glühenden Flammen",
+    accentHex: "#F27A33",
+    accentBright: "#FF9B5E",
+    accentRgb: "242, 122, 51",
+    artObjectPosition: "center 38%",
   },
   {
-    slot: "tr",
-    title: "Kaufen",
-    badge: "Neu",
-    description:
-      "Geprüfte Karten von verifizierten Sammlern, ohne Käufergebühren.",
-    href: "/buy",
-    videoSrc: "/redesign/bento-buy-meowth.mp4",
-    videoPoster: "/redesign/bento-buy-meowth-poster.webp",
-    cutClassName: "mf-bento-cut-tr",
-    glowClassName:
-      "bg-[radial-gradient(65%_75%_at_86%_86%,rgba(242,122,51,0.12),transparent_72%)]",
-    copyClassName:
-      "order-1 max-w-[56%] sm:max-w-[52%] md:max-w-[56%] lg:max-w-[50%]",
-    arrowClassName:
-      "order-2 pt-5 md:pt-0 md:absolute md:top-6 md:right-6 lg:top-7 lg:right-7 self-start",
-  },
-  {
-    slot: "bl",
+    id: "trade",
+    eyebrow: "Tauschbörse",
     title: "Tauschen",
     description:
-      "Karten, Slabs und Sealed-Produkte 1:1 tauschen. Die ETV-Waage gleicht den Wert aus.",
+      "Biete doppelte Karten an und tausche direkt mit anderen Sammlern – ganz ohne Geld.",
     href: "/trade",
-    imageSrc: "/redesign/bento-trade.png",
-    imageWidth: 720,
-    imageHeight: 508,
-    cutClassName: "mf-bento-cut-bl",
-    glowClassName:
-      "bg-[radial-gradient(65%_75%_at_86%_86%,rgba(242,122,51,0.12),transparent_72%)]",
-    copyClassName:
-      "order-1 md:order-2 max-w-[56%] sm:max-w-[54%] md:max-w-[49%] lg:max-w-[49%]",
-    arrowClassName: "order-2 md:order-1 pt-5 md:pt-0 self-start",
-    artClassName:
-      "-right-2 -bottom-3 sm:-right-3 sm:-bottom-4 md:-right-3 md:-bottom-4 lg:-right-4 lg:-bottom-5 w-[185px] sm:w-[228px] md:w-[184px] lg:w-[286px]",
+    imageSrc: "/redesign/pillar-squirtle.webp",
+    imageAlt: "Schiggy umgeben von leuchtenden Wasserwellen",
+    accentHex: "#38BDF8",
+    accentBright: "#7DD3FC",
+    accentRgb: "56, 189, 248",
+    artObjectPosition: "center 38%",
   },
   {
-    slot: "br",
+    id: "seek",
+    eyebrow: "Gesuche",
     title: "Gesucht",
-    description: "Wunschkarte posten. Sammler melden sich direkt bei dir.",
+    description:
+      "Dir fehlt noch eine Karte? Erstelle ein Gesuch und lass dich von Anbietern finden.",
     href: "/looking-for",
-    imageSrc: "/redesign/bento-seek.png",
-    imageWidth: 758,
-    imageHeight: 760,
-    cutClassName: "mf-bento-cut-br",
-    glowClassName:
-      "bg-[radial-gradient(65%_75%_at_86%_86%,rgba(242,122,51,0.12),transparent_72%)]",
-    copyClassName:
-      "order-1 md:order-2 max-w-[56%] sm:max-w-[54%] md:max-w-[49%] lg:max-w-[48%]",
-    arrowClassName:
-      "order-2 md:order-1 pt-5 md:pt-0 self-start md:self-end",
-    artClassName:
-      "-right-5 -bottom-6 sm:-right-6 sm:-bottom-7 md:-right-6 md:-bottom-7 lg:-right-7 lg:-bottom-8 w-[182px] sm:w-[222px] md:w-[186px] lg:w-[282px]",
+    imageSrc: "/redesign/pillar-bulbasaur.webp",
+    imageAlt: "Bisasam mit leuchtenden Blättern und Ranken",
+    accentHex: "#4ADE80",
+    accentBright: "#86EFAC",
+    accentRgb: "74, 222, 128",
+    artObjectPosition: "center 36%",
   },
 ];
 
-/**
- * 2×2 Bento-Grid mit zentralem, frei drehendem Glutkranz-Mühlrad:
- * - Ab md: schneidet ein konkaver Viertelkreis alle 4 inneren Kachelecken sauber aus
- * - Kaufen-Kachel spielt beim Hovern/Fokus das Mauzi-Video in 3× Tempo (3 s -> 1 s) ab
- * - Auf Mobile (< md) klassischer 1×4-Stapel ohne Cutout
- */
-export function FacetQuickGrid() {
-  const buyVideoRef = useRef<HTMLVideoElement | null>(null);
+const SPRING_CONFIG = { stiffness: 120, damping: 20, mass: 0.4 };
 
-  const handleBuyHoverStart = () => {
-    const video = buyVideoRef.current;
-    if (!video) return;
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
+function DesktopDiagonalTile({
+  tile,
+  index,
+  state,
+  canParallax,
+  onActivate,
+}: {
+  tile: PillarTile;
+  index: number;
+  state: "idle" | "active" | "dim";
+  canParallax: boolean;
+  onActivate: () => void;
+}) {
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const springX = useSpring(rawX, SPRING_CONFIG);
+  const springY = useSpring(rawY, SPRING_CONFIG);
+
+  const isActive = state === "active";
+  const isDim = state === "dim";
+
+  useEffect(() => {
+    if (!isActive) {
+      rawX.set(0);
+      rawY.set(0);
     }
-    video.defaultPlaybackRate = BUY_VIDEO_PLAYBACK_RATE;
-    video.playbackRate = BUY_VIDEO_PLAYBACK_RATE;
-    video.currentTime = 0;
-    const playPromise = video.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {});
+  }, [isActive, rawX, rawY]);
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLAnchorElement>) => {
+    if (!canParallax || e.pointerType !== "mouse") return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    rawX.set(nx * -16);
+    rawY.set(ny * -10);
+  };
+
+  const handlePointerEnter = (e: React.PointerEvent<HTMLAnchorElement>) => {
+    if (e.pointerType === "mouse") {
+      onActivate();
     }
   };
 
-  const handleBuyHoverEnd = () => {
-    const video = buyVideoRef.current;
-    if (!video) return;
-    video.pause();
-    video.currentTime = 0;
-  };
+  const isFirst = index === 0;
 
   return (
-    <section aria-label="Plattform-Facetten" className="mf-bento-hub relative">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 md:gap-4">
-        {FACET_TILES.map((tile, index) => {
-          const isVideoTile = Boolean(tile.videoSrc);
+    <Link
+      href={tile.href}
+      data-state={state}
+      onPointerEnter={handlePointerEnter}
+      onPointerMove={handlePointerMove}
+      onFocus={onActivate}
+      style={
+        {
+          "--tile-index": index,
+          "--tile-accent": tile.accentHex,
+          "--tile-accent-bright": tile.accentBright,
+          "--tile-rgb": tile.accentRgb,
+        } as React.CSSProperties
+      }
+      className="mf-diag-tile group block text-bone no-underline"
+    >
+      {/* Farblich passender Backlight-Glow hinter der aktiven Kachel */}
+      <span
+        aria-hidden="true"
+        style={{
+          background: `radial-gradient(80% 78% at 50% 48%, rgba(${tile.accentRgb}, 0.65) 0%, rgba(${tile.accentRgb}, 0.16) 58%, transparent 78%)`,
+        }}
+        className={cn(
+          "pointer-events-none absolute -inset-[5%] -z-10 blur-[36px] transition-opacity duration-400",
+          isActive ? "opacity-75" : isDim ? "opacity-0" : "opacity-10"
+        )}
+      />
 
-          return (
-            <Link
-              key={tile.href}
-              href={tile.href}
-              onMouseEnter={isVideoTile ? handleBuyHoverStart : undefined}
-              onMouseLeave={isVideoTile ? handleBuyHoverEnd : undefined}
-              onFocus={isVideoTile ? handleBuyHoverStart : undefined}
-              onBlur={isVideoTile ? handleBuyHoverEnd : undefined}
+      {/* Schräges Clip-Fenster mit leuchtendem 1.5px-Rahmen auf allen 4 Seiten */}
+      <div className="mf-diag-clip">
+        {/* Gegen-geskewter Container für 100% unverzerrtes Artwork und gerade Typografie */}
+        <div className="mf-diag-inner flex flex-col justify-between">
+          {/* Vollflächiges Pokémon-Artwork mit Framer-Motion-Parallaxe */}
+          <motion.div
+            aria-hidden="true"
+            style={canParallax ? { x: springX, y: springY } : undefined}
+            className="pointer-events-none absolute inset-0 flex items-center justify-center"
+          >
+            <img
+              src={tile.imageSrc}
+              alt={tile.imageAlt}
+              width={768}
+              height={1024}
+              loading="eager"
+              decoding="async"
+              fetchPriority={index === 0 ? "high" : undefined}
+              style={{ objectPosition: tile.artObjectPosition || "center 36%" }}
+              className="mf-diag-art select-none"
+            />
+          </motion.div>
+
+          {/* Subtiler oberer & starker unterer Kontrast-Scrim für klare Textlesbarkeit */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[2]"
+            style={{
+              background:
+                "linear-gradient(to bottom, rgba(5,6,8,0.78) 0%, rgba(5,6,8,0.18) 18%, transparent 36%, rgba(5,6,8,0.22) 56%, rgba(5,6,8,0.82) 74%, rgba(5,6,8,0.96) 100%)",
+            }}
+          />
+
+          {/* GPU-freundliches Dim-Overlay für Nachbarkacheln */}
+          <span
+            aria-hidden="true"
+            className={cn(
+              "pointer-events-none absolute inset-0 z-[3] bg-[#050608] transition-opacity duration-350",
+              isActive ? "opacity-0" : isDim ? "opacity-55" : "opacity-20"
+            )}
+          />
+
+          {/* Oberes Kategorie-Eyebrow (exakt an der oberen linken Parallelogramm-Kante ausgerichtet) */}
+          <div
+            className={cn(
+              "relative z-10 pt-5 xl:pt-6 pl-[calc(var(--diag-shear)+1.35rem)] pr-5 transition-opacity duration-300",
+              isDim ? "opacity-45" : "opacity-100"
+            )}
+          >
+            <span
+              style={{ color: tile.accentBright }}
+              className="inline-block font-mono text-[11px] xl:text-xs font-extrabold italic uppercase tracking-[0.18em] drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
+            >
+              {tile.eyebrow}
+            </span>
+          </div>
+
+          {/* Unterer zentrierter Copy- & CTA-Block (exakt mittig im unteren Parallelogramm-Bereich) */}
+          <div
+            className={cn(
+              "relative z-10 pb-7 xl:pb-9 flex flex-col items-center text-center transition-all duration-350 pr-[calc(var(--diag-shear)+1.25rem)]",
+              isFirst
+                ? "pl-[calc(var(--diag-shear)/2+1.25rem)]"
+                : "pl-5"
+            )}
+          >
+            <h2
               className={cn(
-                "mf-bento-cut group relative overflow-hidden rounded-[24px] sm:rounded-[28px] bg-anvil hover:bg-anvil-hover border border-seam hover:border-gold/55 p-5 sm:p-7 lg:p-8 min-h-[224px] sm:min-h-[240px] md:min-h-[324px] lg:min-h-[348px] flex flex-col justify-between text-bone transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-3",
-                tile.cutClassName
+                "font-display font-extrabold italic uppercase tracking-[-0.02em] leading-[0.98] text-bone drop-shadow-[0_4px_18px_rgba(0,0,0,0.92)] transition-transform duration-400 motion-reduce:transition-none",
+                "text-[clamp(26px,2.35vw,38px)]",
+                isActive && "scale-[1.12]",
+                isDim && "opacity-65 scale-[0.94]"
               )}
             >
-              {/* Feine obere Lichtkante */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.07] to-transparent z-10"
-              />
+              {tile.title}
+            </h2>
 
-              {/* Dezenter warmer Glut-Schimmer */}
-              <span
-                aria-hidden="true"
+            <p
+              className={cn(
+                "mt-2.5 w-[min(275px,100%)] text-[12.5px] xl:text-[13.5px] leading-[1.48] text-bone/85 font-medium drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] transition-opacity duration-300",
+                isDim ? "opacity-40" : "opacity-95"
+              )}
+            >
+              {tile.description}
+            </p>
+
+            <span
+              style={{ color: tile.accentBright }}
+              className={cn(
+                "mt-4 inline-flex items-center gap-2 font-mono text-[11px] xl:text-xs font-extrabold uppercase tracking-[0.15em] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] transition-all duration-300",
+                isDim ? "opacity-35" : "opacity-100"
+              )}
+            >
+              <span>Bereich öffnen</span>
+              <ArrowRight
                 className={cn(
-                  "pointer-events-none absolute inset-0 z-0 opacity-60 group-hover:opacity-100 transition-opacity duration-300",
-                  tile.glowClassName
+                  "w-3.5 h-3.5 stroke-[2.5] transition-transform duration-300 motion-reduce:transition-none",
+                  isActive && "translate-x-1"
                 )}
               />
+            </span>
+          </div>
+        </div>
+      </div>
+    </Link>
+  );
+}
 
-              {/* Video-Hintergrund für die Kaufen-Kachel (3s -> 1s beim Hovern, nahtlos auf Anthrazit) */}
-              {tile.videoSrc && (
-                <>
-                  <video
-                    ref={buyVideoRef}
-                    src={tile.videoSrc}
-                    poster={tile.videoPoster}
-                    muted
-                    playsInline
-                    preload="auto"
-                    aria-hidden="true"
-                    onLoadedMetadata={(e) => {
-                      e.currentTarget.defaultPlaybackRate =
-                        BUY_VIDEO_PLAYBACK_RATE;
-                      e.currentTarget.playbackRate = BUY_VIDEO_PLAYBACK_RATE;
-                    }}
-                    className="pointer-events-none select-none absolute inset-0 z-[2] w-full h-full object-cover object-right mix-blend-lighten transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
-                  />
-                  {/* Sanfter linker Kontrast-Scrim für klare Textlesbarkeit auch auf schmalen Viewports */}
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 z-[4] bg-gradient-to-r from-anvil/95 via-anvil/55 to-transparent sm:from-anvil/85 sm:via-anvil/25 sm:to-transparent group-hover:from-anvil-hover/95 sm:group-hover:from-anvil-hover/85 transition-colors duration-300"
-                  />
-                </>
-              )}
+/**
+ * Vollbreites 4-Spalten-Diagonal-Hero-Accordion:
+ * - Desktop >= 1024px: 4 schräge Parallelogramm-Kacheln über volle Bildschirmbreite,
+ *   Hover expandiert mit elementarem Pokémon-Glow & Framer-Motion-Parallaxe
+ * - Tablet 640–1023px: 2×2 leicht geschrägte Kacheln über volle Breite
+ * - Mobile < 640px (Extralocke): 4 gestapelte diagonale Energie-Bänder, direkter 1-Tap-Link
+ */
+export function FacetQuickGrid() {
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [canParallax, setCanParallax] = useState(false);
 
-              {/* Copy Block */}
-              <div className={cn("relative z-10", tile.copyClassName)}>
-                <div className="flex items-center gap-2.5 flex-wrap">
-                  <h2 className="font-display font-extrabold text-[22px] sm:text-[26px] lg:text-[30px] tracking-[-0.025em] leading-[1.06] text-bone">
-                    {tile.title}
-                  </h2>
-                  {tile.badge && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-gold text-night text-[11px] font-extrabold leading-none">
-                      {tile.badge}
-                    </span>
-                  )}
-                </div>
-                <p className="text-[13px] sm:text-[14.5px] lg:text-[15px] leading-[1.46] mt-2.5 font-medium text-muted line-clamp-3">
-                  {tile.description}
-                </p>
-              </div>
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const hoverQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-              {/* Translucent Glass Illustration (for image tiles) */}
-              {tile.imageSrc && tile.imageWidth && tile.imageHeight && (
-                <div
-                  aria-hidden="true"
-                  className={cn(
-                    "pointer-events-none select-none absolute z-[2] flex items-end justify-end transition-transform duration-500 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.04] motion-reduce:transition-none",
-                    tile.artClassName
-                  )}
-                >
-                  <img
-                    src={tile.imageSrc}
-                    alt=""
-                    width={tile.imageWidth}
-                    height={tile.imageHeight}
-                    fetchPriority={index === 0 ? "high" : undefined}
-                    loading={index === 0 ? "eager" : "lazy"}
-                    className="w-full h-auto block drop-shadow-[0_12px_28px_rgba(242,122,51,0.16)]"
-                  />
-                </div>
-              )}
+    const update = () => {
+      setCanParallax(hoverQuery.matches && !motionQuery.matches);
+    };
+    update();
 
-              {/* Circular Arrow Button */}
-              <div className={cn("relative z-20", tile.arrowClassName)}>
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "w-11 h-11 rounded-full inline-flex items-center justify-center border border-seam-strong text-bone shadow-[0_6px_16px_rgba(0,0,0,0.34)] transition-all duration-300 group-hover:bg-gold group-hover:border-gold group-hover:text-night group-hover:scale-105 group-hover:shadow-[0_0_24px_rgba(242,122,51,0.45)]",
-                    isVideoTile
-                      ? "bg-night/80 backdrop-blur-xs"
-                      : "bg-anvil-hover"
-                  )}
-                >
-                  <ArrowRight className="w-4 h-4 stroke-[2.5]" />
-                </span>
-              </div>
-            </Link>
-          );
-        })}
+    hoverQuery.addEventListener("change", update);
+    motionQuery.addEventListener("change", update);
+    return () => {
+      hoverQuery.removeEventListener("change", update);
+      motionQuery.removeEventListener("change", update);
+    };
+  }, []);
+
+  const handleRowPointerLeave = useCallback(() => {
+    setActiveIndex(null);
+  }, []);
+
+  const handleRowBlur = useCallback(
+    (e: React.FocusEvent<HTMLDivElement>) => {
+      if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+        setActiveIndex(null);
+      }
+    },
+    []
+  );
+
+  return (
+    <section
+      aria-label="Marktplatz-Bereiche"
+      className="mf-diag-section relative w-full overflow-x-clip overflow-y-visible bg-night"
+    >
+      {/* 1. DESKTOP (>= 1024px): Vollbreites 4-Spalten-Diagonal-Accordion */}
+      <div
+        className="hidden lg:block w-full"
+        onPointerLeave={handleRowPointerLeave}
+        onBlur={handleRowBlur}
+      >
+        <div className="mf-diag-row">
+          {PILLAR_TILES.map((tile, index) => {
+            const state: "idle" | "active" | "dim" =
+              activeIndex === null
+                ? "idle"
+                : activeIndex === index
+                ? "active"
+                : "dim";
+
+            return (
+              <DesktopDiagonalTile
+                key={tile.id}
+                tile={tile}
+                index={index}
+                state={state}
+                canParallax={canParallax}
+                onActivate={() => setActiveIndex(index)}
+              />
+            );
+          })}
+        </div>
       </div>
 
-      {/* Großes frei drehendes Glutkranz-Mühlrad im 4-Wege-Cutout — ohne Ring/Rahmen */}
-      <div
-        aria-hidden="true"
-        className="hidden md:flex pointer-events-none select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-[232px] h-[232px] lg:w-[296px] lg:h-[296px] items-center justify-center"
-      >
-        <div className="relative w-full h-full">
-          <GlutkranzMuehle variant="auth" />
-        </div>
+      {/* 2. TABLET (640px – 1023px): 2×2 leicht geschrägte Panorama-Kacheln */}
+      <div className="hidden sm:grid lg:hidden grid-cols-2 gap-3.5 px-5 pt-3 pb-2">
+        {PILLAR_TILES.map((tile, index) => (
+          <Link
+            key={tile.id}
+            href={tile.href}
+            style={
+              {
+                "--tile-accent": tile.accentHex,
+                "--tile-rgb": tile.accentRgb,
+              } as React.CSSProperties
+            }
+            className="mf-diag-tablet-tile group block h-[clamp(270px,36svh,350px)] text-bone no-underline focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-[-3px]"
+          >
+            <div className="mf-diag-tablet-inner flex flex-col justify-between p-5">
+              <img
+                src={tile.imageSrc}
+                alt={tile.imageAlt}
+                width={768}
+                height={1024}
+                loading="eager"
+                fetchPriority={index === 0 ? "high" : undefined}
+                style={{ objectPosition: tile.artObjectPosition || "center 36%" }}
+                className="pointer-events-none select-none absolute -inset-x-4 inset-y-0 w-[calc(100%+2rem)] h-full object-cover transition-transform duration-500 group-hover:scale-[1.05] motion-reduce:transition-none"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-x-4 inset-y-0 z-[1]"
+                style={{
+                  background:
+                    "linear-gradient(to bottom, rgba(5,6,8,0.72) 0%, transparent 28%, rgba(5,6,8,0.76) 66%, rgba(5,6,8,0.96) 100%)",
+                }}
+              />
+
+              <span
+                style={{ color: tile.accentBright }}
+                className="relative z-10 font-mono text-[11px] font-extrabold italic uppercase tracking-[0.16em]"
+              >
+                {tile.eyebrow}
+              </span>
+
+              <div className="relative z-10 flex flex-col items-center text-center">
+                <h2 className="font-display font-extrabold italic uppercase text-[26px] leading-none tracking-[-0.02em] text-bone drop-shadow-[0_3px_12px_rgba(0,0,0,0.9)]">
+                  {tile.title}
+                </h2>
+                <p className="mt-2 text-xs leading-[1.45] text-bone/85 max-w-[260px] line-clamp-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+                  {tile.description}
+                </p>
+                <span
+                  style={{ color: tile.accentBright }}
+                  className="mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] font-extrabold uppercase tracking-[0.14em]"
+                >
+                  <span>Bereich öffnen</span>
+                  <ArrowRight className="w-3.5 h-3.5 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-1" />
+                </span>
+              </div>
+            </div>
+          </Link>
+        ))}
+      </div>
+
+      {/* 3. MOBILE (< 640px, Extralocke): 4 gestapelte diagonale Energie-Bänder */}
+      <div className="sm:hidden flex flex-col gap-3 px-3.5 pt-2.5 pb-2">
+        {PILLAR_TILES.map((tile, index) => (
+          <Link
+            key={tile.id}
+            href={tile.href}
+            style={
+              {
+                "--tile-accent": tile.accentHex,
+                "--tile-rgb": tile.accentRgb,
+              } as React.CSSProperties
+            }
+            className="mf-diag-mobile-band group block min-h-[126px] h-[clamp(124px,calc((100svh-10rem)/4-10px),164px)] text-bone no-underline focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-[-3px]"
+          >
+            {/* Subtiler seitlicher Akzent-Glow */}
+            <span
+              aria-hidden="true"
+              style={{
+                background: `radial-gradient(60% 90% at 88% 50%, rgba(${tile.accentRgb}, 0.22), transparent 72%)`,
+              }}
+              className="pointer-events-none absolute inset-0 z-0"
+            />
+
+            <div className="mf-diag-mobile-inner relative z-10 h-full flex items-center justify-between px-4 py-3">
+              {/* Linke Textspalte */}
+              <div className="relative z-10 max-w-[60%] flex flex-col justify-center">
+                <span
+                  style={{ color: tile.accentBright }}
+                  className="font-mono text-[10.5px] font-extrabold italic uppercase tracking-[0.16em] leading-none"
+                >
+                  {tile.eyebrow}
+                </span>
+                <h2 className="mt-1 font-display font-extrabold italic uppercase text-[24px] leading-[1.02] tracking-[-0.02em] text-bone drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+                  {tile.title}
+                </h2>
+                <p className="hidden min-[360px]:line-clamp-2 mt-1 text-[11.5px] leading-[1.38] text-bone/82 font-medium">
+                  {tile.description}
+                </p>
+                <span
+                  style={{ color: tile.accentBright }}
+                  className="mt-2 inline-flex items-center gap-1.5 font-mono text-[10.5px] font-extrabold uppercase tracking-[0.14em]"
+                >
+                  <span>Bereich öffnen</span>
+                  <ArrowRight className="w-3 h-3 stroke-[2.5]" />
+                </span>
+              </div>
+
+              {/* Rechtes Pokémon-Artwork mit sanftem Fade nach links */}
+              <div
+                aria-hidden="true"
+                className="mf-diag-mobile-art-mask pointer-events-none select-none absolute right-0 inset-y-[-14%] w-[54%] flex items-center justify-end"
+              >
+                <img
+                  src={tile.imageSrc}
+                  alt={tile.imageAlt}
+                  width={768}
+                  height={1024}
+                  loading="eager"
+                  fetchPriority={index === 0 ? "high" : undefined}
+                  style={{ objectPosition: tile.artObjectPosition || "center 36%" }}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          </Link>
+        ))}
       </div>
     </section>
   );

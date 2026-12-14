@@ -9,8 +9,10 @@ import { ClosingSection } from "@/components/home/closing-section";
 export default function HomePage() {
   return (
     <div className="bg-night text-bone">
-      <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-4 pb-8 space-y-6 sm:space-y-8">
-        <FacetQuickGrid />
+      {/* Vollbreites 4-Spalten-Diagonal-Hero-Accordion über gesamte Viewport-Breite */}
+      <FacetQuickGrid />
+
+      <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-8 space-y-6 sm:space-y-8">
         <HeroSection />
         <SellSection />
         <BuySection />
